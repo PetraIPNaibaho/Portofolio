@@ -50,7 +50,7 @@
         body {
             background-color: #090D16;
             color: #F8FAFC;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* Topographic Contour Lines — Dark Section */
@@ -1794,10 +1794,32 @@
                 commentFeedback: { type: '', message: '' },
 
                 init() {
-                    this.$nextTick(() => {
+                    const boot = () => {
                         this.updatePill();
                         this.initScrollAnimations();
-                        window.addEventListener('resize', () => this.updatePill());
+                        if (typeof ScrollTrigger !== 'undefined') {
+                            ScrollTrigger.refresh();
+                            setTimeout(() => {
+                                this.updatePill();
+                                ScrollTrigger.refresh();
+                            }, 450);
+                        }
+                    };
+
+                    this.$nextTick(() => {
+                        this.updatePill();
+                        if (document.readyState === 'complete') {
+                            boot();
+                        } else {
+                            window.addEventListener('load', boot, { once: true });
+                        }
+                        if (document.fonts && document.fonts.ready) {
+                            document.fonts.ready.then(() => this.updatePill());
+                        }
+                        window.addEventListener('resize', () => {
+                            this.updatePill();
+                            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+                        });
                     });
                 },
 
@@ -1952,6 +1974,9 @@
                     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
                     gsap.registerPlugin(ScrollTrigger);
 
+                    // Prevent duplicate ScrollTriggers on re-init
+                    ScrollTrigger.getAll().forEach(t => t.kill());
+
                     // 1. Hero Parallax + WELCOME TO MY PORTFOLIO Zoom-Out / Rise
                     const heroTl = gsap.timeline({
                         scrollTrigger: {
@@ -1963,24 +1988,33 @@
                     });
 
                     heroTl
-                        .fromTo('#hero-title-wrap', { y: 120, scale: 0.82, opacity: 0.12 }, { y: -35, scale: 1.06, opacity: 1, ease: 'none' }, 0)
+                        .fromTo('#hero-title-wrap', { y: 40, scale: 0.92, opacity: 0.92 }, { y: -55, scale: 1.12, opacity: 1, ease: 'none' }, 0)
                         .to('#hero-bg', { scale: 1.18, y: -45, ease: 'none' }, 0)
-                        .to('#hero-silhouette', { y: 40, scale: 1.07, ease: 'none' }, 0)
+                        .to('#hero-silhouette', { y: 38, scale: 1.07, ease: 'none' }, 0)
                         .to('#hero-scroll-cue', { opacity: 0, y: 18, ease: 'none' }, 0);
 
-                    // 2. Fade-up reveals inside About Me
+                    // 2. Smooth entrance reveals inside About Me (never traps elements invisible)
                     gsap.utils.toArray('.gsap-fade-up').forEach((el) => {
-                        gsap.from(el, {
-                            y: 36,
-                            opacity: 0,
-                            duration: 0.85,
-                            ease: 'power3.out',
-                            scrollTrigger: {
-                                trigger: el,
-                                start: 'top 86%',
-                                once: true,
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight * 0.95) {
+                            gsap.set(el, { y: 0, opacity: 1 });
+                            return;
+                        }
+                        gsap.fromTo(el,
+                            { y: 28, opacity: 0 },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: 0.75,
+                                ease: 'power3.out',
+                                immediateRender: false,
+                                scrollTrigger: {
+                                    trigger: el,
+                                    start: 'top 92%',
+                                    once: true,
+                                }
                             }
-                        });
+                        );
                     });
 
                     // 3. Dramatic Giant "PORTFOLIO" Zoom + Dark-to-Light Theme Transition
@@ -1994,7 +2028,7 @@
                     });
 
                     transTl
-                        .fromTo('#giant-portfolio-text', { scale: 0.78, opacity: 0.25 }, { scale: 2.35, opacity: 1, ease: 'power1.in' }, 0)
+                        .fromTo('#giant-portfolio-text', { scale: 0.78, opacity: 0.35 }, { scale: 2.35, opacity: 1, ease: 'power1.in' }, 0)
                         .to('#light-mode-wash', { opacity: 1, ease: 'power2.in' }, 0.55);
 
                     // 4. Scattered Photo Collage Spread Animation (Desktop)
@@ -2006,7 +2040,7 @@
                             const tr = parseFloat(card.dataset.tr || 0);
 
                             gsap.fromTo(card,
-                                { x: 0, y: 30, rotation: (i % 2 === 0 ? -3 : 3), scale: 0.72, opacity: 0.2 },
+                                { x: 0, y: 24, rotation: (i % 2 === 0 ? -3 : 3), scale: 0.78, opacity: 0.4 },
                                 {
                                     x: tx,
                                     y: ty,
@@ -2016,7 +2050,7 @@
                                     ease: 'power2.out',
                                     scrollTrigger: {
                                         trigger: '#moments-collage',
-                                        start: 'top 80%',
+                                        start: 'top 85%',
                                         end: 'center 52%',
                                         scrub: 1,
                                     }

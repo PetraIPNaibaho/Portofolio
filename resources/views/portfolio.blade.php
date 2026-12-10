@@ -40,10 +40,6 @@
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
-    <!-- GSAP + ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
     <style>
         [x-cloak] { display: none !important; }
 
@@ -56,81 +52,75 @@
         /* Topographic Contour Lines — Dark Section */
         .topo-dark {
             background-color: #090D16;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.09' stroke-width='1.15'%3E%3Cpath d='M-50 110 C 40 60, 140 160, 240 110 S 430 40, 540 100 S 660 150, 700 110'/%3E%3Cpath d='M-50 175 C 60 115, 165 225, 285 160 S 460 100, 565 165 S 660 210, 700 170'/%3E%3Cpath d='M-50 250 C 75 190, 180 305, 310 235 S 485 170, 585 240 S 660 290, 700 245'/%3E%3Cpath d='M-50 335 C 90 275, 210 385, 335 315 S 510 250, 610 325 S 660 365, 700 325'/%3E%3Cpath d='M-50 420 C 80 375, 195 470, 320 405 S 490 345, 590 415 S 660 455, 700 415'/%3E%3Cpath d='M-50 510 C 70 460, 185 555, 315 495 S 495 435, 595 505 S 660 545, 700 505'/%3E%3Cellipse cx='145' cy='155' rx='72' ry='42' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='145' cy='155' rx='42' ry='22' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='465' cy='435' rx='92' ry='54' transform='rotate(18 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='54' ry='30' transform='rotate(18 465 435)'/%3E%3Cellipse cx='485' cy='140' rx='66' ry='34' transform='rotate(12 485 140)'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M-50 110 C 40 60, 140 160, 240 110 S 430 40, 540 100 S 660 150, 700 110'/%3E%3Cpath d='M-50 175 C 60 115, 165 225, 285 160 S 460 100, 565 165 S 660 210, 700 170'/%3E%3Cpath d='M-50 250 C 75 190, 180 305, 310 235 S 485 170, 585 240 S 660 290, 700 245'/%3E%3Cpath d='M-50 335 C 90 275, 210 385, 335 315 S 510 250, 610 325 S 660 365, 700 325'/%3E%3Cpath d='M-50 420 C 80 375, 195 470, 320 405 S 490 345, 590 415 S 660 455, 700 415'/%3E%3Cpath d='M-50 510 C 70 460, 185 555, 315 495 S 495 435, 595 505 S 660 545, 700 505'/%3E%3Cellipse cx='145' cy='155' rx='72' ry='42' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='145' cy='155' rx='42' ry='22' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='465' cy='435' rx='92' ry='54' transform='rotate(18 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='54' ry='30' transform='rotate(18 465 435)'/%3E%3Cellipse cx='485' cy='140' rx='66' ry='34' transform='rotate(12 485 140)'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 580px 580px;
         }
 
         /* Topographic Contour Lines — Light Section */
         .topo-light {
             background-color: #F8FAFC;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2364748B' stroke-opacity='0.11' stroke-width='1.15'%3E%3Cpath d='M-50 110 C 40 60, 140 160, 240 110 S 430 40, 540 100 S 660 150, 700 110'/%3E%3Cpath d='M-50 175 C 60 115, 165 225, 285 160 S 460 100, 565 165 S 660 210, 700 170'/%3E%3Cpath d='M-50 250 C 75 190, 180 305, 310 235 S 485 170, 585 240 S 660 290, 700 245'/%3E%3Cpath d='M-50 335 C 90 275, 210 385, 335 315 S 510 250, 610 325 S 660 365, 700 325'/%3E%3Cpath d='M-50 420 C 80 375, 195 470, 320 405 S 490 345, 590 415 S 660 455, 700 415'/%3E%3Cpath d='M-50 510 C 70 460, 185 555, 315 495 S 495 435, 595 505 S 660 545, 700 505'/%3E%3Cellipse cx='145' cy='155' rx='72' ry='42' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='145' cy='155' rx='42' ry='22' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='465' cy='435' rx='92' ry='54' transform='rotate(18 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='54' ry='30' transform='rotate(18 465 435)'/%3E%3Cellipse cx='485' cy='140' rx='66' ry='34' transform='rotate(12 485 140)'/%3E%3C/g%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2364748B' stroke-opacity='0.1' stroke-width='1.1'%3E%3Cpath d='M-50 110 C 40 60, 140 160, 240 110 S 430 40, 540 100 S 660 150, 700 110'/%3E%3Cpath d='M-50 175 C 60 115, 165 225, 285 160 S 460 100, 565 165 S 660 210, 700 170'/%3E%3Cpath d='M-50 250 C 75 190, 180 305, 310 235 S 485 170, 585 240 S 660 290, 700 245'/%3E%3Cpath d='M-50 335 C 90 275, 210 385, 335 315 S 510 250, 610 325 S 660 365, 700 325'/%3E%3Cpath d='M-50 420 C 80 375, 195 470, 320 405 S 490 345, 590 415 S 660 455, 700 415'/%3E%3Cpath d='M-50 510 C 70 460, 185 555, 315 495 S 495 435, 595 505 S 660 545, 700 505'/%3E%3Cellipse cx='145' cy='155' rx='72' ry='42' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='145' cy='155' rx='42' ry='22' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='465' cy='435' rx='92' ry='54' transform='rotate(18 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='54' ry='30' transform='rotate(18 465 435)'/%3E%3Cellipse cx='485' cy='140' rx='66' ry='34' transform='rotate(12 485 140)'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 580px 580px;
         }
 
-        /* Floating Pill Mascot Gentle Bob */
-        @keyframes mascotBob {
-            0%, 100% { transform: translate(-50%, 0px) rotate(-3deg); }
-            50% { transform: translate(-50%, -3px) rotate(3deg); }
+        /* Subtle Professional Scroll-Reveal (IntersectionObserver) */
+        .reveal-up {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
-        .mascot-float {
-            animation: mascotBob 2.8s ease-in-out infinite;
+        .reveal-ready .reveal-up:not(.is-visible) {
+            opacity: 0;
+            transform: translateY(20px);
         }
-
-        /* Portrait Alter-Ego Spotlight Reveal */
-        .alter-ego-layer {
-            --mx: 50%;
-            --my: 40%;
-            --mr: 0px;
-            -webkit-mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
-            mask-image: radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(0, 0, 0, 1) 58%, rgba(0, 0, 0, 0.45) 78%, rgba(0, 0, 0, 0) 100%);
-            transition: opacity 0.25s ease;
+        .reveal-ready .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Subtle glitch pulse on spotlight ring */
-        @keyframes ringPulse {
-            0%, 100% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.55), inset 0 0 18px rgba(59, 130, 246, 0.45); }
-            50% { box-shadow: 0 0 32px rgba(59, 130, 246, 0.65), inset 0 0 22px rgba(239, 68, 68, 0.5); }
-        }
-        .spotlight-ring {
-            animation: ringPulse 1.8s ease-in-out infinite;
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-ready .reveal-up:not(.is-visible) {
+                opacity: 1;
+                transform: none;
+            }
+            .reveal-up {
+                transition: none;
+            }
         }
 
-        /* 3D Interactive Folder Fan-Out Cards */
+        /* Subtle Interactive Folder Fan-Out Cards */
         .folder-card {
             perspective: 1000px;
         }
         .folder-paper {
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.4s ease;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
         }
         .folder-card:hover .folder-paper-1 {
-            transform: translate(-34px, -64px) rotate(-13deg) scale(1.03);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+            transform: translate(-28px, -54px) rotate(-10deg) scale(1.02);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
         }
         .folder-card:hover .folder-paper-2 {
-            transform: translate(0px, -82px) rotate(1deg) scale(1.06);
-            box-shadow: 0 20px 36px rgba(0, 0, 0, 0.6);
+            transform: translate(0px, -68px) rotate(0.5deg) scale(1.04);
+            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5);
         }
         .folder-card:hover .folder-paper-3 {
-            transform: translate(34px, -62px) rotate(13deg) scale(1.03);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+            transform: translate(28px, -52px) rotate(10deg) scale(1.02);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
         }
         .folder-front {
             transform-origin: bottom center;
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .folder-card:hover .folder-front {
-            transform: rotateX(-16deg) translateY(3px);
-            border-color: rgba(59, 130, 246, 0.45);
-            box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.25);
+            transform: rotateX(-12deg) translateY(2px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.28);
         }
 
         /* Custom subtle scrollbars */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .thin-scroll-dark::-webkit-scrollbar { width: 5px; }
-        .thin-scroll-dark::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 999px; }
-        .thin-scroll-dark::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 999px; }
 
         .thin-scroll-light::-webkit-scrollbar { width: 6px; }
         .thin-scroll-light::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 999px; }
@@ -151,40 +141,21 @@
 >
 
     <!-- ========================================================= -->
-    <!-- FLOATING PILL NAVIGATION BAR WITH SLIDING INDICATOR       -->
+    <!-- FLOATING PILL NAVIGATION BAR (CLEAN & ADAPTIVE)           -->
     <!-- ========================================================= -->
-    <header class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-max max-w-[94vw]">
+    <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[94vw]">
         <nav
             x-ref="navContainer"
             :class="isLightMode
-                ? 'bg-white/85 border-slate-200/90 shadow-xl shadow-slate-900/10'
-                : 'bg-[#0F172A]/75 border-white/15 shadow-2xl shadow-black/50'"
-            class="relative flex items-center gap-1 sm:gap-2 p-1.5 rounded-full border backdrop-blur-xl transition-colors duration-500"
+                ? 'bg-white/90 border-slate-200/90 shadow-lg shadow-slate-900/10'
+                : 'bg-[#0F172A]/80 border-white/15 shadow-2xl shadow-black/50'"
+            class="relative flex items-center gap-1 sm:gap-2 p-1.5 rounded-full border backdrop-blur-xl transition-colors duration-300"
         >
-            <!-- Sliding Active Blue Pill + Cute Mascot Character -->
+            <!-- Smooth Sliding Active Pill Indicator -->
             <div
-                class="absolute top-1.5 bottom-1.5 rounded-full bg-brand-600 shadow-lg shadow-brand-600/40 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.34,1.45,0.64,1)]"
+                class="absolute top-1.5 bottom-1.5 rounded-full bg-brand-600 shadow-md shadow-brand-600/35 pointer-events-none transition-all duration-300 ease-out"
                 :style="`left: ${pillLeft}px; width: ${pillWidth}px;`"
-            >
-                <!-- Mascot Peeking on Top of Active Pill -->
-                <div class="mascot-float absolute -top-[22px] left-1/2 pointer-events-none select-none" aria-hidden="true">
-                    <svg width="32" height="28" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
-                        <!-- Cute Ghost/Buddy Head -->
-                        <path d="M5 17C5 9.26801 10.8203 3 18 3C25.1797 3 31 9.26801 31 17V24.5C31 26.2 29.2 27.2 27.8 26.2L25.6 24.7C24.8 24.1 23.7 24.2 23 24.9L20.8 26.9C19.2 28.3 16.8 28.3 15.2 26.9L13 24.9C12.3 24.2 11.2 24.1 10.4 24.7L8.2 26.2C6.8 27.2 5 26.2 5 24.5V17Z" fill="#FFFFFF"/>
-                        <!-- Eyes -->
-                        <circle cx="13.5" cy="14" r="2.2" fill="#090D16"/>
-                        <circle cx="22.5" cy="14" r="2.2" fill="#090D16"/>
-                        <!-- Eye Sparkle -->
-                        <circle cx="14.2" cy="13.3" r="0.7" fill="#FFFFFF"/>
-                        <circle cx="23.2" cy="13.3" r="0.7" fill="#FFFFFF"/>
-                        <!-- Subtle Smile -->
-                        <path d="M15.3 18.2C16.2 19.3 19.8 19.3 20.7 18.2" stroke="#090D16" stroke-width="1.6" stroke-linecap="round"/>
-                        <!-- Rosy Cheeks -->
-                        <circle cx="10.2" cy="17" r="1.4" fill="#93C5FD" fill-opacity="0.75"/>
-                        <circle cx="25.8" cy="17" r="1.4" fill="#93C5FD" fill-opacity="0.75"/>
-                    </svg>
-                </div>
-            </div>
+            ></div>
 
             <template x-for="item in navItems" :key="item.id">
                 <a
@@ -194,7 +165,7 @@
                     :class="activeSection === item.id
                         ? 'text-white'
                         : (isLightMode ? 'text-slate-600 hover:text-slate-900' : 'text-slate-300 hover:text-white')"
-                    class="relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-300 select-none"
+                    class="relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 select-none"
                     x-text="item.label"
                 ></a>
             </template>
@@ -202,199 +173,130 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- SECTION 1: FULL-SCREEN PARALLAX HERO (HOME)               -->
+    <!-- SECTION 1: CLEAN EXECUTIVE HERO (HOME)                    -->
     <!-- ========================================================= -->
-    <section id="home" class="relative h-[185vh] bg-midnight">
-        <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-            <!-- Layer 1: Misty Mountain Landscape Background -->
-            <img
-                id="hero-bg"
-                src="{{ asset('images/portfolio/hero-mountain.jpg') }}"
-                alt="North Sumatra Misty Mountain Highlands"
-                class="absolute inset-0 w-full h-full object-cover object-center scale-105 will-change-transform"
-            >
+    <section id="home" class="relative min-h-screen w-full overflow-hidden flex items-center justify-center bg-midnight">
+        <!-- Atmospheric Mountain Landscape Background -->
+        <img
+            src="{{ asset('images/portfolio/hero-mountain.jpg') }}"
+            alt="North Sumatra Misty Mountain Highlands"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+        >
 
-            <!-- Atmospheric Contrast & Dusk Gradient -->
-            <div class="absolute inset-0 bg-gradient-to-b from-midnight/35 via-midnight/15 to-midnight pointer-events-none"></div>
+        <!-- Refined Atmospheric Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-midnight/55 via-midnight/45 to-midnight pointer-events-none"></div>
 
-            <!-- Layer 2: Giant Scrollytelling Hero Typography (Behind Foreground Silhouette) -->
-            <div
-                id="hero-title-wrap"
-                class="relative z-10 text-center px-4 -mt-20 sm:-mt-28 select-none will-change-transform"
-            >
-                <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.35em] text-blue-200/90 mb-3 drop-shadow">
-                    {{ $profile['headline'] }}
-                </p>
-                <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[0.94] drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)] text-4xl sm:text-6xl md:text-7xl lg:text-[6.2rem]">
-                    WELCOME TO MY<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-blue-200">PORTFOLIO</span>
-                </h1>
+        <!-- Centered Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center pt-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-semibold text-blue-200 mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>{{ $profile['headline'] }}</span>
             </div>
 
-            <!-- Layer 3: Foreground Character Silhouette Looking Toward Mountain Dawn -->
-            <div
-                id="hero-silhouette"
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none select-none w-[240px] sm:w-[310px] md:w-[360px] will-change-transform"
-            >
-                <svg viewBox="0 0 360 440" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_16px_40px_rgba(0,0,0,0.85)]">
-                    <defs>
-                        <linearGradient id="silBody" x1="180" y1="30" x2="180" y2="440" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#1E293B"/>
-                            <stop offset="35%" stop-color="#0F172A"/>
-                            <stop offset="100%" stop-color="#090D16"/>
-                        </linearGradient>
-                        <linearGradient id="rimLight" x1="180" y1="35" x2="180" y2="210" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.72"/>
-                            <stop offset="65%" stop-color="#60A5FA" stop-opacity="0.22"/>
-                            <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-                    <!-- Head & Neat Hair Silhouette -->
-                    <path d="M180 42C162 42 150 56 151 76C151.6 89 156 101 163 108V122H197V108C204 101 208.4 89 209 76C210 56 198 42 180 42Z" fill="url(#silBody)" stroke="url(#rimLight)" stroke-width="2"/>
-                    <!-- Varsity Jacket / Hoodie Shoulders & Back -->
-                    <path d="M161 120C142 123 116 135 104 156C91 178 86 226 94 268C97 284 108 292 119 294L123 356L117 440H168L178 358H182L192 440H243L237 356L241 294C252 292 263 284 266 268C274 226 269 178 256 156C244 135 218 123 199 120C188 126 172 126 161 120Z" fill="url(#silBody)" stroke="url(#rimLight)" stroke-width="1.8"/>
-                    <!-- Backpack / Portfolio Folder held at back -->
-                    <rect x="142" y="256" width="76" height="62" rx="8" fill="#0B1220" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.5"/>
-                    <path d="M156 274H204M156 288H192M156 302H180" stroke="#60A5FA" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Subtle jacket collar crease -->
-                    <path d="M156 128C168 139 192 139 204 128" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-            </div>
+            <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] text-4xl sm:text-6xl md:text-7xl">
+                WELCOME TO MY<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-blue-300">PORTFOLIO</span>
+            </h1>
 
-            <!-- Scroll Indicator Cue -->
-            <div
-                id="hero-scroll-cue"
-                class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 text-slate-300/90"
-            >
-                <span class="text-[11px] uppercase tracking-[0.25em] font-semibold">Scroll to Explore</span>
-                <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5">
-                    <span class="w-1 h-2 rounded-full bg-brand-500 animate-bounce"></span>
-                </div>
-            </div>
+            <p class="mt-6 text-sm sm:text-base md:text-lg text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+                {{ $profile['name'] }} — Mengubah data kompleks menjadi insight strategis dan merancang pengalaman digital yang intuitif.
+            </p>
 
-            <!-- Seamless Bottom Fade into #090D16 -->
-            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-midnight via-midnight/85 to-transparent z-20 pointer-events-none"></div>
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+                <button
+                    type="button"
+                    @click="scrollToSection('about')"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                    <span>Explore Profile</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <button
+                    type="button"
+                    @click="jumpToPortfolioTab('projects')"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                    <span>View Selected Works</span>
+                </button>
+            </div>
         </div>
+
+        <!-- Subtle Scroll Cue -->
+        <button
+            type="button"
+            @click="scrollToSection('about')"
+            aria-label="Scroll to About Me"
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-slate-300/80 hover:text-white transition-colors cursor-pointer"
+        >
+            <span class="text-[11px] uppercase tracking-[0.22em] font-semibold">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5">
+                <span class="w-1 h-2 rounded-full bg-brand-500 animate-bounce"></span>
+            </div>
+        </button>
+
+        <!-- Seamless Bottom Fade into #090D16 -->
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight via-midnight/85 to-transparent z-10 pointer-events-none"></div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 2: ABOUT ME, TIMELINES & 3D INTERACTIVE FOLDERS   -->
+    <!-- SECTION 2: ABOUT ME, TIMELINES & INTERACTIVE FOLDERS      -->
     <!-- ========================================================= -->
-    <section id="about" class="topo-dark relative z-10 text-white pt-24 pb-28 overflow-hidden">
+    <section id="about" class="topo-dark relative z-10 text-white pt-24 pb-24">
         <!-- Subtle ambient blue glow -->
-        <div class="pointer-events-none absolute top-40 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-brand-600/10 blur-[130px]"></div>
+        <div class="pointer-events-none absolute top-36 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-brand-600/10 blur-[120px]"></div>
 
         <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
             <!-- Section Header -->
-            <div class="text-center mb-14 sm:mb-20 gsap-fade-up">
-                <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+            <div class="text-center mb-14 sm:mb-18 reveal-up">
+                <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
                     About Me
                 </h2>
                 <div class="mt-4 mx-auto w-16 h-1 rounded-full bg-gradient-to-r from-brand-600 to-cyan-400"></div>
             </div>
 
             <!-- 3-Column Intro Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center mb-28">
-                <!-- Left Column: Greeting + Full Name + View CV CTA -->
-                <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1 gsap-fade-up">
-                    <p class="font-display text-3xl sm:text-4xl font-bold text-brand-500 mb-1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-24">
+                <!-- Left Column: Greeting + Full Name + Single Primary CTA -->
+                <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1 reveal-up">
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-brand-500 mb-1.5">
                         Hi, I'm
                     </p>
-                    <h3 class="font-display text-3xl sm:text-4xl xl:text-[2.65rem] font-bold text-white leading-[1.12] tracking-tight">
+                    <h3 class="font-display text-3xl sm:text-4xl xl:text-[2.5rem] font-bold text-white leading-[1.14] tracking-tight">
                         {{ $profile['name'] }}
                     </h3>
-                    <p class="mt-4 text-sm font-medium text-blue-300/90 inline-flex items-center gap-2 bg-brand-600/15 border border-brand-500/25 px-3.5 py-1.5 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Data Analyst &amp; UI/UX Designer
+                    <p class="mt-4 text-sm font-medium text-blue-300/95 inline-flex items-center gap-2 bg-brand-600/15 border border-brand-500/25 px-3.5 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        {{ $profile['headline'] }}
                     </p>
-                    <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <div class="mt-7 flex items-center justify-center lg:justify-start">
                         <button
                             type="button"
                             @click="cvModalOpen = true"
-                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                            class="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                             View CV
                         </button>
-                        <a
-                            href="{{ $profile['featured_url'] }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-sm font-semibold transition-all duration-300"
-                        >
-                            DEL-MediCare
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                            </svg>
-                        </a>
                     </div>
                 </div>
 
-                <!-- Center Column: Formal Portrait with Interactive Cursor-Reveal Alter-Ego -->
-                <div class="lg:col-span-4 flex flex-col items-center order-1 lg:order-2 gsap-fade-up">
-                    <div
-                        x-data="portraitReveal()"
-                        @mousemove="onMove($event)"
-                        @mouseenter="onEnter($event)"
-                        @mouseleave="onLeave()"
-                        @click="toggleMobileReveal($event)"
-                        class="relative w-[290px] sm:w-[340px] aspect-[3/4] rounded-3xl overflow-hidden cursor-crosshair select-none group"
-                    >
-                        <!-- Soft radial backdrop glow -->
-                        <div class="absolute inset-0 bg-gradient-to-b from-brand-600/15 via-transparent to-midnight z-0"></div>
-
-                        <!-- Base Formal Portrait -->
+                <!-- Center Column: Clean, Full-Ratio Professional Portrait -->
+                <div class="lg:col-span-4 flex flex-col items-center order-1 lg:order-2 reveal-up">
+                    <div class="relative w-[270px] sm:w-[320px] aspect-square rounded-3xl overflow-hidden border border-white/15 bg-slate-900/60 shadow-2xl shadow-black/50 transition-all duration-300 hover:border-brand-500/45 hover:shadow-brand-600/20 hover:-translate-y-1">
                         <img
                             src="{{ asset('images/portfolio/profile-formal.jpg') }}"
                             alt="{{ $profile['name'] }}"
-                            class="relative z-10 w-full h-full object-cover object-top"
-                            draggable="false"
+                            class="w-full h-full object-cover object-center"
                         >
-
-                        <!-- Masked Superhero Alter-Ego Layer (Exact 1:1 Aligned over Formal Portrait) -->
-                        <div
-                            class="alter-ego-layer absolute inset-0 z-20 pointer-events-none"
-                            :style="`--mx: ${x}px; --my: ${y}px; --mr: ${active ? radius : 0}px; opacity: ${active ? 1 : 0};`"
-                        >
-                            <img
-                                src="{{ asset('images/portfolio/profile-formal.jpg') }}"
-                                alt="Alter Ego Base"
-                                class="w-full h-full object-cover object-top brightness-90 contrast-125 saturate-150"
-                                draggable="false"
-                            >
-                            <img
-                                src="{{ asset('images/portfolio/portrait-alter-ego.svg') }}"
-                                alt="Alter Ego Hero Overlay"
-                                class="absolute inset-0 w-full h-full object-cover object-top"
-                                draggable="false"
-                            >
-                        </div>
-
-                        <!-- Glowing Cursor Spotlight Ring -->
-                        <div
-                            x-show="active"
-                            x-transition.opacity.duration.200ms
-                            class="spotlight-ring absolute z-30 pointer-events-none rounded-full border border-red-400/70 -translate-x-1/2 -translate-y-1/2"
-                            :style="`left: ${x}px; top: ${y}px; width: ${radius * 1.65}px; height: ${radius * 1.65}px;`"
-                        ></div>
-
-                        <!-- Seamless Bottom Fade into Midnight Background -->
-                        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight via-midnight/75 to-transparent z-30 pointer-events-none"></div>
                     </div>
-
-                    <p class="mt-2 text-xs text-slate-400 flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                        </svg>
-                        Arahkan kursor ke foto untuk efek alter-ego
-                    </p>
                 </div>
 
-                <!-- Right Column: Short Bio + Location + View Projects CTA -->
-                <div class="lg:col-span-4 text-center lg:text-left order-3 gsap-fade-up">
+                <!-- Right Column: Professional Bio + Location + View Projects CTA -->
+                <div class="lg:col-span-4 text-center lg:text-left order-3 reveal-up">
                     <p class="text-slate-300 text-base sm:text-[1.03rem] leading-relaxed">
                         {{ $profile['bio'] }}
                     </p>
@@ -409,7 +311,7 @@
                         <button
                             type="button"
                             @click="jumpToPortfolioTab('projects')"
-                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
@@ -421,11 +323,11 @@
             </div>
 
             <!-- ===================================================== -->
-            <!-- SUB-SECTION: EDUCATION & EXPERIENCE (2 COLUMNS)       -->
+            <!-- SUB-SECTION: EDUCATION & EXPERIENCE (NO DATE BADGES)  -->
             <!-- ===================================================== -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 mb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 mb-24">
                 <!-- Left Column: Education -->
-                <div class="lg:col-span-5 gsap-fade-up">
+                <div class="lg:col-span-5 reveal-up">
                     <div class="flex items-center justify-between mb-8">
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Education</h3>
                         <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Academic</span>
@@ -435,25 +337,19 @@
                         @foreach($educations as $index => $edu)
                             <div class="relative group">
                                 <!-- Numbered Timeline Node -->
-                                <div class="absolute -left-10 top-1 w-8 h-8 rounded-full bg-white text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.3)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
+                                <div class="absolute -left-10 top-1 w-8 h-8 rounded-full bg-white text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.25)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
                                     {{ $index + 1 }}
                                 </div>
 
-                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/40 transition-all duration-300">
-                                    <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
-                                        <div class="flex items-center gap-3">
-                                            <!-- IT Del Emblem Badge -->
-                                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 border border-blue-400/30 flex items-center justify-center font-display font-bold text-xs text-white shrink-0 shadow-md">
-                                                ITD
-                                            </div>
-                                            <div>
-                                                <h4 class="font-bold text-base sm:text-lg text-white leading-snug">{{ $edu->organization }}</h4>
-                                                <p class="text-xs text-slate-400">{{ $edu->location }}</p>
-                                            </div>
+                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 border border-blue-400/30 flex items-center justify-center font-display font-bold text-xs text-white shrink-0 shadow-md">
+                                            ITD
                                         </div>
-                                        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-blue-300 whitespace-nowrap">
-                                            {{ $edu->period }}
-                                        </span>
+                                        <div>
+                                            <h4 class="font-bold text-base sm:text-lg text-white leading-snug">{{ $edu->organization }}</h4>
+                                            <p class="text-xs text-slate-400">{{ $edu->location }}</p>
+                                        </div>
                                     </div>
 
                                     <p class="font-semibold text-sm sm:text-base text-slate-100">{{ $edu->role }}</p>
@@ -473,15 +369,15 @@
                         @endforeach
                     </div>
 
-                    <!-- Highlight Stats Card under Education -->
-                    <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-brand-600/15 via-white/[0.03] to-cyan-500/10 border border-white/10">
+                    <!-- Highlight Focus Areas Card -->
+                    <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-brand-600/15 via-white/[0.03] to-cyan-500/10 border border-white/10 hover:border-brand-500/35 transition-colors duration-300">
                         <p class="text-xs uppercase tracking-widest text-blue-300 font-semibold mb-3">Core Focus Areas</p>
                         <div class="grid grid-cols-2 gap-3 text-sm">
-                            <div class="p-3 rounded-xl bg-midnight/60 border border-white/10">
+                            <div class="p-3.5 rounded-xl bg-midnight/60 border border-white/10 hover:border-brand-500/30 transition-colors">
                                 <p class="font-bold text-white">Data Analytics</p>
                                 <p class="text-xs text-slate-400 mt-0.5">EDA, BMN Dashboard, Microsoft Fabric</p>
                             </div>
-                            <div class="p-3 rounded-xl bg-midnight/60 border border-white/10">
+                            <div class="p-3.5 rounded-xl bg-midnight/60 border border-white/10 hover:border-brand-500/30 transition-colors">
                                 <p class="font-bold text-white">UI/UX &amp; Systems</p>
                                 <p class="text-xs text-slate-400 mt-0.5">Figma, Laravel Full-Stack, Prototyping</p>
                             </div>
@@ -490,7 +386,7 @@
                 </div>
 
                 <!-- Right Column: Experience -->
-                <div class="lg:col-span-7 gsap-fade-up">
+                <div class="lg:col-span-7 reveal-up">
                     <div class="flex items-center justify-between mb-8">
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Experience</h3>
                         <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Internship &amp; Organizations</span>
@@ -514,26 +410,21 @@
                                     {{ $index + 1 }}
                                 </div>
 
-                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/40 hover:bg-white/[0.05] transition-all duration-300">
-                                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
-                                        <div class="flex items-center gap-3">
-                                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $badge['bg'] }} border flex items-center justify-center font-display font-bold text-[11px] text-white shrink-0 shadow-md">
-                                                {{ $badge['code'] }}
-                                            </div>
-                                            <div>
-                                                <h4 class="font-bold text-base text-white leading-snug">{{ $exp->organization }}</h4>
-                                                <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
-                                                    <span>{{ $exp->type }}</span>
-                                                    @if($exp->location)
-                                                        <span>&bull;</span>
-                                                        <span>{{ $exp->location }}</span>
-                                                    @endif
-                                                </div>
+                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
+                                    <div class="flex items-center gap-3 mb-2.5">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $badge['bg'] }} border flex items-center justify-center font-display font-bold text-[11px] text-white shrink-0 shadow-md">
+                                            {{ $badge['code'] }}
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-base text-white leading-snug">{{ $exp->organization }}</h4>
+                                            <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
+                                                <span>{{ $exp->type }}</span>
+                                                @if($exp->location)
+                                                    <span>&bull;</span>
+                                                    <span>{{ $exp->location }}</span>
+                                                @endif
                                             </div>
                                         </div>
-                                        <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-blue-300 whitespace-nowrap">
-                                            {{ $exp->period }}
-                                        </span>
                                     </div>
 
                                     <p class="font-semibold text-sm sm:text-base text-blue-400">{{ $exp->role }}</p>
@@ -558,8 +449,8 @@
             <!-- ===================================================== -->
             <!-- SUB-SECTION: 3 INTERACTIVE 3D FOLDER COUNTERS         -->
             <!-- ===================================================== -->
-            <div class="pt-6 gsap-fade-up">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 max-w-5xl mx-auto pt-12">
+            <div class="pt-4 reveal-up">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 max-w-5xl mx-auto pt-10">
                     @php
                         $folders = [
                             [
@@ -591,7 +482,6 @@
                         >
                             <!-- Folder Back Plate + Tab -->
                             <div class="absolute inset-x-0 top-5 bottom-0 rounded-2xl bg-gradient-to-b from-[#1E293B] to-[#0F172A] border border-white/10 shadow-xl">
-                                <!-- Top Folder Tab Notch -->
                                 <div class="absolute -top-4 left-0 w-[44%] h-7 rounded-t-xl bg-[#1E293B] border-t border-l border-r border-white/10"></div>
                             </div>
 
@@ -611,7 +501,6 @@
 
                             <!-- Folder Front Translucent Glass Flap -->
                             <div class="folder-front absolute inset-x-0 top-12 bottom-0 z-20 rounded-2xl bg-gradient-to-br from-slate-800/85 via-[#0F172A]/90 to-[#090D16]/95 backdrop-blur-md border border-white/15 p-6 flex flex-col justify-end shadow-2xl">
-                                <!-- Glossy top highlight edge -->
                                 <div class="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
 
                                 <div class="flex items-end justify-between">
@@ -624,7 +513,6 @@
                                         </span>
                                     </div>
 
-                                    <!-- Decorative ooo pill matching reference -->
                                     <div class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 flex items-center gap-1 group-hover:border-brand-500/50 transition-colors">
                                         <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-brand-500"></span>
                                         <span class="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-blue-400"></span>
@@ -640,31 +528,23 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SCROLLYTELLING BRIDGE: GIANT "PORTFOLIO" DARK -> LIGHT    -->
+    <!-- CLEAN DARK -> LIGHT GRADIENT TRANSITION DIVIDER           -->
     <!-- ========================================================= -->
-    <div id="portfolio-transition" class="relative h-[115vh] bg-midnight overflow-x-clip">
-        <div id="portfolio-transition-stage" class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden topo-dark">
-            <h2
-                id="giant-portfolio-text"
-                class="font-display font-bold uppercase tracking-tight text-white select-none text-[16vw] leading-none will-change-transform"
-            >
-                PORTFOLIO
-            </h2>
-            <!-- White/Light wash overlay triggered on scroll end -->
-            <div id="light-mode-wash" class="absolute inset-0 bg-[#F8FAFC] opacity-0 pointer-events-none"></div>
-        </div>
-    </div>
+    <div aria-hidden="true" class="relative h-24 sm:h-32 bg-gradient-to-b from-midnight via-slate-900/20 to-[#F8FAFC]"></div>
 
     <!-- ========================================================= -->
     <!-- SECTION 3: PORTFOLIO (LIGHT MODE + TOPOGRAPHIC CONTOURS)  -->
     <!-- ========================================================= -->
-    <section id="portfolio" class="topo-light relative z-10 text-slate-900 pt-16 pb-24">
+    <section id="portfolio" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <!-- Section Header + Floating White Tab Switcher -->
-            <div class="flex flex-col items-center mb-12">
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600 mb-3">
+            <div class="flex flex-col items-center mb-12 reveal-up">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600 mb-2">
                     Selected Works &amp; Achievements
                 </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-8">
+                    Portfolio
+                </h2>
 
                 <div class="inline-flex items-center gap-1.5 sm:gap-2 p-2 rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/70">
                     <button
@@ -673,7 +553,7 @@
                         :class="portfolioTab === 'projects'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300"
+                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
@@ -688,7 +568,7 @@
                         :class="portfolioTab === 'certificates'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300"
+                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
@@ -703,7 +583,7 @@
                         :class="portfolioTab === 'awards'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300"
+                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
@@ -715,13 +595,13 @@
             </div>
 
             <!-- Horizontal Carousel Container with Left/Right Circular Blue Arrows -->
-            <div class="relative">
+            <div class="relative reveal-up">
                 <!-- Left Arrow Button -->
                 <button
                     type="button"
                     @click="scrollCarousel(-1)"
                     aria-label="Slide Left"
-                    class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95"
+                    class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
@@ -733,7 +613,7 @@
                     type="button"
                     @click="scrollCarousel(1)"
                     aria-label="Slide Right"
-                    class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95"
+                    class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                 >
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -744,18 +624,20 @@
                 <div
                     x-show="portfolioTab === 'projects'"
                     x-ref="carouselProjects"
-                    x-transition.opacity.duration.300ms
+                    x-transition:enter="transition ease-out duration-250"
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0"
                     class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
                 >
                     @foreach($projects as $project)
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-slate-300/60 border border-slate-200/80 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
+                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
                             <div class="relative h-52 bg-slate-100 overflow-hidden group">
                                 <img
                                     src="{{ asset(ltrim($project->image_path, '/')) }}"
                                     alt="{{ $project->title }}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 >
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-[11px] font-bold text-brand-700 shadow-sm">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur text-[11px] font-bold text-brand-700 shadow-sm">
                                     {{ $project->category }}
                                 </span>
                             </div>
@@ -811,19 +693,20 @@
                 <div
                     x-show="portfolioTab === 'certificates'"
                     x-ref="carouselCertificates"
-                    x-transition.opacity.duration.300ms
+                    x-transition:enter="transition ease-out duration-250"
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0"
                     x-cloak
                     class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
                 >
                     @foreach($certificates as $cert)
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-slate-300/60 border border-slate-200/80 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
+                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
                             <div class="relative h-60 bg-slate-100 overflow-hidden">
                                 <img
                                     src="{{ asset(ltrim($cert->image_path, '/')) }}"
                                     alt="{{ $cert->title }}"
                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                 >
-                                <!-- Hover Dark Glass Overlay + View Certificate CTA -->
                                 <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4">
                                     <button
                                         type="button"
@@ -870,12 +753,14 @@
                 <div
                     x-show="portfolioTab === 'awards'"
                     x-ref="carouselAwards"
-                    x-transition.opacity.duration.300ms
+                    x-transition:enter="transition ease-out duration-250"
+                    x-transition:enter-start="opacity-0 translate-y-2"
+                    x-transition:enter-end="opacity-100 translate-y-0"
                     x-cloak
                     class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
                 >
                     @foreach($awards as $award)
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-slate-300/60 border border-slate-200/80 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
+                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
                             <div class="relative h-60 bg-slate-100 overflow-hidden">
                                 <img
                                     src="{{ asset(ltrim($award->image_path, '/')) }}"
@@ -930,81 +815,45 @@
 
                 <!-- Mobile Slide Controls -->
                 <div class="flex sm:hidden items-center justify-center gap-3 mt-5">
-                    <button type="button" @click="scrollCarousel(-1)" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center shadow">
+                    <button type="button" @click="scrollCarousel(-1)" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center shadow cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
-                    <button type="button" @click="scrollCarousel(1)" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center shadow">
+                    <button type="button" @click="scrollCarousel(1)" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center shadow cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                     </button>
                 </div>
             </div>
 
             <!-- ===================================================== -->
-            <!-- PHOTO COLLAGE / GALERI MOMEN (SCATTERED POLAROIDS)    -->
+            <!-- CLEAN EDITORIAL GALLERY GRID (MILESTONES & MOMENTS)   -->
             <!-- ===================================================== -->
-            <div id="moments-collage" class="mt-28 sm:mt-36">
+            <div id="moments-collage" class="mt-24 sm:mt-28 reveal-up">
                 <div class="text-center mb-12">
                     <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Galeri Momen &amp; Dokumentasi</span>
                     <h3 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
-                        Milestones Across Campus &amp; National Stages
+                        Milestones &amp; Visual Highlights
                     </h3>
                     <p class="mt-2 text-sm text-slate-500 max-w-xl mx-auto">
-                        Jejak dokumentasi kompetisi nasional, riset ilmiah, pengembangan produk digital, dan aktivitas kemahasiswaan di Institut Teknologi Del.
+                        Jejak dokumentasi kompetisi nasional, riset ilmiah, pengembangan produk digital, dan aktivitas profesional.
                     </p>
                 </div>
 
-                <!-- Desktop Scattered Polaroid Spread (Animated with GSAP ScrollTrigger) -->
-                @php
-                    $collageCoords = [
-                        ['x' => -290, 'y' => -115, 'r' => -9],
-                        ['x' => -90,  'y' => -145, 'r' => 5],
-                        ['x' => 115,  'y' => -130, 'r' => -6],
-                        ['x' => 305,  'y' => -95,  'r' => 10],
-                        ['x' => -265, 'y' => 110,  'r' => 7],
-                        ['x' => -70,  'y' => 135,  'r' => -5],
-                        ['x' => 125,  'y' => 120,  'r' => 8],
-                        ['x' => 300,  'y' => 115,  'r' => -8],
-                    ];
-                @endphp
-
-                <!-- Desktop Interactive Scatter Stage -->
-                <div class="hidden lg:flex relative h-[540px] items-center justify-center">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     @foreach($galleryMoments as $idx => $moment)
-                        @php $coord = $collageCoords[$idx] ?? ['x' => 0, 'y' => 0, 'r' => 0]; @endphp
                         <figure
-                            class="collage-card absolute w-[225px] bg-white p-2.5 pb-4 rounded-2xl shadow-xl shadow-slate-900/10 border border-slate-200/80 cursor-pointer transition-shadow duration-300 hover:shadow-2xl hover:z-40"
-                            data-tx="{{ $coord['x'] }}"
-                            data-ty="{{ $coord['y'] }}"
-                            data-tr="{{ $coord['r'] }}"
+                            class="group bg-white p-2.5 pb-4 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 cursor-pointer transition-all duration-300 hover:-translate-y-1"
                             @click="openDetailModal('moments', {{ $idx }})"
                         >
-                            <div class="h-36 rounded-xl overflow-hidden bg-slate-100">
+                            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
                                 <img
                                     src="{{ asset(ltrim($moment['image'], '/')) }}"
                                     alt="{{ $moment['caption'] }}"
-                                    class="w-full h-full object-cover object-top"
+                                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                                 >
                             </div>
-                            <figcaption class="mt-2.5 px-1">
+                            <figcaption class="mt-3 px-1">
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">{{ $moment['tag'] }}</span>
-                                <p class="text-xs font-semibold text-slate-800 truncate">{{ $moment['caption'] }}</p>
-                            </figcaption>
-                        </figure>
-                    @endforeach
-                </div>
-
-                <!-- Mobile / Tablet Responsive Polaroid Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:hidden">
-                    @foreach($galleryMoments as $idx => $moment)
-                        <figure
-                            class="bg-white p-2 pb-3 rounded-2xl shadow-md border border-slate-200/80 cursor-pointer transition-transform duration-300 {{ $idx % 2 === 0 ? '-rotate-1' : 'rotate-1' }} hover:rotate-0"
-                            @click="openDetailModal('moments', {{ $idx }})"
-                        >
-                            <div class="h-28 sm:h-32 rounded-xl overflow-hidden bg-slate-100">
-                                <img src="{{ asset(ltrim($moment['image'], '/')) }}" alt="{{ $moment['caption'] }}" class="w-full h-full object-cover object-top">
-                            </div>
-                            <figcaption class="mt-2 px-1">
-                                <p class="text-[11px] font-semibold text-slate-800 truncate">{{ $moment['caption'] }}</p>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-0.5">{{ $moment['caption'] }}</p>
                             </figcaption>
                         </figure>
                     @endforeach
@@ -1018,7 +867,7 @@
     <!-- ========================================================= -->
     <section id="contact" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12 reveal-up">
                 <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Get In Touch</span>
                 <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
                     Let's Collaborate &amp; Connect
@@ -1028,7 +877,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch reveal-up">
                 <!-- LEFT COLUMN: HUBUNGI FORM CARD -->
                 <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
                     <div>
@@ -1154,7 +1003,7 @@
                     </div>
                 </div>
 
-                <!-- RIGHT COLUMN: FIND ME CARD + CLEAN PORTRAIT -->
+                <!-- RIGHT COLUMN: FIND ME CARD + FULL-PROPORTION PORTRAIT -->
                 <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -1222,15 +1071,15 @@
                         </div>
                     </div>
 
-                    <!-- Clean Portrait Card below Find Me links -->
-                    <div class="mt-6 relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 aspect-[16/10] sm:aspect-[16/11]">
+                    <!-- Full-Ratio Natural Portrait Card (1:1 Square matching 640x640 image) -->
+                    <div class="mt-6 w-full max-w-[330px] mx-auto relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-md aspect-square">
                         <img
                             src="{{ asset('images/portfolio/profile-card.jpg') }}"
                             alt="{{ $profile['name'] }}"
-                            class="w-full h-full object-cover object-top"
+                            class="w-full h-full object-cover object-center"
                         >
-                        <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-slate-900/90 via-slate-900/45 to-transparent text-white">
-                            <p class="font-display font-bold text-base">{{ $profile['short_name'] }}</p>
+                        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent text-white">
+                            <p class="font-display font-bold text-sm sm:text-base">{{ $profile['short_name'] }}</p>
                             <p class="text-xs text-blue-200">{{ $profile['location'] }}</p>
                         </div>
                     </div>
@@ -1248,7 +1097,7 @@
             <button
                 type="button"
                 @click="scrollToSection('home')"
-                class="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 font-semibold"
+                class="inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 font-semibold cursor-pointer"
             >
                 <span>Back to Top</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1267,30 +1116,27 @@
         @keydown.escape.window="detailModal.open = false"
         class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
     >
-        <!-- Backdrop -->
         <div
             x-show="detailModal.open"
-            x-transition.opacity.duration.250ms
+            x-transition.opacity.duration.200ms
             @click="detailModal.open = false"
             class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
         ></div>
 
-        <!-- Dialog Panel -->
         <div
             x-show="detailModal.open"
-            x-transition:enter="transition ease-out duration-250"
-            x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-3"
             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
             class="relative z-10 w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-900"
         >
-            <!-- Close Button -->
             <button
                 type="button"
                 @click="detailModal.open = false"
-                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur transition"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur transition cursor-pointer"
                 aria-label="Close modal"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1299,7 +1145,6 @@
             </button>
 
             <div class="overflow-y-auto thin-scroll-light">
-                <!-- Preview Image Banner -->
                 <div class="bg-slate-100 max-h-[380px] flex items-center justify-center overflow-hidden border-b border-slate-100">
                     <img
                         :src="detailModal.item.image"
@@ -1308,7 +1153,6 @@
                     >
                 </div>
 
-                <!-- Body Content -->
                 <div class="p-6 sm:p-8">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider" x-text="detailModal.item.type"></span>
@@ -1343,22 +1187,12 @@
                                     </svg>
                                 </a>
                             </template>
-                            <template x-if="detailModal.item.secondaryUrl">
-                                <a
-                                    :href="detailModal.item.secondaryUrl"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition"
-                                >
-                                    <span x-text="detailModal.item.secondaryLabel || 'Repository'"></span>
-                                </a>
-                            </template>
                         </div>
 
                         <button
                             type="button"
                             @click="detailModal.open = false"
-                            class="px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-sm font-semibold transition"
+                            class="px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-sm font-semibold transition cursor-pointer"
                         >
                             Tutup
                         </button>
@@ -1375,13 +1209,13 @@
         x-show="cvModalOpen"
         x-cloak
         @keydown.escape.window="cvModalOpen = false"
-        class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+        class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
     >
         <div x-show="cvModalOpen" x-transition.opacity @click="cvModalOpen = false" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
 
         <div
             x-show="cvModalOpen"
-            x-transition:enter="transition ease-out duration-250"
+            x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 scale-95"
             x-transition:enter-end="opacity-100 scale-100"
             class="relative z-10 w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-900"
@@ -1395,14 +1229,14 @@
                     <button
                         type="button"
                         onclick="window.print()"
-                        class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition"
+                        class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition cursor-pointer"
                     >
                         Print / Save PDF
                     </button>
                     <button
                         type="button"
                         @click="cvModalOpen = false"
-                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
                     >&times;</button>
                 </div>
             </div>
@@ -1415,7 +1249,6 @@
                         <span>{{ $profile['location'] }}</span>
                         <span>&bull; {{ $profile['email'] }}</span>
                         <span>&bull; {{ $profile['phone'] }}</span>
-                        <span>&bull; {{ $profile['featured_url'] }}</span>
                     </div>
                     <p class="mt-3 text-sm text-slate-600 leading-relaxed">{{ $profile['bio'] }}</p>
                 </div>
@@ -1423,12 +1256,9 @@
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Pendidikan</h3>
                     @foreach($educations as $edu)
-                        <div class="flex justify-between gap-2 text-sm">
-                            <div>
-                                <p class="font-bold text-slate-900">{{ $edu->organization }}</p>
-                                <p class="text-slate-600">{{ $edu->role }} — {{ $edu->location }}</p>
-                            </div>
-                            <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">{{ $edu->period }}</span>
+                        <div class="text-sm">
+                            <p class="font-bold text-slate-900">{{ $edu->organization }}</p>
+                            <p class="text-slate-600">{{ $edu->role }} — {{ $edu->location }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -1438,10 +1268,7 @@
                     <div class="space-y-3.5">
                         @foreach($experiences as $exp)
                             <div class="text-sm">
-                                <div class="flex justify-between gap-2">
-                                    <p class="font-bold text-slate-900">{{ $exp->role }} — <span class="font-semibold text-slate-700">{{ $exp->organization }}</span></p>
-                                    <span class="text-xs font-semibold text-slate-500 whitespace-nowrap">{{ $exp->period }}</span>
-                                </div>
+                                <p class="font-bold text-slate-900">{{ $exp->role }} — <span class="font-semibold text-slate-700">{{ $exp->organization }}</span></p>
                                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $exp->description }}</p>
                             </div>
                         @endforeach
@@ -1471,38 +1298,9 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- ALPINE.JS STATE + GSAP SCROLLTRIGGER ENGINE               -->
+    <!-- ALPINE.JS STATE + LIGHTWEIGHT INTERSECTIONOBSERVER        -->
     <!-- ========================================================= -->
     <script>
-        function portraitReveal() {
-            return {
-                x: 160,
-                y: 150,
-                radius: 122,
-                active: false,
-                onMove(e) {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    this.x = e.clientX - rect.left;
-                    this.y = e.clientY - rect.top;
-                    this.active = true;
-                },
-                onEnter(e) {
-                    this.onMove(e);
-                },
-                onLeave() {
-                    this.active = false;
-                },
-                toggleMobileReveal(e) {
-                    if (window.matchMedia('(hover: none)').matches) {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        this.x = e.clientX - rect.left;
-                        this.y = e.clientY - rect.top;
-                        this.active = !this.active;
-                    }
-                }
-            };
-        }
-
         function portfolioApp() {
             const portfolioCatalog = {
                 projects: @js($projects->map(fn ($p) => [
@@ -1515,8 +1313,6 @@
                     'tags' => $p->tech_stack ?? [],
                     'primaryUrl' => $p->demo_url,
                     'primaryLabel' => 'Visit Live Website',
-                    'secondaryUrl' => null,
-                    'secondaryLabel' => null,
                 ])->values()),
                 certificates: @js($certificates->map(fn ($c) => [
                     'type' => 'Certificate',
@@ -1528,8 +1324,6 @@
                     'tags' => [$c->category],
                     'primaryUrl' => $c->credential_url,
                     'primaryLabel' => 'Verify Credential',
-                    'secondaryUrl' => null,
-                    'secondaryLabel' => null,
                 ])->values()),
                 awards: @js($awards->map(fn ($a) => [
                     'type' => 'Award',
@@ -1541,8 +1335,6 @@
                     'tags' => array_values(array_filter([$a->location, $a->award_date])),
                     'primaryUrl' => null,
                     'primaryLabel' => null,
-                    'secondaryUrl' => null,
-                    'secondaryLabel' => null,
                 ])->values()),
                 moments: @js(collect($galleryMoments)->map(fn ($m) => [
                     'type' => $m['tag'],
@@ -1554,8 +1346,6 @@
                     'tags' => [$m['tag']],
                     'primaryUrl' => null,
                     'primaryLabel' => null,
-                    'secondaryUrl' => null,
-                    'secondaryLabel' => null,
                 ])->values()),
             };
 
@@ -1578,38 +1368,21 @@
                     item: {}
                 },
 
-                // Contact Form State
                 contactForm: { name: '', email: '', message: '' },
                 contactSubmitting: false,
                 contactFeedback: { type: '', message: '' },
 
                 init() {
-                    const boot = () => {
-                        this.updatePill();
-                        this.initScrollAnimations();
-                        if (typeof ScrollTrigger !== 'undefined') {
-                            ScrollTrigger.refresh();
-                            setTimeout(() => {
-                                this.updatePill();
-                                ScrollTrigger.refresh();
-                            }, 450);
-                        }
-                    };
-
                     this.$nextTick(() => {
                         this.updatePill();
-                        if (document.readyState === 'complete') {
-                            boot();
-                        } else {
-                            window.addEventListener('load', boot, { once: true });
-                        }
+                        this.initRevealObserver();
+                        this.initSectionTracking();
+
                         if (document.fonts && document.fonts.ready) {
                             document.fonts.ready.then(() => this.updatePill());
                         }
-                        window.addEventListener('resize', () => {
-                            this.updatePill();
-                            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
-                        });
+                        window.addEventListener('load', () => this.updatePill(), { once: true });
+                        window.addEventListener('resize', () => this.updatePill());
                     });
                 },
 
@@ -1701,114 +1474,53 @@
                     }
                 },
 
-                initScrollAnimations() {
-                    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-                    gsap.registerPlugin(ScrollTrigger);
+                initRevealObserver() {
+                    if (!('IntersectionObserver' in window)) return;
+                    document.documentElement.classList.add('reveal-ready');
 
-                    // Prevent duplicate ScrollTriggers on re-init
-                    ScrollTrigger.getAll().forEach(t => t.kill());
+                    const revealItems = document.querySelectorAll('.reveal-up');
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-                    // 1. Hero Parallax + WELCOME TO MY PORTFOLIO Zoom-Out / Rise
-                    const heroTl = gsap.timeline({
-                        scrollTrigger: {
-                            trigger: '#home',
-                            start: 'top top',
-                            end: 'bottom top',
-                            scrub: 0.7,
-                        }
-                    });
-
-                    heroTl
-                        .fromTo('#hero-title-wrap', { y: 40, scale: 0.92, opacity: 0.92 }, { y: -55, scale: 1.12, opacity: 1, ease: 'none' }, 0)
-                        .to('#hero-bg', { scale: 1.18, y: -45, ease: 'none' }, 0)
-                        .to('#hero-silhouette', { y: 38, scale: 1.07, ease: 'none' }, 0)
-                        .to('#hero-scroll-cue', { opacity: 0, y: 18, ease: 'none' }, 0);
-
-                    // 2. Smooth entrance reveals inside About Me (never traps elements invisible)
-                    gsap.utils.toArray('.gsap-fade-up').forEach((el) => {
+                    revealItems.forEach((el) => {
                         const rect = el.getBoundingClientRect();
                         if (rect.top < window.innerHeight * 0.95) {
-                            gsap.set(el, { y: 0, opacity: 1 });
-                            return;
+                            el.classList.add('is-visible');
+                        } else {
+                            observer.observe(el);
                         }
-                        gsap.fromTo(el,
-                            { y: 28, opacity: 0 },
-                            {
-                                y: 0,
-                                opacity: 1,
-                                duration: 0.75,
-                                ease: 'power3.out',
-                                immediateRender: false,
-                                scrollTrigger: {
-                                    trigger: el,
-                                    start: 'top 92%',
-                                    once: true,
-                                }
+                    });
+                },
+
+                initSectionTracking() {
+                    const sectionIds = ['home', 'about', 'portfolio', 'contact'];
+                    const updateFromScroll = () => {
+                        const scrollMid = window.scrollY + window.innerHeight * 0.38;
+                        let current = 'home';
+
+                        sectionIds.forEach((id) => {
+                            const el = document.getElementById(id);
+                            if (el && el.offsetTop <= scrollMid) {
+                                current = id;
                             }
-                        );
-                    });
+                        });
 
-                    // 3. Dramatic Giant "PORTFOLIO" Zoom + Dark-to-Light Theme Transition
-                    const transTl = gsap.timeline({
-                        scrollTrigger: {
-                            trigger: '#portfolio-transition',
-                            start: 'top bottom',
-                            end: 'bottom bottom',
-                            scrub: 0.8,
+                        this.setActiveSection(current);
+
+                        const portfolioEl = document.getElementById('portfolio');
+                        if (portfolioEl) {
+                            this.isLightMode = (window.scrollY + 110) >= portfolioEl.offsetTop;
                         }
-                    });
+                    };
 
-                    transTl
-                        .fromTo('#giant-portfolio-text', { scale: 0.78, opacity: 0.35 }, { scale: 2.35, opacity: 1, ease: 'power1.in' }, 0)
-                        .to('#light-mode-wash', { opacity: 1, ease: 'power2.in' }, 0.55);
-
-                    // 4. Scattered Photo Collage Spread Animation (Desktop)
-                    const collageCards = gsap.utils.toArray('.collage-card');
-                    if (collageCards.length) {
-                        collageCards.forEach((card, i) => {
-                            const tx = parseFloat(card.dataset.tx || 0);
-                            const ty = parseFloat(card.dataset.ty || 0);
-                            const tr = parseFloat(card.dataset.tr || 0);
-
-                            gsap.fromTo(card,
-                                { x: 0, y: 24, rotation: (i % 2 === 0 ? -3 : 3), scale: 0.78, opacity: 0.4 },
-                                {
-                                    x: tx,
-                                    y: ty,
-                                    rotation: tr,
-                                    scale: 1,
-                                    opacity: 1,
-                                    ease: 'power2.out',
-                                    scrollTrigger: {
-                                        trigger: '#moments-collage',
-                                        start: 'top 85%',
-                                        end: 'center 52%',
-                                        scrub: 1,
-                                    }
-                                }
-                            );
-                        });
-                    }
-
-                    // 5. Active Navigation Pill & Light/Dark Navbar Mode Tracking
-                    ['home', 'about', 'portfolio', 'contact'].forEach((sectionId) => {
-                        ScrollTrigger.create({
-                            trigger: `#${sectionId}`,
-                            start: 'top 45%',
-                            end: 'bottom 45%',
-                            onEnter: () => this.setActiveSection(sectionId),
-                            onEnterBack: () => this.setActiveSection(sectionId),
-                        });
-                    });
-
-                    ScrollTrigger.create({
-                        trigger: '#portfolio',
-                        start: 'top 35%',
-                        endTrigger: '#contact',
-                        end: 'bottom top',
-                        onEnter: () => { this.isLightMode = true; },
-                        onLeaveBack: () => { this.isLightMode = false; },
-                    });
+                    updateFromScroll();
+                    window.addEventListener('scroll', updateFromScroll, { passive: true });
                 }
             };
         }

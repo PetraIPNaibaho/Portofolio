@@ -4,15 +4,13 @@ namespace Tests\Feature;
 
 use Database\Seeders\PortfolioSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PortfolioTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_portfolio_homepage_loads_authentic_seeded_content(): void
+    public function test_portfolio_homepage_renders_updated_content_without_comments_or_github(): void
     {
         $this->seed(PortfolioSeeder::class);
 
@@ -24,7 +22,27 @@ class PortfolioTest extends TestCase
         $response->assertSee('SIAP EMAS');
         $response->assertSee('4EXG16R4DPRL');
         $response->assertSee('Bronze Medal (Ketua Tim)');
-        $response->assertSee('Kementerian Keuangan Republik Indonesia');
+        $response->assertSee('profile-formal.jpg');
+        $response->assertSee('profile-card.jpg');
+        $response->assertSee("openDetailModal('projects', 0)", false);
+        $response->assertSee("openDetailModal('certificates', 0)", false);
+        $response->assertSee("openDetailModal('awards', 0)", false);
+
+        // Verify removed features are completely gone
+        $response->assertDontSee('Tulis Komentar');
+        $response->assertDontSee('Live Guestbook');
+        $response->assertDontSee('@zerofiften21');
+        $response->assertDontSee('GitHub');
+    }
+
+    public function test_comments_endpoint_is_removed(): void
+    {
+        $response = $this->postJson('/comments', [
+            'name' => 'Test Visitor',
+            'body' => 'Should return 404',
+        ]);
+
+        $response->assertStatus(404);
     }
 
     public function test_visitor_can_submit_contact_message_via_ajax(): void
@@ -43,29 +61,6 @@ class PortfolioTest extends TestCase
         $this->assertDatabaseHas('messages', [
             'name' => 'Budi Santoso',
             'email' => 'budi@example.com',
-        ]);
-    }
-
-    public function test_visitor_can_post_comment_with_optional_avatar(): void
-    {
-        Storage::fake('public');
-
-        $avatar = UploadedFile::fake()->image('avatar.jpg', 200, 200);
-
-        $response = $this->post('/comments', [
-            'name' => 'Sinta Dewi',
-            'body' => 'Portofolio scrollytelling-nya keren banget!',
-            'avatar' => $avatar,
-        ], ['Accept' => 'application/json']);
-
-        $response->assertStatus(201)
-            ->assertJsonPath('status', 'success')
-            ->assertJsonPath('comment.name', 'Sinta Dewi')
-            ->assertJsonPath('comment.initials', 'SD');
-
-        $this->assertDatabaseHas('comments', [
-            'name' => 'Sinta Dewi',
-            'body' => 'Portofolio scrollytelling-nya keren banget!',
         ]);
     }
 }

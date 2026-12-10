@@ -347,7 +347,7 @@
 
                         <!-- Base Formal Portrait -->
                         <img
-                            src="{{ asset('images/portfolio/portrait-formal.jpg') }}"
+                            src="{{ asset('images/portfolio/profile-formal.jpg') }}"
                             alt="{{ $profile['name'] }}"
                             class="relative z-10 w-full h-full object-cover object-top"
                             draggable="false"
@@ -359,7 +359,7 @@
                             :style="`--mx: ${x}px; --my: ${y}px; --mr: ${active ? radius : 0}px; opacity: ${active ? 1 : 0};`"
                         >
                             <img
-                                src="{{ asset('images/portfolio/portrait-formal.jpg') }}"
+                                src="{{ asset('images/portfolio/profile-formal.jpg') }}"
                                 alt="Alter Ego Base"
                                 class="w-full h-full object-cover object-top brightness-90 contrast-125 saturate-150"
                                 draggable="false"
@@ -776,23 +776,11 @@
                                     </div>
                                 @endif
 
-                                <div class="mt-6 flex items-center justify-between gap-3">
+                                <div class="mt-6 flex items-center justify-between gap-3 relative z-10">
                                     <button
                                         type="button"
-                                        @click='openDetailModal(@js([
-                                            "type" => "Project",
-                                            "title" => $project->title,
-                                            "subtitle" => $project->category,
-                                            "meta" => $project->demo_url ? "Live Production" : "Prototype & Research",
-                                            "description" => $project->description,
-                                            "image" => asset(ltrim($project->image_path, "/")),
-                                            "tags" => $project->tech_stack ?? [],
-                                            "primaryUrl" => $project->demo_url,
-                                            "primaryLabel" => "Visit Live Website",
-                                            "secondaryUrl" => $project->repo_url,
-                                            "secondaryLabel" => "GitHub Profile",
-                                        ]))'
-                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+                                        @click="openDetailModal('projects', {{ $loop->index }})"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
                                     >
                                         <span>Details</span>
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -836,23 +824,11 @@
                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                 >
                                 <!-- Hover Dark Glass Overlay + View Certificate CTA -->
-                                <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                                <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4">
                                     <button
                                         type="button"
-                                        @click='openDetailModal(@js([
-                                            "type" => "Certificate",
-                                            "title" => $cert->title,
-                                            "subtitle" => $cert->issuer,
-                                            "meta" => $cert->issued_date . ($cert->credential_id ? " · ID: " . $cert->credential_id : ""),
-                                            "description" => "Diterbitkan oleh " . $cert->issuer . " pada " . $cert->issued_date . "." . ($cert->credential_id ? "\n\nNomor / ID Kredensial: " . $cert->credential_id : ""),
-                                            "image" => asset(ltrim($cert->image_path, "/")),
-                                            "tags" => [$cert->category],
-                                            "primaryUrl" => $cert->credential_url,
-                                            "primaryLabel" => "Verify Credential",
-                                            "secondaryUrl" => null,
-                                            "secondaryLabel" => null,
-                                        ]))'
-                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105"
+                                        @click="openDetailModal('certificates', {{ $loop->index }})"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -873,26 +849,14 @@
                                     <p class="mt-1 text-xs text-slate-500">{{ $cert->issuer }}</p>
                                 </div>
 
-                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between relative z-10">
                                     <span class="text-[11px] font-mono text-slate-500 truncate max-w-[190px]">
                                         {{ $cert->credential_id ?: 'Verified Document' }}
                                     </span>
                                     <button
                                         type="button"
-                                        @click='openDetailModal(@js([
-                                            "type" => "Certificate",
-                                            "title" => $cert->title,
-                                            "subtitle" => $cert->issuer,
-                                            "meta" => $cert->issued_date . ($cert->credential_id ? " · ID: " . $cert->credential_id : ""),
-                                            "description" => "Diterbitkan oleh " . $cert->issuer . " pada " . $cert->issued_date . "." . ($cert->credential_id ? "\n\nNomor / ID Kredensial: " . $cert->credential_id : ""),
-                                            "image" => asset(ltrim($cert->image_path, "/")),
-                                            "tags" => [$cert->category],
-                                            "primaryUrl" => $cert->credential_url,
-                                            "primaryLabel" => "Verify Credential",
-                                            "secondaryUrl" => null,
-                                            "secondaryLabel" => null,
-                                        ]))'
-                                        class="text-xs font-semibold text-brand-600 hover:text-brand-700"
+                                        @click="openDetailModal('certificates', {{ $loop->index }})"
+                                        class="text-xs font-semibold text-brand-600 hover:text-brand-700 cursor-pointer"
                                     >
                                         View Certificate &rarr;
                                     </button>
@@ -922,23 +886,11 @@
                                     {{ $award->award_date }}
                                 </span>
 
-                                <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                                <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4">
                                     <button
                                         type="button"
-                                        @click='openDetailModal(@js([
-                                            "type" => "Award",
-                                            "title" => $award->title,
-                                            "subtitle" => $award->event_name,
-                                            "meta" => $award->organizer . " · " . $award->location . " (" . $award->award_date . ")",
-                                            "description" => $award->description,
-                                            "image" => asset(ltrim($award->image_path, "/")),
-                                            "tags" => array_filter([$award->location, $award->award_date]),
-                                            "primaryUrl" => null,
-                                            "primaryLabel" => null,
-                                            "secondaryUrl" => null,
-                                            "secondaryLabel" => null,
-                                        ]))'
-                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105"
+                                        @click="openDetailModal('awards', {{ $loop->index }})"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -956,7 +908,7 @@
                                     <p class="mt-1.5 text-xs text-slate-500 line-clamp-2">{{ $award->organizer }}</p>
                                 </div>
 
-                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between relative z-10">
                                     <span class="text-xs text-slate-500 flex items-center gap-1">
                                         <svg class="w-3.5 h-3.5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -965,20 +917,8 @@
                                     </span>
                                     <button
                                         type="button"
-                                        @click='openDetailModal(@js([
-                                            "type" => "Award",
-                                            "title" => $award->title,
-                                            "subtitle" => $award->event_name,
-                                            "meta" => $award->organizer . " · " . $award->location . " (" . $award->award_date . ")",
-                                            "description" => $award->description,
-                                            "image" => asset(ltrim($award->image_path, "/")),
-                                            "tags" => array_filter([$award->location, $award->award_date]),
-                                            "primaryUrl" => null,
-                                            "primaryLabel" => null,
-                                            "secondaryUrl" => null,
-                                            "secondaryLabel" => null,
-                                        ]))'
-                                        class="text-xs font-semibold text-brand-600 hover:text-brand-700"
+                                        @click="openDetailModal('awards', {{ $loop->index }})"
+                                        class="text-xs font-semibold text-brand-600 hover:text-brand-700 cursor-pointer"
                                     >
                                         Details &rarr;
                                     </button>
@@ -1036,25 +976,13 @@
                             data-tx="{{ $coord['x'] }}"
                             data-ty="{{ $coord['y'] }}"
                             data-tr="{{ $coord['r'] }}"
-                            @click='openDetailModal(@js([
-                                "type" => $moment["tag"],
-                                "title" => $moment["caption"],
-                                "subtitle" => "Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho",
-                                "meta" => $moment["tag"],
-                                "description" => "Dokumentasi pencapaian dan aktivitas pada " . $moment["caption"] . ".",
-                                "image" => asset(ltrim($moment["image"], "/")),
-                                "tags" => [$moment["tag"]],
-                                "primaryUrl" => null,
-                                "primaryLabel" => null,
-                                "secondaryUrl" => null,
-                                "secondaryLabel" => null,
-                            ]))'
+                            @click="openDetailModal('moments', {{ $idx }})"
                         >
                             <div class="h-36 rounded-xl overflow-hidden bg-slate-100">
                                 <img
                                     src="{{ asset(ltrim($moment['image'], '/')) }}"
                                     alt="{{ $moment['caption'] }}"
-                                    class="w-full h-full object-cover"
+                                    class="w-full h-full object-cover object-top"
                                 >
                             </div>
                             <figcaption class="mt-2.5 px-1">
@@ -1069,23 +997,11 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:hidden">
                     @foreach($galleryMoments as $idx => $moment)
                         <figure
-                            class="bg-white p-2 pb-3 rounded-2xl shadow-md border border-slate-200/80 transition-transform duration-300 {{ $idx % 2 === 0 ? '-rotate-1' : 'rotate-1' }} hover:rotate-0"
-                            @click='openDetailModal(@js([
-                                "type" => $moment["tag"],
-                                "title" => $moment["caption"],
-                                "subtitle" => "Dokumentasi Momen",
-                                "meta" => $moment["tag"],
-                                "description" => "Dokumentasi pencapaian dan aktivitas pada " . $moment["caption"] . ".",
-                                "image" => asset(ltrim($moment["image"], "/")),
-                                "tags" => [$moment["tag"]],
-                                "primaryUrl" => null,
-                                "primaryLabel" => null,
-                                "secondaryUrl" => null,
-                                "secondaryLabel" => null,
-                            ]))'
+                            class="bg-white p-2 pb-3 rounded-2xl shadow-md border border-slate-200/80 cursor-pointer transition-transform duration-300 {{ $idx % 2 === 0 ? '-rotate-1' : 'rotate-1' }} hover:rotate-0"
+                            @click="openDetailModal('moments', {{ $idx }})"
                         >
                             <div class="h-28 sm:h-32 rounded-xl overflow-hidden bg-slate-100">
-                                <img src="{{ asset(ltrim($moment['image'], '/')) }}" alt="{{ $moment['caption'] }}" class="w-full h-full object-cover">
+                                <img src="{{ asset(ltrim($moment['image'], '/')) }}" alt="{{ $moment['caption'] }}" class="w-full h-full object-cover object-top">
                             </div>
                             <figcaption class="mt-2 px-1">
                                 <p class="text-[11px] font-semibold text-slate-800 truncate">{{ $moment['caption'] }}</p>
@@ -1098,24 +1014,32 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECTION 4: CONTACT, FIND ME & REAL-TIME GUESTBOOK         -->
+    <!-- SECTION 4: CONTACT & FIND ME (BALANCED 2-COLUMN LAYOUT)   -->
     <!-- ========================================================= -->
     <section id="contact" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Get In Touch</span>
+                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                    Let's Collaborate &amp; Connect
+                </h2>
+                <p class="mt-2 text-sm text-slate-500 max-w-xl mx-auto">
+                    Terbuka untuk diskusi proyek analisis data, perancangan UI/UX, riset, maupun peluang kolaborasi profesional.
+                </p>
+            </div>
 
-                <!-- LEFT COLUMN: HUBUNGI FORM + FIND ME CARD -->
-                <div class="lg:col-span-5 space-y-8">
-                    <!-- Contact Form Card: "Hubungi" -->
-                    <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- LEFT COLUMN: HUBUNGI FORM CARD -->
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
                         <div class="flex items-start justify-between gap-4 mb-6">
                             <div>
-                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Hubungi</h2>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Hubungi</h3>
                                 <p class="mt-1.5 text-sm text-slate-500">
                                     Ada yang mau didiskusikan? Langsung kirim pesan aja ya..!
                                 </p>
                             </div>
-                            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                            <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                 </svg>
@@ -1150,7 +1074,7 @@
                                     x-model="contactForm.name"
                                     required
                                     placeholder="Nama Anda"
-                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
                                 >
                             </div>
 
@@ -1165,7 +1089,7 @@
                                     x-model="contactForm.email"
                                     required
                                     placeholder="Email Anda"
-                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
                                 >
                             </div>
 
@@ -1176,18 +1100,18 @@
                                     </svg>
                                 </span>
                                 <textarea
-                                    rows="4"
+                                    rows="6"
                                     x-model="contactForm.message"
                                     required
                                     placeholder="Pesan Anda"
-                                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition resize-none"
+                                    class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition resize-none"
                                 ></textarea>
                             </div>
 
                             <button
                                 type="submit"
                                 :disabled="contactSubmitting"
-                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-700 hover:to-brand-600 disabled:opacity-60 text-white text-sm font-semibold shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
+                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-700 hover:to-brand-600 disabled:opacity-60 text-white text-sm font-semibold shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                             >
                                 <svg x-show="!contactSubmitting" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
@@ -1201,9 +1125,42 @@
                         </form>
                     </div>
 
-                    <!-- Social Links Card: "Find Me" + Portrait -->
-                    <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80">
-                        <h3 class="font-display text-xl font-bold text-slate-900 mb-5">Find Me</h3>
+                    <!-- Quick Direct Info Strip -->
+                    <div class="mt-8 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-slate-800">Lokasi</p>
+                                <p class="truncate text-slate-500">Medan / Laguboti, Sumut</p>
+                            </div>
+                        </div>
+                        <a href="{{ $profile['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer"
+                           class="p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-100 hover:border-emerald-200 flex items-center gap-3 transition">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-bold text-slate-800">WhatsApp</p>
+                                <p class="truncate text-slate-500">{{ $profile['phone'] }}</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: FIND ME CARD + CLEAN PORTRAIT -->
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Find Me</h3>
+                            <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Active Channels</span>
+                        </div>
 
                         <div class="space-y-3">
                             <!-- LinkedIn -->
@@ -1244,25 +1201,6 @@
                                 </svg>
                             </a>
 
-                            <!-- GitHub -->
-                            <a href="{{ $profile['github_url'] }}" target="_blank" rel="noopener noreferrer"
-                               class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-100 hover:border-slate-300 transition group">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm">
-                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-bold text-slate-900">GitHub</p>
-                                        <p class="text-xs text-slate-500">{{ $profile['github_handle'] }}</p>
-                                    </div>
-                                </div>
-                                <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-900 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                                </svg>
-                            </a>
-
                             <!-- Email -->
                             <a href="mailto:{{ $profile['email'] }}"
                                class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-100 hover:border-blue-200 transition group">
@@ -1281,204 +1219,19 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                 </svg>
                             </a>
-
-                            <!-- WhatsApp -->
-                            <a href="{{ $profile['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer"
-                               class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 border border-slate-100 hover:border-emerald-200 transition group">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <p class="text-sm font-bold text-slate-900">WhatsApp</p>
-                                        <p class="text-xs text-slate-500">{{ $profile['phone'] }}</p>
-                                    </div>
-                                </div>
-                                <svg class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                                </svg>
-                            </a>
-                        </div>
-
-                        <!-- Portrait Card below Find Me links (matching reference) -->
-                        <div class="mt-6 relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 aspect-[4/4.3]">
-                            <img
-                                src="{{ asset('images/portfolio/petra-beach-portrait.jpg') }}"
-                                alt="{{ $profile['name'] }} Portrait"
-                                class="w-full h-full object-cover object-top"
-                            >
-                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-900/85 via-slate-900/40 to-transparent text-white">
-                                <p class="font-display font-bold text-sm">{{ $profile['short_name'] }}</p>
-                                <p class="text-[11px] text-blue-200">{{ $profile['location'] }}</p>
-                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- RIGHT COLUMN: TULIS KOMENTAR + DAFTAR KOMENTAR REAL-TIME -->
-                <div class="lg:col-span-7 space-y-8">
-                    <!-- Write Comment Card -->
-                    <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80">
-                        <div class="flex items-center gap-3 mb-6">
-                            <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="font-display text-2xl font-bold text-slate-900">Tulis Komentar</h2>
-                                <p class="text-xs text-slate-500">Tinggalkan jejak, kesan, atau masukan langsung di buku tamu!</p>
-                            </div>
-                        </div>
-
-                        <!-- AJAX Feedback Alert -->
-                        <div
-                            x-show="commentFeedback.message"
-                            x-transition
-                            x-cloak
-                            :class="commentFeedback.type === 'success'
-                                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                                : 'bg-rose-50 border-rose-200 text-rose-800'"
-                            class="mb-5 p-3.5 rounded-xl border text-xs sm:text-sm font-medium flex items-center gap-2.5"
+                    <!-- Clean Portrait Card below Find Me links -->
+                    <div class="mt-6 relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 aspect-[16/10] sm:aspect-[16/11]">
+                        <img
+                            src="{{ asset('images/portfolio/profile-card.jpg') }}"
+                            alt="{{ $profile['name'] }}"
+                            class="w-full h-full object-cover object-top"
                         >
-                            <svg x-show="commentFeedback.type === 'success'" class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <span x-text="commentFeedback.message"></span>
-                        </div>
-
-                        <form @submit.prevent="submitComment()" class="space-y-5">
-                            <div>
-                                <label for="comment-name" class="block text-xs font-bold text-slate-700 mb-1.5">Nama</label>
-                                <input
-                                    id="comment-name"
-                                    type="text"
-                                    x-model="commentForm.name"
-                                    required
-                                    placeholder="Masukkan nama kamu"
-                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition"
-                                >
-                            </div>
-
-                            <div>
-                                <label for="comment-body" class="block text-xs font-bold text-slate-700 mb-1.5">Komentar</label>
-                                <textarea
-                                    id="comment-body"
-                                    rows="4"
-                                    x-model="commentForm.body"
-                                    required
-                                    placeholder="Tulis komentar kamu di sini..."
-                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-600 transition resize-none"
-                                ></textarea>
-                            </div>
-
-                            <!-- Optional Profile Photo Upload with Live Preview -->
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
-                                    Foto Profil <span class="font-normal text-slate-400">(optional)</span>
-                                </label>
-                                <div class="rounded-2xl border-2 border-dashed border-slate-200 hover:border-brand-400 bg-slate-50/70 p-4 transition">
-                                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                                        <template x-if="avatarPreview">
-                                            <div class="relative shrink-0">
-                                                <img :src="avatarPreview" alt="Preview Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-brand-500 shadow">
-                                                <button
-                                                    type="button"
-                                                    @click="clearAvatar()"
-                                                    class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-xs flex items-center justify-center shadow hover:bg-rose-600"
-                                                    title="Hapus foto"
-                                                >&times;</button>
-                                            </div>
-                                        </template>
-
-                                        <div class="text-center">
-                                            <label class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-brand-400 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer shadow-sm transition">
-                                                <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                                </svg>
-                                                <span x-text="avatarFileName ? avatarFileName : 'Choose Profile Photo'"></span>
-                                                <input
-                                                    x-ref="avatarInput"
-                                                    type="file"
-                                                    accept="image/png,image/jpeg,image/webp,image/gif"
-                                                    @change="onAvatarSelected($event)"
-                                                    class="hidden"
-                                                >
-                                            </label>
-                                            <p class="mt-1.5 text-[11px] text-slate-400">Max file size: 5MB (JPG, PNG, WEBP)</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <button
-                                type="submit"
-                                :disabled="commentSubmitting"
-                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-600 to-blue-500 hover:from-brand-700 hover:to-brand-600 disabled:opacity-60 text-white text-sm font-semibold shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5"
-                            >
-                                <svg x-show="!commentSubmitting" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-                                </svg>
-                                <svg x-show="commentSubmitting" x-cloak class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                                </svg>
-                                <span x-text="commentSubmitting ? 'Mengirim Komentar...' : 'Kirim Komentar'"></span>
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- Comments List Card -->
-                    <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80">
-                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
-                                </svg>
-                                <h3 class="font-display text-xl font-bold text-slate-900">
-                                    Komentar (<span x-text="comments.length"></span>)
-                                </h3>
-                            </div>
-                            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-                                Live Guestbook
-                            </span>
-                        </div>
-
-                        <div class="space-y-4 max-h-[520px] overflow-y-auto thin-scroll-light pr-1">
-                            <template x-if="comments.length === 0">
-                                <p class="text-center text-sm text-slate-400 py-8">
-                                    Belum ada komentar. Jadilah pengunjung pertama yang meninggalkan jejak!
-                                </p>
-                            </template>
-
-                            <template x-for="comment in comments" :key="comment.id">
-                                <div class="p-4 rounded-2xl bg-slate-50/90 hover:bg-slate-50 border border-slate-100 transition flex items-start gap-3.5">
-                                    <!-- Avatar Image or Gradient Initials -->
-                                    <template x-if="comment.avatar_url">
-                                        <img
-                                            :src="comment.avatar_url"
-                                            :alt="comment.name"
-                                            class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0 shadow-sm"
-                                        >
-                                    </template>
-                                    <template x-if="!comment.avatar_url">
-                                        <div
-                                            class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-600 to-cyan-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
-                                            x-text="comment.initials"
-                                        ></div>
-                                    </template>
-
-                                    <div class="flex-1 min-w-0">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <h4 class="font-bold text-sm text-slate-900 truncate" x-text="comment.name"></h4>
-                                            <time class="text-[11px] font-medium text-slate-400 shrink-0" x-text="comment.formatted_date"></time>
-                                        </div>
-                                        <p class="mt-1 text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line" x-text="comment.body"></p>
-                                    </div>
-                                </div>
-                            </template>
+                        <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-slate-900/90 via-slate-900/45 to-transparent text-white">
+                            <p class="font-display font-bold text-base">{{ $profile['short_name'] }}</p>
+                            <p class="text-xs text-blue-200">{{ $profile['location'] }}</p>
                         </div>
                     </div>
                 </div>
@@ -1512,7 +1265,7 @@
         x-show="detailModal.open"
         x-cloak
         @keydown.escape.window="detailModal.open = false"
-        class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+        class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
     >
         <!-- Backdrop -->
         <div
@@ -1751,14 +1504,60 @@
         }
 
         function portfolioApp() {
-            const initialComments = @js($comments->map(fn ($c) => [
-                'id' => $c->id,
-                'name' => $c->name,
-                'body' => $c->body,
-                'avatar_url' => $c->avatar_url,
-                'initials' => $c->initials,
-                'formatted_date' => $c->created_at->format('M d, Y'),
-            ])->values());
+            const portfolioCatalog = {
+                projects: @js($projects->map(fn ($p) => [
+                    'type' => 'Project',
+                    'title' => $p->title,
+                    'subtitle' => $p->category,
+                    'meta' => $p->demo_url ? 'Live Production' : 'Prototype & Research',
+                    'description' => $p->description,
+                    'image' => asset(ltrim($p->image_path, '/')),
+                    'tags' => $p->tech_stack ?? [],
+                    'primaryUrl' => $p->demo_url,
+                    'primaryLabel' => 'Visit Live Website',
+                    'secondaryUrl' => null,
+                    'secondaryLabel' => null,
+                ])->values()),
+                certificates: @js($certificates->map(fn ($c) => [
+                    'type' => 'Certificate',
+                    'title' => $c->title,
+                    'subtitle' => $c->issuer,
+                    'meta' => $c->issued_date . ($c->credential_id ? ' · ID: ' . $c->credential_id : ''),
+                    'description' => 'Diterbitkan oleh ' . $c->issuer . ' pada ' . $c->issued_date . '.' . ($c->credential_id ? "\n\nNomor / ID Kredensial: " . $c->credential_id : ''),
+                    'image' => asset(ltrim($c->image_path, '/')),
+                    'tags' => [$c->category],
+                    'primaryUrl' => $c->credential_url,
+                    'primaryLabel' => 'Verify Credential',
+                    'secondaryUrl' => null,
+                    'secondaryLabel' => null,
+                ])->values()),
+                awards: @js($awards->map(fn ($a) => [
+                    'type' => 'Award',
+                    'title' => $a->title,
+                    'subtitle' => $a->event_name,
+                    'meta' => $a->organizer . ' · ' . $a->location . ' (' . $a->award_date . ')',
+                    'description' => $a->description,
+                    'image' => asset(ltrim($a->image_path, '/')),
+                    'tags' => array_values(array_filter([$a->location, $a->award_date])),
+                    'primaryUrl' => null,
+                    'primaryLabel' => null,
+                    'secondaryUrl' => null,
+                    'secondaryLabel' => null,
+                ])->values()),
+                moments: @js(collect($galleryMoments)->map(fn ($m) => [
+                    'type' => $m['tag'],
+                    'title' => $m['caption'],
+                    'subtitle' => 'Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho',
+                    'meta' => $m['tag'],
+                    'description' => 'Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.',
+                    'image' => asset(ltrim($m['image'], '/')),
+                    'tags' => [$m['tag']],
+                    'primaryUrl' => null,
+                    'primaryLabel' => null,
+                    'secondaryUrl' => null,
+                    'secondaryLabel' => null,
+                ])->values()),
+            };
 
             return {
                 navItems: [
@@ -1783,15 +1582,6 @@
                 contactForm: { name: '', email: '', message: '' },
                 contactSubmitting: false,
                 contactFeedback: { type: '', message: '' },
-
-                // Guestbook Comments State
-                comments: initialComments,
-                commentForm: { name: '', body: '' },
-                avatarFile: null,
-                avatarPreview: null,
-                avatarFileName: '',
-                commentSubmitting: false,
-                commentFeedback: { type: '', message: '' },
 
                 init() {
                     const boot = () => {
@@ -1873,31 +1663,11 @@
                     track.scrollBy({ left: direction * delta, behavior: 'smooth' });
                 },
 
-                openDetailModal(item) {
+                openDetailModal(group, index) {
+                    const item = portfolioCatalog[group]?.[index];
+                    if (!item) return;
                     this.detailModal.item = item;
                     this.detailModal.open = true;
-                },
-
-                onAvatarSelected(event) {
-                    const file = event.target.files[0];
-                    if (!file) return;
-                    if (file.size > 5 * 1024 * 1024) {
-                        this.commentFeedback = { type: 'error', message: 'Ukuran foto melebihi batas maksimal 5MB.' };
-                        this.clearAvatar();
-                        return;
-                    }
-                    this.avatarFile = file;
-                    this.avatarFileName = file.name.length > 26 ? file.name.slice(0, 23) + '...' : file.name;
-                    const reader = new FileReader();
-                    reader.onload = (e) => { this.avatarPreview = e.target.result; };
-                    reader.readAsDataURL(file);
-                },
-
-                clearAvatar() {
-                    this.avatarFile = null;
-                    this.avatarPreview = null;
-                    this.avatarFileName = '';
-                    if (this.$refs.avatarInput) this.$refs.avatarInput.value = '';
                 },
 
                 async submitContact() {
@@ -1928,45 +1698,6 @@
                         this.contactFeedback = { type: 'error', message: err.message || 'Terjadi kesalahan jaringan.' };
                     } finally {
                         this.contactSubmitting = false;
-                    }
-                },
-
-                async submitComment() {
-                    this.commentSubmitting = true;
-                    this.commentFeedback = { type: '', message: '' };
-
-                    try {
-                        const formData = new FormData();
-                        formData.append('name', this.commentForm.name);
-                        formData.append('body', this.commentForm.body);
-                        if (this.avatarFile) {
-                            formData.append('avatar', this.avatarFile);
-                        }
-
-                        const res = await fetch('{{ route("portfolio.comments.store") }}', {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json',
-                                'X-Requested-With': 'XMLHttpRequest',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                            },
-                            body: formData,
-                        });
-
-                        const data = await res.json();
-                        if (!res.ok) {
-                            const firstErr = data.errors ? Object.values(data.errors)[0][0] : (data.message || 'Gagal mengirim komentar.');
-                            throw new Error(firstErr);
-                        }
-
-                        this.comments.unshift(data.comment);
-                        this.commentFeedback = { type: 'success', message: data.message };
-                        this.commentForm = { name: '', body: '' };
-                        this.clearAvatar();
-                    } catch (err) {
-                        this.commentFeedback = { type: 'error', message: err.message || 'Terjadi kesalahan saat menyimpan komentar.' };
-                    } finally {
-                        this.commentSubmitting = false;
                     }
                 },
 

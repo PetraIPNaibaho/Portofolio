@@ -4,10 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\Award;
 use App\Models\Certificate;
-use App\Models\Comment;
 use App\Models\Experience;
 use App\Models\Project;
-use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
 class PortfolioSeeder extends Seeder
@@ -18,7 +16,6 @@ class PortfolioSeeder extends Seeder
         Certificate::truncate();
         Award::truncate();
         Experience::truncate();
-        Comment::truncate();
 
         // 1. Projects
         $projects = [
@@ -31,7 +28,7 @@ class PortfolioSeeder extends Seeder
                 'tech_stack' => ['Laravel', 'PHP', 'Tailwind CSS', 'MySQL/SQLite', 'REST API', 'Sanctum'],
                 'image_path' => '/images/portfolio/project-del-medicare.jpg',
                 'demo_url' => 'https://del-medicare.my.id',
-                'repo_url' => 'https://github.com/zerofiften21',
+                'repo_url' => null,
                 'sort_order' => 1,
             ],
             [
@@ -235,41 +232,6 @@ class PortfolioSeeder extends Seeder
 
         foreach ($experiences as $exp) {
             Experience::create($exp);
-        }
-
-        // 5. Initial Guestbook Comments
-        $comments = [
-            [
-                'name' => 'Raka Pratama',
-                'body' => 'Keren banget portofolionya Bang Petra! Transisi dark ke light sama hover portrait-nya halus banget. Sukses terus magangnya di Kemenkeu DJKN!',
-                'created_at' => Carbon::create(2026, 10, 26, 14, 20, 0),
-            ],
-            [
-                'name' => 'Miransya Gresia',
-                'body' => 'Bangga banget proyek SIAP EMAS dan DEL-MediCare tampil kece di sini! Semangat terus berkarya dan bawa pulang medali lagi ya!',
-                'created_at' => Carbon::create(2026, 10, 25, 19, 45, 0),
-            ],
-            [
-                'name' => 'Fredrick Aritonang',
-                'body' => 'Selamat atas publikasi Jurnal SIMASI dan prestasi di PIN 2 Lombok! Tampilan interactive folder-nya bikin betah scroll.',
-                'created_at' => Carbon::create(2026, 10, 24, 11, 10, 0),
-            ],
-            [
-                'name' => 'Nadia Sihombing',
-                'body' => 'Izin jadi referensi desain portofolio ya kak! Perpaduan Data Analyst dan UI/UX Designer-nya kelihatan banget dari kerapian visualnya.',
-                'created_at' => Carbon::create(2026, 10, 22, 16, 30, 0),
-            ],
-        ];
-
-        foreach ($comments as $comment) {
-            Comment::create([
-                'name' => $comment['name'],
-                'body' => $comment['body'],
-                'avatar_path' => null,
-                'is_approved' => true,
-                'created_at' => $comment['created_at'],
-                'updated_at' => $comment['created_at'],
-            ]);
         }
     }
 }

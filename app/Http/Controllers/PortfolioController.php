@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Award;
 use App\Models\Certificate;
-use App\Models\Comment;
 use App\Models\ContactMessage;
 use App\Models\Experience;
 use App\Models\Project;
@@ -22,7 +21,6 @@ class PortfolioController extends Controller
         $awards = Award::orderBy('id')->get();
         $educations = Experience::where('type', 'Education')->orderBy('sort_order')->get();
         $experiences = Experience::where('type', '!=', 'Education')->orderBy('sort_order')->get();
-        $comments = Comment::where('is_approved', true)->latest('created_at')->latest('id')->get();
 
         $profile = [
             'name' => 'Petra Ignatius Pengayoman Naibaho',
@@ -37,8 +35,6 @@ class PortfolioController extends Controller
             'linkedin_url' => 'https://www.linkedin.com/in/petra-ignatius-pengayoman-naibaho',
             'instagram_handle' => '@zerofiften_21',
             'instagram_url' => 'https://instagram.com/zerofiften_21',
-            'github_handle' => '@zerofiften21',
-            'github_url' => 'https://github.com/zerofiften21',
             'featured_url' => 'https://del-medicare.my.id',
         ];
 
@@ -54,8 +50,8 @@ class PortfolioController extends Controller
                 'tag' => 'Engineering',
             ],
             [
-                'image' => '/images/portfolio/petra-beach-portrait.jpg',
-                'caption' => 'Field & Exploration · Sumatera Utara',
+                'image' => '/images/portfolio/profile-card.jpg',
+                'caption' => 'Danau Toba Highlands · Sumatera Utara',
                 'tag' => 'Personal',
             ],
             [
@@ -92,53 +88,8 @@ class PortfolioController extends Controller
             'awards',
             'educations',
             'experiences',
-            'comments',
             'galleryMoments'
         ));
-    }
-
-    public function storeComment(Request $request): JsonResponse|RedirectResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:80'],
-            'body' => ['required', 'string', 'max:1000'],
-            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
-        ], [
-            'name.required' => 'Nama wajib diisi.',
-            'body.required' => 'Komentar tidak boleh kosong.',
-            'avatar.image' => 'File foto profil harus berupa gambar.',
-            'avatar.max' => 'Ukuran foto profil maksimal 5MB.',
-        ]);
-
-        $avatarPath = null;
-        if ($request->hasFile('avatar')) {
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
-        }
-
-        $comment = Comment::create([
-            'name' => trim($validated['name']),
-            'body' => trim($validated['body']),
-            'avatar_path' => $avatarPath,
-            'is_approved' => true,
-        ]);
-
-        if ($request->expectsJson() || $request->ajax()) {
-            return response()->json([
-                'status' => 'success',
-                'message' => 'Komentar berhasil dikirim! Terima kasih sudah berkunjung.',
-                'comment' => [
-                    'id' => $comment->id,
-                    'name' => $comment->name,
-                    'body' => $comment->body,
-                    'avatar_url' => $comment->avatar_url,
-                    'initials' => $comment->initials,
-                    'formatted_date' => $comment->created_at->format('M d, Y'),
-                ],
-                'total_comments' => Comment::where('is_approved', true)->count(),
-            ], 201);
-        }
-
-        return back()->with('comment_success', 'Komentar berhasil dikirim! Terima kasih sudah berkunjung.');
     }
 
     public function storeMessage(Request $request): JsonResponse|RedirectResponse

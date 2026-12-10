@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 1152" width="864" height="1152">
+  <defs>
+    <!-- Crimson Hero Mask Gradient -->
+    <radialGradient id="maskCrimson" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="48%" stop-color="#DC2626"/>
+      <stop offset="82%" stop-color="#991B1B"/>
+      <stop offset="100%" stop-color="#450A0A"/>
+    </radialGradient>
+    <!-- Glowing Visor Lens -->
+    <linearGradient id="lensWhite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <!-- Chest Armor Glow -->
+    <radialGradient id="chestRed" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#7F1D1D" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowLens" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="headMaskClip">
+      <path d="M432,144 C525,144 585,204 590,298 C594,368 584,442 560,498 C536,554 486,592 432,592 C378,592 328,554 304,498 C280,442 270,368 274,298 C279,204 339,144 432,144 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle Aura behind head -->
+  <ellipse cx="432" cy="365" rx="225" ry="255" fill="#DC2626" fill-opacity="0.18" filter="url(#glowBlue)"/>
+  <!-- Suit Crimson/Cobalt Chest Overlay -->
+  <path d="M295,620 L432,715 L569,620 L660,720 L635,1152 L229,1152 L204,720 Z" fill="url(#chestRed)"/>
+
+  <!-- Futuristic Spider / Data Crest Emblem on Chest -->
+  <g transform="translate(432, 838)" filter="url(#glowLens)">
+    <!-- Outer subtle crimson pulse -->
+    <circle cx="0" cy="0" r="88" fill="#EF4444" fill-opacity="0.16"/>
+    <!-- Hero Crest Body -->
+    <path d="M0,-44 L16,-16 L12,18 L0,52 L-12,18 L-16,-16 Z" fill="#090D16" stroke="#F87171" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-24" rx="11" ry="13" fill="#090D16" stroke="#F87171" stroke-width="2"/>
+    <!-- 8 Sharp Geometric Tech Legs -->
+    <g fill="none" stroke="#090D16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-14,-18 L-58,-56 L-82,-12"/>
+      <path d="M-16,-4 L-76,-14 L-96,36"/>
+      <path d="M-14,12 L-70,32 L-80,82"/>
+      <path d="M-10,24 L-44,68 L-34,112"/>
+      <path d="M14,-18 L58,-56 L82,-12"/>
+      <path d="M16,-4 L76,-14 L96,36"/>
+      <path d="M14,12 L70,32 L80,82"/>
+      <path d="M10,24 L44,68 L34,112"/>
+    </g>
+    <g fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+      <path d="M-14,-18 L-58,-56 L-82,-12"/>
+      <path d="M-16,-4 L-76,-14 L-96,36"/>
+      <path d="M-14,12 L-70,32 L-80,82"/>
+      <path d="M-10,24 L-44,68 L-34,112"/>
+      <path d="M14,-18 L58,-56 L82,-12"/>
+      <path d="M16,-4 L76,-14 L96,36"/>
+      <path d="M14,12 L70,32 L80,82"/>
+      <path d="M10,24 L44,68 L34,112"/>
+    </g>
+  </g>
+
+  <!-- Hero Mask Base clipped cleanly to head contour -->
+  <g clip-path="url(#headMaskClip)">
+    <rect x="255" y="135" width="354" height="470" fill="url(#maskCrimson)"/>
+
+    <!-- Web / Geometric Circuit Pattern radiating from nose bridge (432, 392) -->
+    <g stroke="#1E0A0A" stroke-width="2.6" stroke-opacity="0.72" fill="none">
+      <!-- Radial lines -->
+      <line x1="432" y1="392" x2="432" y2="140"/>
+      <line x1="432" y1="392" x2="520" y2="155"/>
+      <line x1="432" y1="392" x2="592" y2="230"/>
+      <line x1="432" y1="392" x2="600" y2="335"/>
+      <line x1="432" y1="392" x2="592" y2="450"/>
+      <line x1="432" y1="392" x2="545" y2="560"/>
+      <line x1="432" y1="392" x2="432" y2="600"/>
+      <line x1="432" y1="392" x2="319" y2="560"/>
+      <line x1="432" y1="392" x2="272" y2="450"/>
+      <line x1="432" y1="392" x2="264" y2="335"/>
+      <line x1="432" y1="392" x2="272" y2="230"/>
+      <line x1="432" y1="392" x2="344" y2="155"/>
+      <!-- Concentric curved rings -->
+      <ellipse cx="432" cy="392" rx="52" ry="62"/>
+      <ellipse cx="432" cy="392" rx="102" ry="122"/>
+      <ellipse cx="432" cy="392" rx="152" ry="182"/>
+      <ellipse cx="432" cy="392" rx="205" ry="240"/>
+    </g>
+
+    <!-- Subtle 3D shading across cheeks & forehead -->
+    <path d="M270,140 L345,140 C320,260 322,450 365,595 L270,595 Z" fill="#090D16" fill-opacity="0.32"/>
+    <path d="M594,140 L519,140 C544,260 542,450 499,595 L594,595 Z" fill="#090D16" fill-opacity="0.32"/>
+    <ellipse cx="432" cy="245" rx="75" ry="38" fill="#FCA5A5" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Iconic Expressive Superhero Lenses -->
+  <g filter="url(#glowLens)">
+    <!-- Left Lens Frame -->
+    <path d="M312,332 C345,326 392,350 412,386 C386,408 338,412 314,394 C300,378 299,346 312,332 Z" fill="#0F172A" stroke="#020617" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M320,342 C347,338 386,356 401,384 C381,399 342,402 323,388 C312,376 311,353 320,342 Z" fill="url(#lensWhite)"/>
+    <!-- Right Lens Frame -->
+    <path d="M552,332 C519,326 472,350 452,386 C478,408 526,412 550,394 C564,378 565,346 552,332 Z" fill="#0F172A" stroke="#020617" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M544,342 C517,338 478,356 463,384 C483,399 522,402 541,388 C552,376 553,353 544,342 Z" fill="url(#lensWhite)"/>
+  </g>
+
+  <!-- Subtle Cyber Scan Accent Lines -->
+  <g stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5">
+    <line x1="250" y1="315" x2="295" y2="315"/>
+    <line x1="569" y1="315" x2="614" y2="315"/>
+    <line x1="265" y1="455" x2="305" y2="455"/>
+    <line x1="559" y1="455" x2="599" y2="455"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="iotBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F1D3A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="iotGlow" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#iotBg)"/>
+  <rect width="800" height="500" fill="url(#iotGlow)"/>
+  <!-- Network nodes -->
+  <g stroke="#60A5FA" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="560" y1="120" x2="670" y2="190"/>
+    <line x1="670" y1="190" x2="610" y2="300"/>
+    <line x1="560" y1="120" x2="495" y2="230"/>
+    <line x1="495" y1="230" x2="610" y2="300"/>
+    <line x1="670" y1="190" x2="740" y2="110"/>
+    <line x1="610" y1="300" x2="720" y2="365"/>
+    <line x1="495" y1="230" x2="670" y2="190"/>
+  </g>
+  <g fill="#38BDF8">
+    <circle cx="560" cy="120" r="8"/>
+    <circle cx="670" cy="190" r="12" fill="#FFFFFF" stroke="#38BDF8" stroke-width="4"/>
+    <circle cx="610" cy="300" r="9"/>
+    <circle cx="495" cy="230" r="7"/>
+    <circle cx="740" cy="110" r="6"/>
+    <circle cx="720" cy="365" r="7"/>
+  </g>
+  <!-- Badge -->
+  <rect x="52" y="56" width="232" height="32" rx="16" fill="#2563EB" fill-opacity="0.35" stroke="#60A5FA"/>
+  <text x="168" y="77" text-anchor="middle" fill="#DBEAFE" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">ACCEPTED · JURNAL SIMASI</text>
+  <!-- Title -->
+  <text x="52" y="152" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="800">Kajian Literatur Trend</text>
+  <text x="52" y="192" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="800">Penelitian di Bidang</text>
+  <text x="52" y="232" fill="#60A5FA" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="800">Internet of Things (IoT)</text>
+  <!-- Meta -->
+  <text x="52" y="286" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="15">Jurnal Penelitian SIMASI · Vol. 6 No. 1 (Juni 2026)</text>
+  <text x="52" y="312" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="13.5">Universitas Bina Bangsa · SINTA 5 · Garuda · Dimensions</text>
+  <!-- Pills -->
+  <rect x="52" y="362" width="175" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="139" y="384" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Systematic Review</text>
+  <rect x="240" y="362" width="142" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="311" y="384" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">IoT Analytics</text>
+  <rect x="395" y="362" width="136" height="34" rx="10" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2"/>
+  <text x="463" y="384" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Co-Author</text>
+</svg>

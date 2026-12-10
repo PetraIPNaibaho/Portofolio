@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('awards', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->string('event_name');
+            $table->string('organizer');
+            $table->string('location')->nullable();
+            $table->string('award_date');
+            $table->text('description');
+            $table->string('image_path')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('awards');
+    }
+};

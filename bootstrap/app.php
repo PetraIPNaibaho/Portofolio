@@ -20,8 +20,13 @@ $app = Application::configure(basePath: dirname(__DIR__))
         );
     })->create();
 
-// On Vercel serverless, /var/task is read-only — redirect storage to /tmp/storage
-if (getenv('VERCEL') || isset($_ENV['VERCEL'])) {
+// Redirect storage to /tmp/storage on Vercel or any read-only serverless filesystem
+$isReadOnlyServerless = getenv('VERCEL')
+    || isset($_ENV['VERCEL'])
+    || isset($_SERVER['VERCEL'])
+    || !is_writable(dirname(__DIR__).'/storage');
+
+if ($isReadOnlyServerless) {
     $tmpStorage = '/tmp/storage';
     foreach ([
         $tmpStorage.'/app/public',

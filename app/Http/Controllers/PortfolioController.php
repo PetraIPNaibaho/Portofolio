@@ -18,18 +18,25 @@ class PortfolioController extends Controller
 {
     public function index(): View
     {
-        try {
-            $projects = Project::orderBy('sort_order')->orderBy('id')->get();
-            $certificates = Certificate::orderBy('id')->get();
-            $awards = Award::orderBy('id')->get();
-            $educations = Experience::where('type', 'Education')->orderBy('sort_order')->get();
-            $experiences = Experience::where('type', '!=', 'Education')->orderBy('sort_order')->get();
+        $isVercel = (bool) (getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']));
+        $useStaticData = $isVercel && config('database.default') === 'sqlite';
 
-            if ($projects->isEmpty() && $certificates->isEmpty() && $awards->isEmpty()) {
+        if ($useStaticData) {
+            [$projects, $certificates, $awards, $educations, $experiences] = $this->fallbackPortfolioData();
+        } else {
+            try {
+                $projects = Project::orderBy('sort_order')->orderBy('id')->get();
+                $certificates = Certificate::orderBy('id')->get();
+                $awards = Award::orderBy('id')->get();
+                $educations = Experience::where('type', 'Education')->orderBy('sort_order')->get();
+                $experiences = Experience::where('type', '!=', 'Education')->orderBy('sort_order')->get();
+
+                if ($projects->isEmpty() && $certificates->isEmpty() && $awards->isEmpty()) {
+                    [$projects, $certificates, $awards, $educations, $experiences] = $this->fallbackPortfolioData();
+                }
+            } catch (Throwable) {
                 [$projects, $certificates, $awards, $educations, $experiences] = $this->fallbackPortfolioData();
             }
-        } catch (Throwable) {
-            [$projects, $certificates, $awards, $educations, $experiences] = $this->fallbackPortfolioData();
         }
 
         $profile = [
@@ -115,20 +122,30 @@ class PortfolioController extends Controller
             'message.required' => 'Pesan Anda wajib diisi.',
         ]);
 
-        try {
-            ContactMessage::create([
+        $isVercel = (bool) (getenv('VERCEL') || isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']));
+
+        if ($isVercel && config('database.default') === 'sqlite') {
+            logger()->info('Contact form submission received on Vercel', [
                 'name' => trim($validated['name']),
                 'email' => trim($validated['email']),
                 'message' => trim($validated['message']),
-                'is_read' => false,
             ]);
-        } catch (Throwable $e) {
-            logger()->warning('Contact message fallback log', [
-                'name' => trim($validated['name']),
-                'email' => trim($validated['email']),
-                'message' => trim($validated['message']),
-                'error' => $e->getMessage(),
-            ]);
+        } else {
+            try {
+                ContactMessage::create([
+                    'name' => trim($validated['name']),
+                    'email' => trim($validated['email']),
+                    'message' => trim($validated['message']),
+                    'is_read' => false,
+                ]);
+            } catch (Throwable $e) {
+                logger()->warning('Contact message fallback log', [
+                    'name' => trim($validated['name']),
+                    'email' => trim($validated['email']),
+                    'message' => trim($validated['message']),
+                    'error' => $e->getMessage(),
+                ]);
+            }
         }
 
         if ($request->expectsJson() || $request->ajax()) {

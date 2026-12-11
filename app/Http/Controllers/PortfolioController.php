@@ -57,44 +57,25 @@ class PortfolioController extends Controller
 
         $galleryMoments = [
             [
-                'image' => '/images/portfolio/award-pin2-bronze.jpg',
-                'caption' => 'Bronze Medal · PIN 2 Lombok',
-                'tag' => 'Competition',
+                'image' => '/images/gallery/pin2-bronze-medal.jpg',
+                'caption' => 'Bronze Medal · Pekan Ilmiah Nusantara 2 (Lombok)',
+                'tag' => 'COMPETITION',
+                'description' => 'Dokumentasi menerima piagam dan medali perunggu (Bronze Medal) sebagai Ketua Tim pada ajang Lomba Essay Nasional Pekan Ilmiah Nusantara (PIN) 2 di Lombok, Nusa Tenggara Barat.',
+                'object_position' => 'object-[center_26%]',
             ],
             [
-                'image' => '/images/portfolio/project-del-medicare.jpg',
-                'caption' => 'DEL-MediCare · Live Healthcare Platform',
-                'tag' => 'Engineering',
+                'image' => '/images/gallery/smart-monitoring-iot-poster.jpg',
+                'caption' => 'Poster Presentation · Smart Monitoring IoT System',
+                'tag' => 'RESEARCH & INNOVATION',
+                'description' => 'Dokumentasi presentasi poster ilmiah berjudul "Pengembangan Sistem Smart Monitoring Berbasis Internet of Things (IoT) untuk Deteksi Dini Kerusakan Infrastruktur Berkelanjutan di Era Digital".',
+                'object_position' => 'object-top',
             ],
             [
-                'image' => '/images/portfolio/profile-card.jpg',
-                'caption' => 'Danau Toba Highlands · Sumatera Utara',
-                'tag' => 'Personal',
-            ],
-            [
-                'image' => '/images/portfolio/award-best-visualisasi-gea.jpg',
-                'caption' => 'Best Visualisasi Award · GEA 2026',
-                'tag' => 'Data Viz',
-            ],
-            [
-                'image' => '/images/portfolio/project-siap-emas.jpg',
-                'caption' => 'SIAP EMAS · EdTech 3T Prototype',
-                'tag' => 'UI/UX',
-            ],
-            [
-                'image' => '/images/portfolio/cert-ddc-documentation.jpg',
-                'caption' => 'Del Debate Championship 2026 · IT Del',
-                'tag' => 'Campus Life',
-            ],
-            [
-                'image' => '/images/portfolio/award-best-research.jpg',
-                'caption' => 'Best Research Award · Achieve Indonesia',
-                'tag' => 'Research',
-            ],
-            [
-                'image' => '/images/portfolio/cert-utbk-committee.jpg',
-                'caption' => 'IT Del x Privy x Huawei · Pre-UTBK 2025',
-                'tag' => 'Committee',
+                'image' => '/images/gallery/kuta-mandalika-lombok.jpg',
+                'caption' => 'Kuta Mandalika · Lombok, Nusa Tenggara Barat',
+                'tag' => 'DOCUMENTATION',
+                'description' => 'Dokumentasi kunjungan ke kawasan ikonik Kuta Mandalika, Lombok, Nusa Tenggara Barat dalam rangkaian kegiatan kompetisi nasional.',
+                'object_position' => 'object-[center_82%]',
             ],
         ];
 

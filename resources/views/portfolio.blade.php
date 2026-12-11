@@ -186,41 +186,12 @@
         <!-- Refined Atmospheric Gradient Overlay -->
         <div class="absolute inset-0 bg-gradient-to-b from-midnight/55 via-midnight/45 to-midnight pointer-events-none"></div>
 
-        <!-- Centered Hero Content -->
-        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center pt-16">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-semibold text-blue-200 mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>{{ $profile['headline'] }}</span>
-            </div>
-
+        <!-- Centered Hero Content (Clean Title Only) -->
+        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
             <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] text-4xl sm:text-6xl md:text-7xl">
                 WELCOME TO MY<br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-blue-300">PORTFOLIO</span>
             </h1>
-
-            <p class="mt-6 text-sm sm:text-base md:text-lg text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
-                {{ $profile['name'] }} — Mengubah data kompleks menjadi insight strategis dan merancang pengalaman digital yang intuitif.
-            </p>
-
-            <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-                <button
-                    type="button"
-                    @click="scrollToSection('about')"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                    <span>Explore Profile</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </button>
-                <button
-                    type="button"
-                    @click="jumpToPortfolioTab('projects')"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 backdrop-blur-md text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                    <span>View Selected Works</span>
-                </button>
-            </div>
         </div>
 
         <!-- Subtle Scroll Cue -->
@@ -258,7 +229,7 @@
 
             <!-- 3-Column Intro Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-24">
-                <!-- Left Column: Greeting + Full Name + Single Primary CTA -->
+                <!-- Left Column: Greeting + Full Name + Role Badge -->
                 <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1 reveal-up">
                     <p class="font-display text-2xl sm:text-3xl font-bold text-brand-500 mb-1.5">
                         Hi, I'm
@@ -266,22 +237,10 @@
                     <h3 class="font-display text-3xl sm:text-4xl xl:text-[2.5rem] font-bold text-white leading-[1.14] tracking-tight">
                         {{ $profile['name'] }}
                     </h3>
-                    <p class="mt-4 text-sm font-medium text-blue-300/95 inline-flex items-center gap-2 bg-brand-600/15 border border-brand-500/25 px-3.5 py-1.5 rounded-full">
+                    <p class="mt-5 text-sm font-medium text-blue-300/95 inline-flex items-center gap-2 bg-brand-600/15 border border-brand-500/25 px-4 py-1.5 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                         {{ $profile['headline'] }}
                     </p>
-                    <div class="mt-7 flex items-center justify-center lg:justify-start">
-                        <button
-                            type="button"
-                            @click="cvModalOpen = true"
-                            class="inline-flex items-center gap-2.5 px-7 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                            View CV
-                        </button>
-                    </div>
                 </div>
 
                 <!-- Center Column: Clean, Full-Ratio Professional Portrait -->
@@ -295,30 +254,11 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Professional Bio + Location + View Projects CTA -->
+                <!-- Right Column: Clean Professional Bio -->
                 <div class="lg:col-span-4 text-center lg:text-left order-3 reveal-up">
-                    <p class="text-slate-300 text-base sm:text-[1.03rem] leading-relaxed">
+                    <p class="text-slate-300 text-base sm:text-[1.06rem] leading-relaxed">
                         {{ $profile['bio'] }}
                     </p>
-                    <div class="mt-5 flex items-center justify-center lg:justify-start gap-2 text-xs sm:text-sm text-slate-400">
-                        <svg class="w-4 h-4 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <span>{{ $profile['location'] }}</span>
-                    </div>
-                    <div class="mt-7 flex justify-center lg:justify-start">
-                        <button
-                            type="button"
-                            @click="jumpToPortfolioTab('projects')"
-                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/30 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                        >
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-                            </svg>
-                            View Projects
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -838,22 +778,22 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                     @foreach($galleryMoments as $idx => $moment)
                         <figure
-                            class="group bg-white p-2.5 pb-4 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                            class="group bg-white p-3 pb-5 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
                             @click="openDetailModal('moments', {{ $idx }})"
                         >
-                            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-100">
+                            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100">
                                 <img
                                     src="{{ asset(ltrim($moment['image'], '/')) }}"
                                     alt="{{ $moment['caption'] }}"
-                                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                                    class="w-full h-full object-cover {{ $moment['object_position'] ?? 'object-top' }} group-hover:scale-105 transition-transform duration-500"
                                 >
                             </div>
-                            <figcaption class="mt-3 px-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">{{ $moment['tag'] }}</span>
-                                <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate mt-0.5">{{ $moment['caption'] }}</p>
+                            <figcaption class="mt-4 px-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">{{ $moment['tag'] }}</span>
+                                <p class="text-sm font-bold text-slate-900 leading-snug mt-1">{{ $moment['caption'] }}</p>
                             </figcaption>
                         </figure>
                     @endforeach
@@ -1203,101 +1143,6 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MODAL 2: INTERACTIVE CV PREVIEW & PRINT MODAL             -->
-    <!-- ========================================================= -->
-    <div
-        x-show="cvModalOpen"
-        x-cloak
-        @keydown.escape.window="cvModalOpen = false"
-        class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
-    >
-        <div x-show="cvModalOpen" x-transition.opacity @click="cvModalOpen = false" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
-
-        <div
-            x-show="cvModalOpen"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 scale-95"
-            x-transition:enter-end="opacity-100 scale-100"
-            class="relative z-10 w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-900"
-        >
-            <div class="px-6 py-4 bg-midnight text-white flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
-                    <span class="font-display font-bold text-sm tracking-wide">Curriculum Vitae — {{ $profile['short_name'] }}</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button
-                        type="button"
-                        onclick="window.print()"
-                        class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition cursor-pointer"
-                    >
-                        Print / Save PDF
-                    </button>
-                    <button
-                        type="button"
-                        @click="cvModalOpen = false"
-                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
-                    >&times;</button>
-                </div>
-            </div>
-
-            <div id="cv-printable" class="p-6 sm:p-8 overflow-y-auto thin-scroll-light space-y-6">
-                <div class="border-b border-slate-200 pb-5">
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">{{ $profile['name'] }}</h2>
-                    <p class="text-sm font-semibold text-brand-600 mt-1">{{ $profile['headline'] }}</p>
-                    <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
-                        <span>{{ $profile['location'] }}</span>
-                        <span>&bull; {{ $profile['email'] }}</span>
-                        <span>&bull; {{ $profile['phone'] }}</span>
-                    </div>
-                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">{{ $profile['bio'] }}</p>
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Pendidikan</h3>
-                    @foreach($educations as $edu)
-                        <div class="text-sm">
-                            <p class="font-bold text-slate-900">{{ $edu->organization }}</p>
-                            <p class="text-slate-600">{{ $edu->role }} — {{ $edu->location }}</p>
-                        </div>
-                    @endforeach
-                </div>
-
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-3">Pengalaman Kerja &amp; Organisasi</h3>
-                    <div class="space-y-3.5">
-                        @foreach($experiences as $exp)
-                            <div class="text-sm">
-                                <p class="font-bold text-slate-900">{{ $exp->role }} — <span class="font-semibold text-slate-700">{{ $exp->organization }}</span></p>
-                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $exp->description }}</p>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2 border-t border-slate-200">
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-2.5">Penghargaan Utama ({{ $awards->count() }})</h3>
-                        <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
-                            @foreach($awards as $award)
-                                <li><span class="font-semibold">{{ $award->title }}</span> — {{ $award->event_name }} ({{ $award->award_date }})</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-xs font-bold uppercase tracking-widest text-brand-600 mb-2.5">Sertifikasi &amp; Publikasi ({{ $certificates->count() }})</h3>
-                        <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
-                            @foreach($certificates as $cert)
-                                <li><span class="font-semibold">{{ $cert->title }}</span> — {{ $cert->issuer }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
     <!-- ALPINE.JS STATE + LIGHTWEIGHT INTERSECTIONOBSERVER        -->
     <!-- ========================================================= -->
     <script>
@@ -1341,7 +1186,7 @@
                     'title' => $m['caption'],
                     'subtitle' => 'Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho',
                     'meta' => $m['tag'],
-                    'description' => 'Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.',
+                    'description' => $m['description'] ?? ('Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.'),
                     'image' => asset(ltrim($m['image'], '/')),
                     'tags' => [$m['tag']],
                     'primaryUrl' => null,
@@ -1362,7 +1207,6 @@
                 pillWidth: 74,
 
                 portfolioTab: 'projects',
-                cvModalOpen: false,
                 detailModal: {
                     open: false,
                     item: {}

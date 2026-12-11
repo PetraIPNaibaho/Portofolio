@@ -28,6 +28,10 @@ class PortfolioTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('WELCOME TO MY');
+        $response->assertSee('PORTOFOLIO');
+        $response->assertSee('Portofolio');
+        $response->assertDontSee('>PORTFOLIO<', false);
+        $response->assertDontSee("label: 'Portfolio'", false);
         $response->assertSee('Petra Ignatius Pengayoman Naibaho');
         $response->assertSee('pengolahan dan visualisasi data strategis');
 

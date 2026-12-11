@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $profile['name'] }} — Portfolio</title>
+    <title>{{ $profile['name'] }} — Portofolio</title>
     <meta name="description" content="{{ $profile['bio'] }}">
 
     <!-- Fonts -->
@@ -161,7 +161,7 @@
         <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
             <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] text-4xl sm:text-6xl md:text-7xl">
                 WELCOME TO MY<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-blue-300">PORTFOLIO</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-blue-300">PORTOFOLIO</span>
             </h1>
         </div>
 
@@ -371,7 +371,7 @@
             <!-- Section Header + Floating White Tab Switcher -->
             <div class="flex flex-col items-center mb-12 reveal-up">
                 <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-8">
-                    Portfolio
+                    Portofolio
                 </h2>
 
                 <div class="inline-flex items-center gap-1.5 sm:gap-2 p-2 rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/70">
@@ -1004,7 +1004,7 @@
                 navItems: [
                     { id: 'home', label: 'Home' },
                     { id: 'about', label: 'About' },
-                    { id: 'portfolio', label: 'Portfolio' },
+                    { id: 'portfolio', label: 'Portofolio' },
                     { id: 'contact', label: 'Contact' },
                 ],
                 activeSection: 'home',

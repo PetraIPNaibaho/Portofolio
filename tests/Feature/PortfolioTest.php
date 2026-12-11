@@ -14,13 +14,15 @@ class PortfolioTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_portfolio_homepage_renders_two_clean_deduplicated_tabs(): void
+    public function test_portfolio_homepage_renders_clean_experiences_and_two_tabs(): void
     {
         $this->seed(PortfolioSeeder::class);
 
         $this->assertSame(2, Project::count());
         $this->assertSame(6, Certificate::count());
         $this->assertSame(5, Award::count());
+        $this->assertSame(1, Experience::where('type', 'Education')->count());
+        $this->assertSame(6, Experience::where('type', '!=', 'Education')->count());
 
         $response = $this->get('/');
 
@@ -28,6 +30,18 @@ class PortfolioTest extends TestCase
         $response->assertSee('WELCOME TO MY');
         $response->assertSee('Petra Ignatius Pengayoman Naibaho');
         $response->assertSee('pengolahan dan visualisasi data strategis');
+
+        // Verify standardized Education & 6 Experience entries
+        $response->assertSee('S1 Sistem Informasi');
+        $response->assertDontSee('(Undergraduate)');
+        $response->assertSee('Data Analyst Intern');
+        $response->assertSee('Legislative Member (MPM)');
+        $response->assertSee('Documentation Division');
+        $response->assertSee('Committee Member');
+        $response->assertSee('Pekan Ilmiah Nusantara (PIN) 2 · Nasional');
+        $response->assertSee('Researcher &amp; Presenter (Bronze Medalist)', false);
+        $response->assertSee('Full-Stack Web &amp; UI/UX Project Initiatives', false);
+        $response->assertSee('System Analyst &amp; Full-Stack Developer', false);
 
         // Verify 2-tab navigation structure (Projects + Certificates & Awards)
         $response->assertSee('Certificates &amp; Awards', false);
@@ -57,15 +71,22 @@ class PortfolioTest extends TestCase
         $response->assertSee("openDetailModal('moments', 0)", false);
         $response->assertSee("openDetailModal('moments', 2)", false);
 
-        // Verify photos, WhatsApp, and removed clutter
+        // Verify photos, WhatsApp, standardized location, and removed UI clutter
         $response->assertSee('profile-formal.jpg');
         $response->assertSee('profile-card.jpg');
+        $response->assertSee('Medan / Laguboti, Sumatera Utara');
         $response->assertSee('+62 851-2208-2758');
         $response->assertSee('https://wa.me/6285122082758');
         $response->assertSee('/images/gallery/pin2-bronze-medal.jpg');
         $response->assertSee('/images/gallery/smart-monitoring-iot-poster.jpg');
         $response->assertSee('/images/gallery/kuta-mandalika-lombok.jpg');
 
+        $response->assertDontSee('folder-card');
+        $response->assertDontSee('bg-emerald-400');
+        $response->assertDontSee('Selected Works &amp; Achievements', false);
+        $response->assertDontSee('Terbuka untuk diskusi proyek analisis data');
+        $response->assertDontSee('Langsung kirim pesan aja ya..!');
+        $response->assertDontSee('Medan / Laguboti, Sumut');
         $response->assertDontSee('Explore Profile');
         $response->assertDontSee('View CV');
         $response->assertDontSee('View Projects');

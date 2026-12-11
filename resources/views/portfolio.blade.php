@@ -89,35 +89,6 @@
             }
         }
 
-        /* Subtle Interactive Folder Fan-Out Cards */
-        .folder-card {
-            perspective: 1000px;
-        }
-        .folder-paper {
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-        }
-        .folder-card:hover .folder-paper-1 {
-            transform: translate(-28px, -54px) rotate(-10deg) scale(1.02);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-        }
-        .folder-card:hover .folder-paper-2 {
-            transform: translate(0px, -68px) rotate(0.5deg) scale(1.04);
-            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.5);
-        }
-        .folder-card:hover .folder-paper-3 {
-            transform: translate(28px, -52px) rotate(10deg) scale(1.02);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-        }
-        .folder-front {
-            transform-origin: bottom center;
-            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .folder-card:hover .folder-front {
-            transform: rotateX(-12deg) translateY(2px);
-            border-color: rgba(59, 130, 246, 0.5);
-            box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.28);
-        }
-
         /* Custom subtle scrollbars */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -229,7 +200,7 @@
 
             <!-- 3-Column Intro Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-24">
-                <!-- Left Column: Greeting + Full Name + Role Badge -->
+                <!-- Left Column: Greeting + Full Name -->
                 <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1 reveal-up">
                     <p class="font-display text-2xl sm:text-3xl font-bold text-brand-500 mb-1.5">
                         Hi, I'm
@@ -237,10 +208,6 @@
                     <h3 class="font-display text-3xl sm:text-4xl xl:text-[2.5rem] font-bold text-white leading-[1.14] tracking-tight">
                         {{ $profile['name'] }}
                     </h3>
-                    <p class="mt-5 text-sm font-medium text-blue-300/95 inline-flex items-center gap-2 bg-brand-600/15 border border-brand-500/25 px-4 py-1.5 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        {{ $profile['headline'] }}
-                    </p>
                 </div>
 
                 <!-- Center Column: Clean, Full-Ratio Professional Portrait -->
@@ -265,7 +232,7 @@
             <!-- ===================================================== -->
             <!-- SUB-SECTION: EDUCATION & EXPERIENCE (NO DATE BADGES)  -->
             <!-- ===================================================== -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
                 <!-- Left Column: Education -->
                 <div class="lg:col-span-5 reveal-up">
                     <div class="flex items-center justify-between mb-8">
@@ -329,7 +296,7 @@
                 <div class="lg:col-span-7 reveal-up">
                     <div class="flex items-center justify-between mb-8">
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Experience</h3>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Internship &amp; Organizations</span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Career, Research &amp; Impact</span>
                     </div>
 
                     <div class="relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
@@ -339,6 +306,8 @@
                                 1 => ['code' => 'MPM', 'bg' => 'from-cyan-500 to-blue-700 border-cyan-300/30'],
                                 2 => ['code' => 'DDC', 'bg' => 'from-rose-500 to-red-700 border-rose-300/30'],
                                 3 => ['code' => 'UTBK', 'bg' => 'from-indigo-500 to-violet-700 border-indigo-300/30'],
+                                4 => ['code' => 'PIN2', 'bg' => 'from-amber-500 to-orange-700 border-amber-300/30'],
+                                5 => ['code' => 'DEV', 'bg' => 'from-emerald-500 to-teal-700 border-emerald-300/30'],
                             ];
                         @endphp
 
@@ -386,78 +355,6 @@
                 </div>
             </div>
 
-            <!-- ===================================================== -->
-            <!-- SUB-SECTION: 2 INTERACTIVE 3D FOLDER COUNTERS         -->
-            <!-- ===================================================== -->
-            <div class="pt-4 reveal-up">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 max-w-3xl mx-auto pt-10">
-                    @php
-                        $folders = [
-                            [
-                                'tab' => 'projects',
-                                'label' => 'Projects',
-                                'count' => $projects->count(),
-                                'previews' => $projects->take(3)->pluck('image_path')->toArray(),
-                            ],
-                            [
-                                'tab' => 'credentials',
-                                'label' => 'Certificates & Awards',
-                                'count' => $credentials->count(),
-                                'previews' => $credentials->take(3)->pluck('image_path')->toArray(),
-                            ],
-                        ];
-                    @endphp
-
-                    @foreach($folders as $folder)
-                        <button
-                            type="button"
-                            @click="jumpToPortfolioTab('{{ $folder['tab'] }}')"
-                            class="folder-card group relative w-full h-[215px] text-left focus:outline-none cursor-pointer"
-                        >
-                            <!-- Folder Back Plate + Tab -->
-                            <div class="absolute inset-x-0 top-5 bottom-0 rounded-2xl bg-gradient-to-b from-[#1E293B] to-[#0F172A] border border-white/10 shadow-xl">
-                                <div class="absolute -top-4 left-0 w-[44%] h-7 rounded-t-xl bg-[#1E293B] border-t border-l border-r border-white/10"></div>
-                            </div>
-
-                            <!-- 3 Fanned Preview Document Cards Inside Folder -->
-                            <div class="absolute inset-x-4 top-8 bottom-8 pointer-events-none flex items-center justify-center">
-                                @foreach($folder['previews'] as $pIdx => $previewImg)
-                                    <div class="folder-paper folder-paper-{{ $pIdx + 1 }} absolute w-[68%] h-[112px] rounded-xl overflow-hidden bg-white border-2 border-white/90 shadow-lg"
-                                         style="z-index: {{ $pIdx === 1 ? 15 : 10 }};">
-                                        <img
-                                            src="{{ asset(ltrim($previewImg, '/')) }}"
-                                            alt="{{ $folder['label'] }} preview"
-                                            class="w-full h-full object-cover"
-                                        >
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            <!-- Folder Front Translucent Glass Flap -->
-                            <div class="folder-front absolute inset-x-0 top-12 bottom-0 z-20 rounded-2xl bg-gradient-to-br from-slate-800/85 via-[#0F172A]/90 to-[#090D16]/95 backdrop-blur-md border border-white/15 p-6 flex flex-col justify-end shadow-2xl">
-                                <div class="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
-
-                                <div class="flex items-end justify-between">
-                                    <div>
-                                        <span class="block font-display text-4xl font-bold text-white leading-none group-hover:text-brand-500 transition-colors">
-                                            {{ $folder['count'] }}
-                                        </span>
-                                        <span class="block mt-1.5 text-sm font-medium text-slate-300">
-                                            {{ $folder['label'] }}
-                                        </span>
-                                    </div>
-
-                                    <div class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 flex items-center gap-1 group-hover:border-brand-500/50 transition-colors">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-brand-500"></span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400 group-hover:bg-blue-400"></span>
-                                        <span class="w-1.5 h-1.5 rounded-full bg-slate-500 group-hover:bg-cyan-400"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </button>
-                    @endforeach
-                </div>
-            </div>
         </div>
     </section>
 
@@ -473,9 +370,6 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <!-- Section Header + Floating White Tab Switcher -->
             <div class="flex flex-col items-center mb-12 reveal-up">
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600 mb-2">
-                    Selected Works &amp; Achievements
-                </span>
                 <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-8">
                     Portfolio
                 </h2>
@@ -733,14 +627,11 @@
     <!-- ========================================================= -->
     <section id="contact" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="text-center mb-12 reveal-up">
+            <div class="text-center mb-10 reveal-up">
                 <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Get In Touch</span>
                 <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
                     Let's Collaborate &amp; Connect
                 </h2>
-                <p class="mt-2 text-sm text-slate-500 max-w-xl mx-auto">
-                    Terbuka untuk diskusi proyek analisis data, perancangan UI/UX, riset, maupun peluang kolaborasi profesional.
-                </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch reveal-up">
@@ -751,7 +642,7 @@
                             <div>
                                 <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Hubungi</h3>
                                 <p class="mt-1.5 text-sm text-slate-500">
-                                    Ada yang mau didiskusikan? Langsung kirim pesan aja ya..!
+                                    Ada yang ingin didiskusikan? Silakan kirim pesan langsung di sini.
                                 </p>
                             </div>
                             <div class="w-11 h-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -851,7 +742,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="font-bold text-slate-800">Lokasi</p>
-                                <p class="truncate text-slate-500">Medan / Laguboti, Sumut</p>
+                                <p class="truncate text-slate-500">{{ $profile['location'] }}</p>
                             </div>
                         </div>
                         <a href="{{ $profile['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer"

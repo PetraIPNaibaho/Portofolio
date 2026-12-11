@@ -24,7 +24,7 @@ class PortfolioSeeder extends Seeder
                 'slug' => 'del-medicare',
                 'category' => 'Full-Stack Web Application',
                 'summary' => 'Sistem Informasi Layanan Klinik & Pelaporan Sakit Mahasiswa IT Del dengan 5 peran terintegrasi, batching penjemputan, dan penerbitan e-Surat Sakit.',
-                'description' => "Platform web full-stack berbasis Laravel & Sanctum untuk mendigitalisasi layanan kesehatan asrama mahasiswa Institut Teknologi Del.\n\nDEL-MediCare menghubungkan 5 peran dalam satu alur tervalidasi:\n• Mahasiswa: pendaftaran pemeriksaan, pantau antrean real-time, dan unduh e-Surat Sakit digital.\n• Driver: penjemputan mahasiswa sakit secara berkelompok (batching) dari asrama ke klinik.\n• Klinik: pencatatan pemeriksaan medis dan penerbitan e-Surat Sakit terverifikasi.\n• Keasramaan: verifikasi status izin dan pemantauan kondisi penghuni asrama.\n• Dosen: memantau status izin mahasiswa secara cepat tanpa membuka data medis sensitif (role-based privacy control).",
+                'description' => "Platform web full-stack berbasis Laravel & Sanctum untuk mendigitalisasi layanan kesehatan asrama mahasiswa Institut Teknologi Del.\n\nDEL-MediCare menghubungkan 5 peran dalam satu alur tervalidasi:\n• Mahasiswa: pendaftaran pemeriksaan, pemantauan antrean real-time, dan unduh e-Surat Sakit digital.\n• Driver: penjemputan mahasiswa sakit secara berkelompok (batching) dari asrama ke klinik.\n• Klinik: pencatatan pemeriksaan medis dan penerbitan e-Surat Sakit terverifikasi.\n• Keasramaan: verifikasi status izin dan pemantauan kondisi penghuni asrama.\n• Dosen: pemantauan status izin mahasiswa secara cepat tanpa membuka data medis sensitif (role-based privacy control).",
                 'tech_stack' => ['Laravel', 'PHP', 'Tailwind CSS', 'MySQL/SQLite', 'REST API', 'Sanctum'],
                 'image_path' => '/images/portfolio/project-del-medicare.jpg',
                 'demo_url' => 'https://del-medicare.my.id',
@@ -117,7 +117,7 @@ class PortfolioSeeder extends Seeder
                 'title' => 'Bronze Medal (Ketua Tim)',
                 'event_name' => 'Lomba Essay Nasional Pekan Ilmiah Nusantara (PIN) 2',
                 'organizer' => 'Nusantara Muda, Univ. Muhammadiyah Mataram & Univ. Nahdlatul Wathan Mataram',
-                'location' => 'Lombok, NTB',
+                'location' => 'Lombok, Nusa Tenggara Barat',
                 'award_date' => '4–6 Jul 2026',
                 'description' => 'Memimpin tim sebagai Ketua Tim hingga meraih penghargaan Bronze Medal pada ajang Lomba Essay Nasional Pekan Ilmiah Nusantara (PIN) 2 (No. 005/TEKN/PIN2/LSPN-FAPERTA-UMMAT-UNW/VII/2026).',
                 'image_path' => '/images/portfolio/award-pin2-bronze.jpg',
@@ -151,9 +151,9 @@ class PortfolioSeeder extends Seeder
             ],
             [
                 'title' => 'Finalis',
-                'event_name' => 'Lomba Lombok Essay Competition (LEC) 6',
+                'event_name' => 'Lombok Essay Competition (LEC) 6',
                 'organizer' => 'RISKI & Fakultas Pertanian Univ. Muhammadiyah Mataram',
-                'location' => 'Lombok, NTB',
+                'location' => 'Lombok, Nusa Tenggara Barat',
                 'award_date' => '9–11 Mei 2026',
                 'description' => 'Lolos seleksi nasional sebagai Finalis pada ajang Lombok Essay Competition (LEC) 6 yang diselenggarakan oleh Ruang Inovasi Sains dan Karya Ilmiah (RISKI) bersama Universitas Muhammadiyah Mataram (No. 114/FINALIS/LEC6/RISKI-FAPERTA-UMMAT/V/2026).',
                 'image_path' => '/images/portfolio/award-finalis-lec6.jpg',
@@ -164,10 +164,10 @@ class PortfolioSeeder extends Seeder
             Award::create($award);
         }
 
-        // 4. Education & Experience
+        // 4. Education & Experience (No date/year badges; consistent professional role titles)
         $experiences = [
             [
-                'role' => 'S1 Sistem Informasi (Undergraduate)',
+                'role' => 'S1 Sistem Informasi',
                 'organization' => 'Institut Teknologi Del',
                 'type' => 'Education',
                 'period' => '',
@@ -177,7 +177,7 @@ class PortfolioSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'role' => 'Data Analyst (Magang)',
+                'role' => 'Data Analyst Intern',
                 'organization' => 'Kementerian Keuangan Republik Indonesia (Kanwil DJKN Sumatera Utara)',
                 'type' => 'Magang',
                 'period' => '',
@@ -187,13 +187,13 @@ class PortfolioSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'role' => 'Anggota',
+                'role' => 'Legislative Member (MPM)',
                 'organization' => 'Majelis Permusyawaratan Mahasiswa (MPM) Institut Teknologi Del',
                 'type' => 'Organisasi',
                 'period' => '',
                 'location' => 'Laguboti, Sumatera Utara',
                 'description' => 'Menjalankan fungsi pengawasan terhadap kinerja organisasi kemahasiswaan, menampung dan mengkaji aspirasi mahasiswa, serta menjaga keseimbangan fungsi legislatif dan eksekutif di kampus.',
-                'skills' => ['Pengawasan Organisasi', 'Advokasi Aspirasi', 'Governance', 'Leadership'],
+                'skills' => ['Organizational Oversight', 'Student Advocacy', 'Governance', 'Leadership'],
                 'sort_order' => 2,
             ],
             [
@@ -215,6 +215,26 @@ class PortfolioSeeder extends Seeder
                 'description' => 'Berpartisipasi aktif sebagai panitia pelaksana kegiatan tryout nasional kolaborasi Institut Teknologi Del bersama Privy dan Huawei.',
                 'skills' => ['Event Operations', 'Coordination', 'Teamwork'],
                 'sort_order' => 4,
+            ],
+            [
+                'role' => 'Researcher & Presenter (Bronze Medalist)',
+                'organization' => 'Pekan Ilmiah Nusantara (PIN) 2 · Nasional',
+                'type' => 'Kompetisi & Riset',
+                'period' => '',
+                'location' => 'Lombok, Nusa Tenggara Barat',
+                'description' => 'Merancang dan mempresentasikan inovasi sistem Smart Monitoring berbasis Internet of Things (IoT) untuk deteksi dini kerusakan infrastruktur berkelanjutan, serta meraih penghargaan Bronze Medal tingkat nasional.',
+                'skills' => ['IoT System Design', 'Scientific Research', 'Poster Presentation', 'Problem Solving'],
+                'sort_order' => 5,
+            ],
+            [
+                'role' => 'System Analyst & Full-Stack Developer',
+                'organization' => 'Full-Stack Web & UI/UX Project Initiatives',
+                'type' => 'Pengembangan Sistem',
+                'period' => '',
+                'location' => 'Sumatera Utara, Indonesia',
+                'description' => 'Menganalisis kebutuhan pengguna, merancang prototipe antarmuka berbasis Figma, serta mengembangkan aplikasi web terintegrasi menggunakan Laravel dan analisis data untuk solusi layanan kesehatan dan edukasi digital.',
+                'skills' => ['System Analysis', 'Laravel Full-Stack', 'UI/UX Prototyping', 'Data Visualization'],
+                'sort_order' => 6,
             ],
         ];
 

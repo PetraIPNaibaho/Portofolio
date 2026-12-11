@@ -69,6 +69,7 @@ class PortfolioTest extends TestCase
         $response->assertDontSee('Explore Profile');
         $response->assertDontSee('View CV');
         $response->assertDontSee('View Projects');
+        $response->assertDontSee('Jejak dokumentasi kompetisi nasional');
         $response->assertDontSee('alter-ego');
         $response->assertDontSee('Tulis Komentar');
         $response->assertDontSee('GitHub');

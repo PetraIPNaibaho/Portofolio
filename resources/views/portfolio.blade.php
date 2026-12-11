@@ -697,14 +697,11 @@
             <!-- CLEAN EDITORIAL GALLERY GRID (MILESTONES & MOMENTS)   -->
             <!-- ===================================================== -->
             <div id="moments-collage" class="mt-24 sm:mt-28 reveal-up">
-                <div class="text-center mb-12">
+                <div class="text-center mb-10">
                     <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Galeri Momen &amp; Dokumentasi</span>
                     <h3 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
                         Milestones &amp; Visual Highlights
                     </h3>
-                    <p class="mt-2 text-sm text-slate-500 max-w-xl mx-auto">
-                        Jejak dokumentasi kompetisi nasional, riset ilmiah, pengembangan produk digital, dan aktivitas profesional.
-                    </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">

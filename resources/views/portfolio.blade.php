@@ -387,10 +387,10 @@
             </div>
 
             <!-- ===================================================== -->
-            <!-- SUB-SECTION: 3 INTERACTIVE 3D FOLDER COUNTERS         -->
+            <!-- SUB-SECTION: 2 INTERACTIVE 3D FOLDER COUNTERS         -->
             <!-- ===================================================== -->
             <div class="pt-4 reveal-up">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 max-w-5xl mx-auto pt-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 max-w-3xl mx-auto pt-10">
                     @php
                         $folders = [
                             [
@@ -400,16 +400,10 @@
                                 'previews' => $projects->take(3)->pluck('image_path')->toArray(),
                             ],
                             [
-                                'tab' => 'certificates',
-                                'label' => 'Certificates',
-                                'count' => $certificates->count(),
-                                'previews' => $certificates->take(3)->pluck('image_path')->toArray(),
-                            ],
-                            [
-                                'tab' => 'awards',
-                                'label' => 'Awards',
-                                'count' => $awards->count(),
-                                'previews' => $awards->take(3)->pluck('image_path')->toArray(),
+                                'tab' => 'credentials',
+                                'label' => 'Certificates & Awards',
+                                'count' => $credentials->count(),
+                                'previews' => $credentials->take(3)->pluck('image_path')->toArray(),
                             ],
                         ];
                     @endphp
@@ -493,7 +487,7 @@
                         :class="portfolioTab === 'projects'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+                        class="flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
@@ -504,41 +498,28 @@
 
                     <button
                         type="button"
-                        @click="setPortfolioTab('certificates')"
-                        :class="portfolioTab === 'certificates'
+                        @click="setPortfolioTab('credentials')"
+                        :class="portfolioTab === 'credentials'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+                        class="flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                         </svg>
-                        <span>Certificates</span>
-                        <span class="text-[11px] opacity-80">({{ $certificates->count() }})</span>
-                    </button>
-
-                    <button
-                        type="button"
-                        @click="setPortfolioTab('awards')"
-                        :class="portfolioTab === 'awards'
-                            ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-4 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
-                    >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                        </svg>
-                        <span>Awards</span>
-                        <span class="text-[11px] opacity-80">({{ $awards->count() }})</span>
+                        <span>Certificates &amp; Awards</span>
+                        <span class="text-[11px] opacity-80">({{ $credentials->count() }})</span>
                     </button>
                 </div>
             </div>
 
             <!-- Horizontal Carousel Container with Left/Right Circular Blue Arrows -->
             <div class="relative reveal-up">
-                <!-- Left Arrow Button -->
+                <!-- Left Arrow Button (shown on scrollable Credentials tab) -->
                 <button
                     type="button"
+                    x-show="portfolioTab === 'credentials'"
+                    x-cloak
                     @click="scrollCarousel(-1)"
                     aria-label="Slide Left"
                     class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
@@ -548,9 +529,11 @@
                     </svg>
                 </button>
 
-                <!-- Right Arrow Button -->
+                <!-- Right Arrow Button (shown on scrollable Credentials tab) -->
                 <button
                     type="button"
+                    x-show="portfolioTab === 'credentials'"
+                    x-cloak
                     @click="scrollCarousel(1)"
                     aria-label="Slide Right"
                     class="hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/35 absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
@@ -560,17 +543,17 @@
                     </svg>
                 </button>
 
-                <!-- TAB 1: PROJECTS CAROUSEL -->
+                <!-- TAB 1: PROJECTS (CENTERED SHOWCASE) -->
                 <div
                     x-show="portfolioTab === 'projects'"
                     x-ref="carouselProjects"
                     x-transition:enter="transition ease-out duration-250"
                     x-transition:enter-start="opacity-0 translate-y-2"
                     x-transition:enter-end="opacity-100 translate-y-0"
-                    class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto py-3 px-1"
                 >
                     @foreach($projects as $project)
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
+                        <article class="bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
                             <div class="relative h-52 bg-slate-100 overflow-hidden group">
                                 <img
                                     src="{{ asset(ltrim($project->image_path, '/')) }}"
@@ -629,35 +612,42 @@
                     @endforeach
                 </div>
 
-                <!-- TAB 2: CERTIFICATES CAROUSEL -->
+                <!-- TAB 2: UNIFIED CERTIFICATES & AWARDS CAROUSEL -->
                 <div
-                    x-show="portfolioTab === 'certificates'"
-                    x-ref="carouselCertificates"
+                    x-show="portfolioTab === 'credentials'"
+                    x-ref="carouselCredentials"
                     x-transition:enter="transition ease-out duration-250"
                     x-transition:enter-start="opacity-0 translate-y-2"
                     x-transition:enter-end="opacity-100 translate-y-0"
                     x-cloak
                     class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
                 >
-                    @foreach($certificates as $cert)
+                    @foreach($credentials as $item)
+                        @php $isAward = $item['badge'] === 'AWARD'; @endphp
                         <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
                             <div class="relative h-60 bg-slate-100 overflow-hidden">
                                 <img
-                                    src="{{ asset(ltrim($cert->image_path, '/')) }}"
-                                    alt="{{ $cert->title }}"
+                                    src="{{ $item['image'] }}"
+                                    alt="{{ $item['title'] }}"
                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                 >
+                                <!-- Distinct AWARD vs CERTIFICATE Badge -->
+                                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm border {{ $isAward ? 'bg-amber-50/95 border-amber-300 text-amber-800' : 'bg-blue-50/95 border-blue-200 text-brand-700' }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $isAward ? 'bg-amber-500' : 'bg-brand-600' }}"></span>
+                                    {{ $item['badge'] }}
+                                </span>
+
                                 <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4">
                                     <button
                                         type="button"
-                                        @click="openDetailModal('certificates', {{ $loop->index }})"
+                                        @click="openDetailModal('credentials', {{ $loop->index }})"
                                         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer"
                                     >
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                                         </svg>
-                                        View Certificate
+                                        {{ $isAward ? 'View Award' : 'View Certificate' }}
                                     </button>
                                 </div>
                             </div>
@@ -665,84 +655,23 @@
                             <div class="p-5 flex-1 flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">{{ $cert->category }}</span>
-                                        <span class="text-[11px] font-medium text-slate-400">{{ $cert->issued_date }}</span>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $isAward ? 'text-amber-700' : 'text-brand-600' }}">{{ $item['category'] }}</span>
+                                        <span class="text-[11px] font-medium text-slate-400">{{ $item['date'] }}</span>
                                     </div>
-                                    <h3 class="font-display text-base font-bold text-slate-900 line-clamp-2">{{ $cert->title }}</h3>
-                                    <p class="mt-1 text-xs text-slate-500">{{ $cert->issuer }}</p>
+                                    <h3 class="font-display text-base font-bold text-slate-900 line-clamp-2">{{ $item['title'] }}</h3>
+                                    @if($isAward)
+                                        <p class="mt-1 text-xs font-semibold text-brand-600 line-clamp-1">{{ $item['subtitle'] }}</p>
+                                    @endif
+                                    <p class="mt-1 text-xs text-slate-500 line-clamp-2">{{ $item['issuer'] }}</p>
                                 </div>
 
                                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between relative z-10">
                                     <span class="text-[11px] font-mono text-slate-500 truncate max-w-[190px]">
-                                        {{ $cert->credential_id ?: 'Verified Document' }}
+                                        {{ $item['location_or_id'] }}
                                     </span>
                                     <button
                                         type="button"
-                                        @click="openDetailModal('certificates', {{ $loop->index }})"
-                                        class="text-xs font-semibold text-brand-600 hover:text-brand-700 cursor-pointer"
-                                    >
-                                        View Certificate &rarr;
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-
-                <!-- TAB 3: AWARDS CAROUSEL -->
-                <div
-                    x-show="portfolioTab === 'awards'"
-                    x-ref="carouselAwards"
-                    x-transition:enter="transition ease-out duration-250"
-                    x-transition:enter-start="opacity-0 translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-cloak
-                    class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 px-1 scroll-smooth"
-                >
-                    @foreach($awards as $award)
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
-                            <div class="relative h-60 bg-slate-100 overflow-hidden">
-                                <img
-                                    src="{{ asset(ltrim($award->image_path, '/')) }}"
-                                    alt="{{ $award->title }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                >
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-50/95 border border-amber-200 text-[11px] font-bold text-amber-800 shadow-sm">
-                                    {{ $award->award_date }}
-                                </span>
-
-                                <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-[2px] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity duration-300 flex items-center justify-center p-4">
-                                    <button
-                                        type="button"
-                                        @click="openDetailModal('awards', {{ $loop->index }})"
-                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer"
-                                    >
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                        </svg>
-                                        View Certificate
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="p-5 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h3 class="font-display text-base font-bold text-slate-900">{{ $award->title }}</h3>
-                                    <p class="mt-1 text-xs font-semibold text-brand-600">{{ $award->event_name }}</p>
-                                    <p class="mt-1.5 text-xs text-slate-500 line-clamp-2">{{ $award->organizer }}</p>
-                                </div>
-
-                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between relative z-10">
-                                    <span class="text-xs text-slate-500 flex items-center gap-1">
-                                        <svg class="w-3.5 h-3.5 text-brand-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        </svg>
-                                        {{ $award->location }}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        @click="openDetailModal('awards', {{ $loop->index }})"
+                                        @click="openDetailModal('credentials', {{ $loop->index }})"
                                         class="text-xs font-semibold text-brand-600 hover:text-brand-700 cursor-pointer"
                                     >
                                         Details &rarr;
@@ -753,8 +682,8 @@
                     @endforeach
                 </div>
 
-                <!-- Mobile Slide Controls -->
-                <div class="flex sm:hidden items-center justify-center gap-3 mt-5">
+                <!-- Mobile Slide Controls (for Credentials carousel) -->
+                <div x-show="portfolioTab === 'credentials'" x-cloak class="flex sm:hidden items-center justify-center gap-3 mt-5">
                     <button type="button" @click="scrollCarousel(-1)" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center shadow cursor-pointer">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     </button>
@@ -1152,34 +1081,23 @@
                     'type' => 'Project',
                     'title' => $p->title,
                     'subtitle' => $p->category,
-                    'meta' => $p->demo_url ? 'Live Production' : 'Prototype & Research',
+                    'meta' => $p->demo_url ? 'Live Production' : 'UI/UX Prototype',
                     'description' => $p->description,
                     'image' => asset(ltrim($p->image_path, '/')),
                     'tags' => $p->tech_stack ?? [],
                     'primaryUrl' => $p->demo_url,
                     'primaryLabel' => 'Visit Live Website',
                 ])->values()),
-                certificates: @js($certificates->map(fn ($c) => [
-                    'type' => 'Certificate',
-                    'title' => $c->title,
-                    'subtitle' => $c->issuer,
-                    'meta' => $c->issued_date . ($c->credential_id ? ' · ID: ' . $c->credential_id : ''),
-                    'description' => 'Diterbitkan oleh ' . $c->issuer . ' pada ' . $c->issued_date . '.' . ($c->credential_id ? "\n\nNomor / ID Kredensial: " . $c->credential_id : ''),
-                    'image' => asset(ltrim($c->image_path, '/')),
-                    'tags' => [$c->category],
-                    'primaryUrl' => $c->credential_url,
-                    'primaryLabel' => 'Verify Credential',
-                ])->values()),
-                awards: @js($awards->map(fn ($a) => [
-                    'type' => 'Award',
-                    'title' => $a->title,
-                    'subtitle' => $a->event_name,
-                    'meta' => $a->organizer . ' · ' . $a->location . ' (' . $a->award_date . ')',
-                    'description' => $a->description,
-                    'image' => asset(ltrim($a->image_path, '/')),
-                    'tags' => array_values(array_filter([$a->location, $a->award_date])),
-                    'primaryUrl' => null,
-                    'primaryLabel' => null,
+                credentials: @js($credentials->map(fn ($item) => [
+                    'type' => $item['badge'],
+                    'title' => $item['title'],
+                    'subtitle' => $item['badge'] === 'AWARD' ? $item['subtitle'] : $item['issuer'],
+                    'meta' => $item['meta'],
+                    'description' => $item['description'],
+                    'image' => $item['image'],
+                    'tags' => $item['tags'],
+                    'primaryUrl' => $item['primary_url'],
+                    'primaryLabel' => $item['primary_label'],
                 ])->values()),
                 moments: @js(collect($galleryMoments)->map(fn ($m) => [
                     'type' => $m['tag'],
@@ -1269,8 +1187,7 @@
 
                 getActiveCarousel() {
                     if (this.portfolioTab === 'projects') return this.$refs.carouselProjects;
-                    if (this.portfolioTab === 'certificates') return this.$refs.carouselCertificates;
-                    return this.$refs.carouselAwards;
+                    return this.$refs.carouselCredentials;
                 },
 
                 scrollCarousel(direction) {

@@ -39,6 +39,46 @@ class PortfolioController extends Controller
             }
         }
 
+        // Unified deduplicated "Certificates & Awards" collection (Awards first, then Certificates)
+        $credentials = $awards->map(fn ($award) => [
+            'badge' => 'AWARD',
+            'title' => $award->title,
+            'subtitle' => $award->event_name,
+            'issuer' => $award->organizer,
+            'date' => $award->award_date,
+            'location_or_id' => $award->location,
+            'category' => 'National Achievement',
+            'meta' => $award->organizer . ' · ' . $award->location . ' (' . $award->award_date . ')',
+            'description' => $award->description,
+            'image' => asset(ltrim($award->image_path, '/')),
+            'image_path' => $award->image_path,
+            'tags' => array_values(array_filter(['AWARD', $award->location, $award->award_date])),
+            'primary_url' => null,
+            'primary_label' => null,
+        ])->concat($certificates->map(function ($cert) {
+            $isSimasi = str_contains($cert->title, 'SIMASI') || str_contains($cert->issuer, 'SIMASI');
+            $description = $isSimasi
+                ? "Artikel ilmiah berjudul \"Kajian Literatur Trend Penelitian di Bidang Internet of Things\" yang disusun bersama tim peneliti menggunakan pendekatan Systematic Literature Review (SLR) untuk memetakan tren riset, arsitektur sensor-cloud, keamanan, serta implementasi IoT.\n\nDiterima (accepted Feb 2026) untuk diterbitkan pada Jurnal Penelitian SIMASI Vol. 6 No. 1 (Universitas Bina Bangsa, Juni 2026) terindeks SINTA 5, Garuda, dan Dimensions."
+                : 'Diterbitkan oleh ' . $cert->issuer . ' pada ' . $cert->issued_date . '.' . ($cert->credential_id ? "\n\nNomor / ID Kredensial: " . $cert->credential_id : '');
+
+            return [
+                'badge' => 'CERTIFICATE',
+                'title' => $cert->title,
+                'subtitle' => $cert->category,
+                'issuer' => $cert->issuer,
+                'date' => $cert->issued_date,
+                'location_or_id' => $cert->credential_id ?: 'Verified Document',
+                'category' => $cert->category,
+                'meta' => $cert->issued_date . ($cert->credential_id ? ' · ID: ' . $cert->credential_id : ''),
+                'description' => $description,
+                'image' => asset(ltrim($cert->image_path, '/')),
+                'image_path' => $cert->image_path,
+                'tags' => array_values(array_filter(['CERTIFICATE', $cert->category])),
+                'primary_url' => $cert->credential_url,
+                'primary_label' => $cert->credential_url ? 'Verify Credential' : null,
+            ];
+        }))->values();
+
         $profile = [
             'name' => 'Petra Ignatius Pengayoman Naibaho',
             'short_name' => 'Petra Naibaho',
@@ -82,8 +122,7 @@ class PortfolioController extends Controller
         return view('portfolio', compact(
             'profile',
             'projects',
-            'certificates',
-            'awards',
+            'credentials',
             'educations',
             'experiences',
             'galleryMoments'
@@ -171,18 +210,6 @@ class PortfolioController extends Controller
                 'repo_url' => null,
                 'sort_order' => 2,
             ]),
-            new Project([
-                'title' => 'Kajian Literatur Trend Penelitian IoT',
-                'slug' => 'kajian-literatur-trend-iot',
-                'category' => 'Scientific Journal Publication',
-                'summary' => 'Artikel ilmiah tentang tren riset Internet of Things yang diterima (accepted Feb 2026) di Jurnal Penelitian SIMASI Vol. 6 No. 1 Universitas Bina Bangsa.',
-                'description' => "Artikel ilmiah berjudul \"Kajian Literatur Trend Penelitian di Bidang Internet of Things\" yang disusun bersama tim peneliti Institut Teknologi Del.\n\nMelalui pendekatan Systematic Literature Review (SLR), studi ini memetakan perkembangan riset IoT terkini, arsitektur integrasi sensor-cloud, tantangan keamanan serta interoperabilitas, hingga peluang implementasi di berbagai sektor industri dan layanan publik.\n\nStatus Publikasi: Accepted (Februari 2026) dan dijadwalkan terbit pada Jurnal Penelitian SIMASI Vol. 6 No. 1 (Universitas Bina Bangsa, Juni 2026) terindeks SINTA 5, Garuda, dan Dimensions.",
-                'tech_stack' => ['Systematic Literature Review', 'Research Methodology', 'IoT Analysis'],
-                'image_path' => '/images/portfolio/project-iot-research.svg',
-                'demo_url' => null,
-                'repo_url' => null,
-                'sort_order' => 3,
-            ]),
         ]);
 
         $certificates = collect([
@@ -196,9 +223,9 @@ class PortfolioController extends Controller
                 'category' => 'Data Science & Cloud',
             ]),
             new Certificate([
-                'title' => 'Letter of Acceptance (LoA) Co-Author Artikel Ilmiah',
+                'title' => 'Letter of Acceptance (LoA) — Kajian Literatur Trend Penelitian di Bidang IoT',
                 'issuer' => 'Jurnal Penelitian SIMASI, Universitas Bina Bangsa',
-                'issued_date' => 'Feb 2026 · Terbit Vol. 6 No. 1 (Jun 2026)',
+                'issued_date' => 'Feb 2026 · Vol. 6 No. 1 (Jun 2026)',
                 'credential_id' => 'SIMASI-V6N1-2026',
                 'credential_url' => null,
                 'image_path' => '/images/portfolio/cert-loa-simasi.jpg',

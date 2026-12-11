@@ -17,7 +17,7 @@ class PortfolioSeeder extends Seeder
         Award::truncate();
         Experience::truncate();
 
-        // 1. Projects
+        // 1. Projects (Only real built/designed digital products & prototypes)
         $projects = [
             [
                 'title' => 'DEL-MediCare',
@@ -43,25 +43,13 @@ class PortfolioSeeder extends Seeder
                 'repo_url' => null,
                 'sort_order' => 2,
             ],
-            [
-                'title' => 'Kajian Literatur Trend Penelitian IoT',
-                'slug' => 'kajian-literatur-trend-iot',
-                'category' => 'Scientific Journal Publication',
-                'summary' => 'Artikel ilmiah tentang tren riset Internet of Things yang diterima (accepted Feb 2026) di Jurnal Penelitian SIMASI Vol. 6 No. 1 Universitas Bina Bangsa.',
-                'description' => "Artikel ilmiah berjudul \"Kajian Literatur Trend Penelitian di Bidang Internet of Things\" yang disusun bersama tim peneliti Institut Teknologi Del.\n\nMelalui pendekatan Systematic Literature Review (SLR), studi ini memetakan perkembangan riset IoT terkini, arsitektur integrasi sensor-cloud, tantangan keamanan serta interoperabilitas, hingga peluang implementasi di berbagai sektor industri dan layanan publik.\n\nStatus Publikasi: Accepted (Februari 2026) dan dijadwalkan terbit pada Jurnal Penelitian SIMASI Vol. 6 No. 1 (Universitas Bina Bangsa, Juni 2026) terindeks SINTA 5, Garuda, dan Dimensions.",
-                'tech_stack' => ['Systematic Literature Review', 'Research Methodology', 'IoT Analysis'],
-                'image_path' => '/images/portfolio/project-iot-research.svg',
-                'demo_url' => null,
-                'repo_url' => null,
-                'sort_order' => 3,
-            ],
         ];
 
         foreach ($projects as $project) {
             Project::create($project);
         }
 
-        // 2. Certificates
+        // 2. Certificates (Competency, Publication LoA, Competition Participation, Committee)
         $certificates = [
             [
                 'title' => 'Belajar Penerapan Data Science dengan Microsoft Fabric',
@@ -73,9 +61,9 @@ class PortfolioSeeder extends Seeder
                 'category' => 'Data Science & Cloud',
             ],
             [
-                'title' => 'Letter of Acceptance (LoA) Co-Author Artikel Ilmiah',
+                'title' => 'Letter of Acceptance (LoA) — Kajian Literatur Trend Penelitian di Bidang IoT',
                 'issuer' => 'Jurnal Penelitian SIMASI, Universitas Bina Bangsa',
-                'issued_date' => 'Feb 2026 · Terbit Vol. 6 No. 1 (Jun 2026)',
+                'issued_date' => 'Feb 2026 · Vol. 6 No. 1 (Jun 2026)',
                 'credential_id' => 'SIMASI-V6N1-2026',
                 'credential_url' => null,
                 'image_path' => '/images/portfolio/cert-loa-simasi.jpg',
@@ -123,7 +111,7 @@ class PortfolioSeeder extends Seeder
             Certificate::create($certificate);
         }
 
-        // 3. Awards
+        // 3. Awards (National Competition Honors & Finalist Achievements)
         $awards = [
             [
                 'title' => 'Bronze Medal (Ketua Tim)',

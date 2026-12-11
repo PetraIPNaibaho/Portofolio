@@ -12,6 +12,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
+    <!-- Vite Compiled Assets (Loaded safely when manifest exists) -->
+    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -44,17 +49,26 @@
         [x-cloak] { display: none !important; }
 
         body {
-            background-color: #090D16;
+            background-color: #050814;
             color: #F8FAFC;
             overflow-x: clip;
         }
 
-        /* Topographic Contour Lines — Dark Section */
+        /* Topographic Contour Lines — Translucent Dark Section over Cosmic Starfield */
         .topo-dark {
-            background-color: #090D16;
+            background-color: rgba(5, 8, 20, 0.52);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2394A3B8' stroke-opacity='0.08' stroke-width='1.1'%3E%3Cpath d='M-50 110 C 40 60, 140 160, 240 110 S 430 40, 540 100 S 660 150, 700 110'/%3E%3Cpath d='M-50 175 C 60 115, 165 225, 285 160 S 460 100, 565 165 S 660 210, 700 170'/%3E%3Cpath d='M-50 250 C 75 190, 180 305, 310 235 S 485 170, 585 240 S 660 290, 700 245'/%3E%3Cpath d='M-50 335 C 90 275, 210 385, 335 315 S 510 250, 610 325 S 660 365, 700 325'/%3E%3Cpath d='M-50 420 C 80 375, 195 470, 320 405 S 490 345, 590 415 S 660 455, 700 415'/%3E%3Cpath d='M-50 510 C 70 460, 185 555, 315 495 S 495 435, 595 505 S 660 545, 700 505'/%3E%3Cellipse cx='145' cy='155' rx='72' ry='42' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='145' cy='155' rx='42' ry='22' transform='rotate(-14 145 155)'/%3E%3Cellipse cx='465' cy='435' rx='92' ry='54' transform='rotate(18 465 435)'/%3E%3Cellipse cx='465' cy='435' rx='54' ry='30' transform='rotate(18 465 435)'/%3E%3Cellipse cx='485' cy='140' rx='66' ry='34' transform='rotate(12 485 140)'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 580px 580px;
         }
+
+        /* Animated Audio Equalizer Bars */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.28); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-bar { transform-origin: bottom center; animation: eqBounce 0.72s ease-in-out infinite; }
+        .eq-bar-2 { animation-delay: 0.18s; }
+        .eq-bar-3 { animation-delay: 0.36s; }
 
         /* Topographic Contour Lines — Light Section */
         .topo-light {
@@ -112,6 +126,64 @@
 >
 
     <!-- ========================================================= -->
+    <!-- FIXED COSMIC STARFIELD + SHOOTING STARS CANVAS (z-0)      -->
+    <!-- ========================================================= -->
+    <canvas
+        id="cosmic-bg"
+        aria-hidden="true"
+        class="fixed inset-0 w-full h-full z-0 pointer-events-none"
+    ></canvas>
+
+    <!-- ========================================================= -->
+    <!-- COSMIC LIGHTNING INTRO PRELOADER (~2.6s, SKIPPABLE)       -->
+    <!-- ========================================================= -->
+    <div
+        id="cosmic-preloader"
+        class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-gradient-to-b from-[#050814] via-[#070E21] to-[#0B1124] transition-all duration-500 ease-out select-none overflow-hidden"
+    >
+        <!-- Branching Electric-Blue Lightning & Stardust Canvas -->
+        <canvas
+            id="lightning-canvas"
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full pointer-events-none"
+        ></canvas>
+
+        <!-- Centered Intro Title & Loading Progress Bar -->
+        <div class="relative z-10 text-center px-6 max-w-2xl mx-auto">
+            <h2 class="font-display font-bold tracking-tight text-white text-3xl sm:text-5xl md:text-[3.4rem] leading-[1.12] drop-shadow-[0_6px_28px_rgba(59,130,246,0.45)]">
+                Welcome To My<br>
+                <span class="text-[#3b82f6] drop-shadow-[0_0_24px_rgba(59,130,246,0.7)]">Portofolio</span>
+                <span class="text-white"> Website</span>
+            </h2>
+
+            <div class="mt-8 w-64 sm:w-80 mx-auto">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-slate-300 mb-2">
+                    <span class="tracking-wide">Loading</span>
+                    <span id="preloader-pct" class="font-mono font-bold text-blue-300">0%</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden border border-white/10">
+                    <div
+                        id="preloader-bar"
+                        class="h-full w-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-white shadow-[0_0_14px_rgba(59,130,246,0.9)] transition-[width] duration-75"
+                    ></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skip Intro Button -->
+        <button
+            id="preloader-skip"
+            type="button"
+            class="absolute bottom-7 right-6 sm:right-8 z-20 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md text-xs font-semibold text-slate-200 hover:text-white transition cursor-pointer"
+        >
+            <span>Skip Intro</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- FLOATING PILL NAVIGATION BAR (CLEAN & ADAPTIVE)           -->
     <!-- ========================================================= -->
     <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[94vw]">
@@ -144,25 +216,234 @@
     </header>
 
     <!-- ========================================================= -->
-    <!-- SECTION 1: CLEAN EXECUTIVE HERO (HOME)                    -->
+    <!-- SECTION 1: HERO (TITLE + INTERACTIVE ONE DIRECTION WIDGET)-->
     <!-- ========================================================= -->
-    <section id="home" class="relative min-h-screen w-full overflow-hidden flex items-center justify-center bg-midnight">
-        <!-- Atmospheric Mountain Landscape Background -->
+    <section id="home" class="relative z-10 min-h-screen w-full overflow-hidden flex items-center justify-center bg-transparent">
+        <!-- Subtle Mountain Silhouette Blending into Cosmic Starry Sky -->
         <img
             src="{{ asset('images/portfolio/hero-mountain.jpg') }}"
             alt="North Sumatra Misty Mountain Highlands"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-30 mix-blend-lighten pointer-events-none"
         >
 
-        <!-- Refined Atmospheric Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-b from-midnight/55 via-midnight/45 to-midnight pointer-events-none"></div>
+        <!-- Atmospheric Depth Gradient Overlay (Transparent top for starry sky) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050814]/20 via-[#050814]/30 to-[#050814]/90 pointer-events-none"></div>
 
-        <!-- Centered Hero Content (Clean Title Only) -->
-        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-            <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.55)] text-4xl sm:text-6xl md:text-7xl">
-                WELCOME TO MY<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-blue-300">PORTOFOLIO</span>
-            </h1>
+        <!-- Balanced 2-Column Hero Layout -->
+        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-28 pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Clean Main Title -->
+                <div class="lg:col-span-6 xl:col-span-7 text-center lg:text-left">
+                    <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.65)] text-4xl sm:text-6xl xl:text-[4.65rem]">
+                        WELCOME TO MY<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-blue-400">PORTOFOLIO</span>
+                    </h1>
+                </div>
+
+                <!-- Right Column: Interactive "Daily Rotation · One Direction" Music Player -->
+                <div class="lg:col-span-6 xl:col-span-5" x-data="musicPlayer()" x-init="initPlayer()">
+                    <!-- Hidden YouTube IFrame API Audio Container -->
+                    <div class="sr-only" aria-hidden="true">
+                        <div id="yt-music-player"></div>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#0B1124]/75 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-blue-950/60 p-5 sm:p-6 text-white">
+                        <!-- Card Header -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">Daily Rotation</h2>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300">
+                                        One Direction
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">
+                                    Klik lagu untuk memutar audio langsung
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button
+                                    type="button"
+                                    @click="toggleEmbedMode()"
+                                    :title="embedMode === 'custom' ? 'Buka Spotify Embed' : 'Kembali ke Custom Player'"
+                                    class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer"
+                                    x-text="embedMode === 'custom' ? 'Spotify Embed' : 'Custom Player'"
+                                ></button>
+                                <a
+                                    :href="currentTrack.spotifyUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/35 text-[11px] font-semibold text-[#1ED760] transition"
+                                >
+                                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.624.624 0 01.206.857zm1.224-2.723a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.973-.519.781.781 0 01.519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 01.257 1.072zm.105-2.835c-3.223-1.914-8.54-2.09-11.618-1.156a.935.935 0 11-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 01-.955 1.608z"/>
+                                    </svg>
+                                    <span>Open on Spotify</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- NOW PLAYING PANEL (Custom Interactive Player Mode) -->
+                        <div
+                            x-show="embedMode === 'custom'"
+                            class="rounded-2xl bg-gradient-to-br from-slate-800/75 via-[#0F172A]/85 to-[#090D16]/90 border border-white/10 p-4 mb-4"
+                        >
+                            <div class="flex items-center gap-4">
+                                <!-- Dynamic Album Cover -->
+                                <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-slate-900 border border-white/15 shrink-0 shadow-lg">
+                                    <img
+                                        :src="currentTrack.cover"
+                                        :alt="currentTrack.title"
+                                        class="w-full h-full object-cover"
+                                    >
+                                    <div
+                                        x-show="isPlaying"
+                                        class="absolute inset-0 bg-slate-950/35 flex items-end justify-center gap-1 pb-2"
+                                    >
+                                        <span class="w-1 h-4 bg-[#3b82f6] rounded-full eq-bar"></span>
+                                        <span class="w-1 h-5 bg-sky-300 rounded-full eq-bar eq-bar-2"></span>
+                                        <span class="w-1 h-3.5 bg-white rounded-full eq-bar eq-bar-3"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Now Playing Meta + Transport Controls -->
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-0.5">
+                                        <span
+                                            class="text-[10px] font-bold uppercase tracking-wider"
+                                            :class="isPlaying ? 'text-sky-400' : 'text-slate-400'"
+                                            x-text="isLoading ? 'Loading Audio...' : (isPlaying ? 'Now Playing' : 'Paused · Ready')"
+                                        ></span>
+                                    </div>
+                                    <h3 class="font-display text-base sm:text-lg font-bold text-white truncate" x-text="currentTrack.title"></h3>
+                                    <p class="text-xs text-slate-400 truncate" x-text="`${currentTrack.artist} · ${currentTrack.album}`"></p>
+
+                                    <!-- Transport Controls: Prev / Play-Pause / Next -->
+                                    <div class="mt-3 flex items-center gap-2.5">
+                                        <button
+                                            type="button"
+                                            @click="prevTrack()"
+                                            aria-label="Previous track"
+                                            class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 flex items-center justify-center transition cursor-pointer"
+                                        >
+                                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                                            </svg>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            @click="togglePlay()"
+                                            :aria-label="isPlaying ? 'Pause' : 'Play'"
+                                            class="w-10 h-10 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/40 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 cursor-pointer"
+                                        >
+                                            <svg x-show="!isPlaying && !isLoading" class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24">
+                                                <path d="M8 5v14l11-7z"/>
+                                            </svg>
+                                            <svg x-show="isPlaying && !isLoading" x-cloak class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                            </svg>
+                                            <svg x-show="isLoading" x-cloak class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                                            </svg>
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            @click="nextTrack()"
+                                            aria-label="Next track"
+                                            class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 flex items-center justify-center transition cursor-pointer"
+                                        >
+                                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Progress Bar -->
+                            <div class="mt-4">
+                                <div
+                                    @click="seek($event)"
+                                    class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden cursor-pointer group"
+                                    title="Klik untuk lompat durasi"
+                                >
+                                    <div
+                                        class="h-full rounded-full bg-gradient-to-r from-brand-600 via-sky-400 to-blue-200 transition-all duration-200"
+                                        :style="`width: ${progressPercent}%`"
+                                    ></div>
+                                </div>
+                                <div class="mt-1.5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                                    <span x-text="formattedCurrentTime"></span>
+                                    <span x-text="currentTrack.duration"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OPTIONAL OFFICIAL SPOTIFY EMBED MODE (Fallback / 1-Click Toggle) -->
+                        <div x-show="embedMode === 'spotify'" x-cloak class="mb-4 rounded-2xl overflow-hidden border border-white/10 bg-slate-950/60">
+                            <p x-show="fallbackNotice" x-text="fallbackNotice" class="px-3.5 py-2 text-[11px] text-sky-300 bg-brand-600/20 border-b border-white/10"></p>
+                            <iframe
+                                :src="embedMode === 'spotify' ? `https://open.spotify.com/embed/track/${currentTrack.spotifyId}?utm_source=generator&theme=0` : ''"
+                                width="100%"
+                                height="152"
+                                frameborder="0"
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"
+                                class="block"
+                            ></iframe>
+                        </div>
+
+                        <!-- 6-TRACK ONE DIRECTION CLICKABLE PLAYLIST -->
+                        <div class="space-y-1 max-h-[232px] overflow-y-auto no-scrollbar pr-0.5">
+                            <template x-for="(track, idx) in tracks" :key="track.spotifyId">
+                                <button
+                                    type="button"
+                                    @click="selectTrack(idx)"
+                                    :class="currentIndex === idx
+                                        ? 'bg-brand-600/20 border-brand-500/45 text-white'
+                                        : 'bg-white/[0.02] hover:bg-white/[0.07] border-transparent text-slate-300'"
+                                    class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer group"
+                                >
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <!-- Track Index or Playing Indicator -->
+                                        <div class="w-5 flex items-center justify-center shrink-0">
+                                            <template x-if="currentIndex === idx && isPlaying">
+                                                <div class="flex items-end gap-0.5 h-3.5">
+                                                    <span class="w-0.5 h-3 bg-sky-400 rounded-full eq-bar"></span>
+                                                    <span class="w-0.5 h-3.5 bg-blue-300 rounded-full eq-bar eq-bar-2"></span>
+                                                    <span class="w-0.5 h-2.5 bg-white rounded-full eq-bar eq-bar-3"></span>
+                                                </div>
+                                            </template>
+                                            <template x-if="!(currentIndex === idx && isPlaying)">
+                                                <span
+                                                    class="text-xs font-mono"
+                                                    :class="currentIndex === idx ? 'text-sky-400 font-bold' : 'text-slate-500 group-hover:text-white'"
+                                                    x-text="idx + 1"
+                                                ></span>
+                                            </template>
+                                        </div>
+
+                                        <div class="min-w-0">
+                                            <p
+                                                class="text-xs sm:text-sm font-semibold truncate"
+                                                :class="currentIndex === idx ? 'text-white' : 'text-slate-200 group-hover:text-white'"
+                                                x-text="track.title"
+                                            ></p>
+                                            <p class="text-[11px] text-slate-400 truncate" x-text="track.artist"></p>
+                                        </div>
+                                    </div>
+
+                                    <span class="text-[11px] font-mono text-slate-400 shrink-0" x-text="track.duration"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Subtle Scroll Cue -->
@@ -170,7 +451,7 @@
             type="button"
             @click="scrollToSection('about')"
             aria-label="Scroll to About Me"
-            class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-slate-300/80 hover:text-white transition-colors cursor-pointer"
+            class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-slate-300/80 hover:text-white transition-colors cursor-pointer"
         >
             <span class="text-[11px] uppercase tracking-[0.22em] font-semibold">Scroll</span>
             <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5">
@@ -178,8 +459,8 @@
             </div>
         </button>
 
-        <!-- Seamless Bottom Fade into #090D16 -->
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight via-midnight/85 to-transparent z-10 pointer-events-none"></div>
+        <!-- Seamless Bottom Fade -->
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050814]/85 via-[#050814]/45 to-transparent z-10 pointer-events-none"></div>
     </section>
 
     <!-- ========================================================= -->
@@ -963,6 +1244,281 @@
     <!-- ALPINE.JS STATE + LIGHTWEIGHT INTERSECTIONOBSERVER        -->
     <!-- ========================================================= -->
     <script>
+        function musicPlayer() {
+            const tracks = [
+                {
+                    title: 'Night Changes',
+                    artist: 'One Direction',
+                    album: 'FOUR',
+                    duration: '03:46',
+                    durationSec: 226,
+                    youtubeId: 'syFZfO_wfMQ',
+                    spotifyId: '5O2P9iiztwhomNh8xkR9lJ',
+                    spotifyUrl: 'https://open.spotify.com/track/5O2P9iiztwhomNh8xkR9lJ',
+                    cover: 'https://i.ytimg.com/vi/syFZfO_wfMQ/hqdefault.jpg',
+                },
+                {
+                    title: 'Story of My Life',
+                    artist: 'One Direction',
+                    album: 'Midnight Memories',
+                    duration: '04:05',
+                    durationSec: 245,
+                    youtubeId: 'W-TE_Ys4iwM',
+                    spotifyId: '4nVBt6MZDDP6tRVdQTgxJg',
+                    spotifyUrl: 'https://open.spotify.com/track/4nVBt6MZDDP6tRVdQTgxJg',
+                    cover: 'https://i.ytimg.com/vi/W-TE_Ys4iwM/hqdefault.jpg',
+                },
+                {
+                    title: 'What Makes You Beautiful',
+                    artist: 'One Direction',
+                    album: 'Up All Night',
+                    duration: '03:19',
+                    durationSec: 199,
+                    youtubeId: 'QJO3ROT-A4E',
+                    spotifyId: '4cluDES4hQEUhmXj6TXkSo',
+                    spotifyUrl: 'https://open.spotify.com/track/4cluDES4hQEUhmXj6TXkSo',
+                    cover: 'https://i.ytimg.com/vi/QJO3ROT-A4E/hqdefault.jpg',
+                },
+                {
+                    title: '18',
+                    artist: 'One Direction',
+                    album: 'FOUR',
+                    duration: '04:08',
+                    durationSec: 248,
+                    youtubeId: 'VRpzJabYlQQ',
+                    spotifyId: '3JgQXwomlOKxN72CTd3zEi',
+                    spotifyUrl: 'https://open.spotify.com/track/3JgQXwomlOKxN72CTd3zEi',
+                    cover: 'https://i.ytimg.com/vi/VRpzJabYlQQ/hqdefault.jpg',
+                },
+                {
+                    title: 'Right Now',
+                    artist: 'One Direction',
+                    album: 'Midnight Memories',
+                    duration: '03:20',
+                    durationSec: 200,
+                    youtubeId: 'ZQG_SMaVHNU',
+                    spotifyId: '1xU2QZ40MY4Ex2pfczZa9U',
+                    spotifyUrl: 'https://open.spotify.com/track/1xU2QZ40MY4Ex2pfczZa9U',
+                    cover: 'https://i.ytimg.com/vi/ZQG_SMaVHNU/hqdefault.jpg',
+                },
+                {
+                    title: 'Perfect',
+                    artist: 'One Direction',
+                    album: 'Made in the A.M.',
+                    duration: '03:50',
+                    durationSec: 230,
+                    youtubeId: 'Ho32Oh6b4jc',
+                    spotifyId: '3NLnwwAQbbFKcEcV8hDItk',
+                    spotifyUrl: 'https://open.spotify.com/track/3NLnwwAQbbFKcEcV8hDItk',
+                    cover: 'https://i.ytimg.com/vi/Ho32Oh6b4jc/hqdefault.jpg',
+                },
+            ];
+
+            return {
+                tracks,
+                currentIndex: 0,
+                isPlaying: false,
+                isLoading: false,
+                embedMode: 'custom',
+                fallbackNotice: '',
+                currentTime: 0,
+                durationSec: 226,
+                ytPlayer: null,
+                ytReady: false,
+                pendingAction: null,
+                progressTimer: null,
+
+                get currentTrack() {
+                    return this.tracks[this.currentIndex];
+                },
+
+                get progressPercent() {
+                    const total = this.durationSec || this.currentTrack.durationSec || 1;
+                    return Math.min(100, Math.max(0, (this.currentTime / total) * 100));
+                },
+
+                get formattedCurrentTime() {
+                    const sec = Math.max(0, Math.floor(this.currentTime));
+                    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+                    const s = String(sec % 60).padStart(2, '0');
+                    return `${m}:${s}`;
+                },
+
+                initPlayer() {
+                    this.durationSec = this.currentTrack.durationSec;
+                    this.loadYouTubeApi();
+                },
+
+                loadYouTubeApi() {
+                    if (window.YT && window.YT.Player) {
+                        this.createYtPlayer();
+                        return;
+                    }
+                    const prevReady = window.onYouTubeIframeAPIReady;
+                    window.onYouTubeIframeAPIReady = () => {
+                        if (typeof prevReady === 'function') prevReady();
+                        this.createYtPlayer();
+                    };
+                    if (!document.getElementById('yt-iframe-api-script')) {
+                        const tag = document.createElement('script');
+                        tag.id = 'yt-iframe-api-script';
+                        tag.src = 'https://www.youtube.com/iframe_api';
+                        tag.async = true;
+                        document.head.appendChild(tag);
+                    }
+                },
+
+                createYtPlayer() {
+                    if (this.ytPlayer || !document.getElementById('yt-music-player')) return;
+                    this.ytPlayer = new window.YT.Player('yt-music-player', {
+                        height: '1',
+                        width: '1',
+                        videoId: this.currentTrack.youtubeId,
+                        playerVars: {
+                            autoplay: 0,
+                            controls: 0,
+                            playsinline: 1,
+                            enablejsapi: 1,
+                            origin: window.location.origin,
+                        },
+                        events: {
+                            onReady: () => {
+                                this.ytReady = true;
+                                if (this.pendingAction) {
+                                    const act = this.pendingAction;
+                                    this.pendingAction = null;
+                                    act();
+                                }
+                            },
+                            onStateChange: (event) => {
+                                const state = event.data;
+                                if (state === window.YT.PlayerState.PLAYING) {
+                                    this.isPlaying = true;
+                                    this.isLoading = false;
+                                    const d = this.ytPlayer.getDuration();
+                                    if (d > 0) this.durationSec = d;
+                                    this.startProgressTimer();
+                                } else if (state === window.YT.PlayerState.PAUSED) {
+                                    this.isPlaying = false;
+                                    this.isLoading = false;
+                                    this.stopProgressTimer();
+                                } else if (state === window.YT.PlayerState.BUFFERING) {
+                                    this.isLoading = true;
+                                } else if (state === window.YT.PlayerState.ENDED) {
+                                    this.isPlaying = false;
+                                    this.stopProgressTimer();
+                                    this.nextTrack(true);
+                                }
+                            },
+                            onError: () => {
+                                this.isPlaying = false;
+                                this.isLoading = false;
+                                this.stopProgressTimer();
+                                this.embedMode = 'spotify';
+                                this.fallbackNotice = 'Pemutar beralih ke Spotify Embed karena pembatasan jaringan YouTube.';
+                            },
+                        },
+                    });
+                },
+
+                startProgressTimer() {
+                    this.stopProgressTimer();
+                    this.progressTimer = setInterval(() => {
+                        if (this.ytPlayer && this.ytReady && this.isPlaying) {
+                            const t = this.ytPlayer.getCurrentTime();
+                            const d = this.ytPlayer.getDuration();
+                            if (!Number.isNaN(t)) this.currentTime = t;
+                            if (d > 0) this.durationSec = d;
+                        }
+                    }, 250);
+                },
+
+                stopProgressTimer() {
+                    if (this.progressTimer) {
+                        clearInterval(this.progressTimer);
+                        this.progressTimer = null;
+                    }
+                },
+
+                runWhenReady(fn) {
+                    if (this.ytPlayer && this.ytReady) {
+                        fn();
+                    } else {
+                        this.isLoading = true;
+                        this.pendingAction = fn;
+                        this.loadYouTubeApi();
+                    }
+                },
+
+                togglePlay() {
+                    if (this.embedMode !== 'custom') {
+                        this.embedMode = 'custom';
+                    }
+                    this.runWhenReady(() => {
+                        if (this.isPlaying) {
+                            this.ytPlayer.pauseVideo();
+                        } else {
+                            this.isLoading = true;
+                            this.ytPlayer.playVideo();
+                        }
+                    });
+                },
+
+                selectTrack(idx) {
+                    if (idx === this.currentIndex && this.embedMode === 'custom') {
+                        this.togglePlay();
+                        return;
+                    }
+                    this.currentIndex = idx;
+                    this.currentTime = 0;
+                    this.durationSec = this.currentTrack.durationSec;
+
+                    if (this.embedMode === 'spotify') {
+                        return;
+                    }
+
+                    this.isLoading = true;
+                    this.runWhenReady(() => {
+                        this.ytPlayer.loadVideoById(this.currentTrack.youtubeId);
+                        this.ytPlayer.playVideo();
+                    });
+                },
+
+                prevTrack() {
+                    const prev = (this.currentIndex - 1 + this.tracks.length) % this.tracks.length;
+                    this.selectTrack(prev);
+                },
+
+                nextTrack(autoAdvance = false) {
+                    const next = (this.currentIndex + 1) % this.tracks.length;
+                    if (autoAdvance && this.embedMode !== 'custom') return;
+                    this.selectTrack(next);
+                },
+
+                seek(event) {
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+                    const targetSec = ratio * (this.durationSec || this.currentTrack.durationSec);
+                    this.currentTime = targetSec;
+                    if (this.ytPlayer && this.ytReady) {
+                        this.ytPlayer.seekTo(targetSec, true);
+                    }
+                },
+
+                toggleEmbedMode() {
+                    if (this.embedMode === 'custom') {
+                        if (this.ytPlayer && this.ytReady && this.isPlaying) {
+                            this.ytPlayer.pauseVideo();
+                        }
+                        this.embedMode = 'spotify';
+                    } else {
+                        this.fallbackNotice = '';
+                        this.embedMode = 'custom';
+                    }
+                },
+            };
+        }
+
         function portfolioApp() {
             const portfolioCatalog = {
                 projects: @js($projects->map(fn ($p) => [
@@ -1173,6 +1729,284 @@
                 }
             };
         }
+
+        // Resilient Fallback for Cosmic Starfield & Lightning Preloader
+        // Ensures animations & preloader dismissal always run even if Vite manifest isn't bundled inside serverless PHP
+        (function initCosmicFallback() {
+            function runFallback() {
+                if (window.__cosmicPortfolioBooted) return;
+                window.__cosmicPortfolioBooted = true;
+
+                // 1. Twinkling Starfield + Shooting Stars (#cosmic-bg)
+                const bgCanvas = document.getElementById('cosmic-bg');
+                if (bgCanvas && bgCanvas.dataset.initialized !== '1') {
+                    bgCanvas.dataset.initialized = '1';
+                    const ctx = bgCanvas.getContext('2d');
+                    if (ctx) {
+                        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        let w = 0, h = 0, stars = [], shoots = [], nextShoot = performance.now() + 1600;
+                        const palette = ['#FFFFFF', '#E0F2FE', '#BAE6FD', '#93C5FD', '#DBEAFE'];
+
+                        const resizeBg = () => {
+                            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                            w = window.innerWidth;
+                            h = window.innerHeight;
+                            bgCanvas.width = Math.floor(w * dpr);
+                            bgCanvas.height = Math.floor(h * dpr);
+                            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                            const count = Math.min(220, Math.max(110, Math.floor((w * h) / 7200)));
+                            stars = Array.from({ length: count }, () => ({
+                                x: Math.random() * w,
+                                y: Math.random() * h,
+                                r: Math.random() * 1.55 + 0.45,
+                                baseAlpha: Math.random() * 0.55 + 0.25,
+                                speed: Math.random() * 0.0022 + 0.0008,
+                                phase: Math.random() * Math.PI * 2,
+                                color: palette[Math.floor(Math.random() * palette.length)],
+                            }));
+                        };
+
+                        const spawnShoot = () => {
+                            const fromTop = Math.random() > 0.3;
+                            const startX = fromTop ? Math.random() * w * 0.85 + w * 0.1 : w * (0.65 + Math.random() * 0.35);
+                            const startY = fromTop ? Math.random() * h * 0.35 : Math.random() * h * 0.5;
+                            const angle = Math.PI * 0.68 + (Math.random() * 0.18 - 0.09);
+                            const dir = Math.random() > 0.5 ? 1 : -1;
+                            const spd = 11 + Math.random() * 7;
+                            shoots.push({
+                                x: dir === 1 ? startX * 0.65 : startX,
+                                y: startY,
+                                vx: Math.cos(angle) * spd * (dir === 1 ? -1 : 1),
+                                vy: Math.sin(angle) * spd,
+                                length: 95 + Math.random() * 85,
+                                life: 0,
+                                maxLife: 44 + Math.random() * 24,
+                            });
+                        };
+
+                        const renderBg = (now) => {
+                            const grad = ctx.createLinearGradient(0, 0, 0, h);
+                            grad.addColorStop(0, '#050814');
+                            grad.addColorStop(0.55, '#070D1D');
+                            grad.addColorStop(1, '#0B1124');
+                            ctx.fillStyle = grad;
+                            ctx.fillRect(0, 0, w, h);
+
+                            const nebula = ctx.createRadialGradient(w * 0.5, h * 0.22, 10, w * 0.5, h * 0.22, Math.max(w, h) * 0.55);
+                            nebula.addColorStop(0, 'rgba(37, 99, 235, 0.12)');
+                            nebula.addColorStop(0.5, 'rgba(14, 165, 233, 0.04)');
+                            nebula.addColorStop(1, 'rgba(5, 8, 20, 0)');
+                            ctx.fillStyle = nebula;
+                            ctx.fillRect(0, 0, w, h);
+
+                            for (let i = 0; i < stars.length; i++) {
+                                const s = stars[i];
+                                const a = prefersReduced ? s.baseAlpha : Math.max(0.08, Math.min(1, s.baseAlpha + Math.sin(now * s.speed + s.phase) * 0.35));
+                                ctx.beginPath();
+                                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                                ctx.fillStyle = s.color;
+                                ctx.globalAlpha = a;
+                                ctx.fill();
+                            }
+                            ctx.globalAlpha = 1;
+
+                            if (!prefersReduced) {
+                                if (now >= nextShoot) {
+                                    spawnShoot();
+                                    nextShoot = now + 2200 + Math.random() * 2800;
+                                }
+                                for (let i = shoots.length - 1; i >= 0; i--) {
+                                    const st = shoots[i];
+                                    st.x += st.vx;
+                                    st.y += st.vy;
+                                    st.life += 1;
+                                    const prog = st.life / st.maxLife;
+                                    const op = prog < 0.2 ? prog / 0.2 : Math.max(0, 1 - (prog - 0.2) / 0.8);
+                                    const mag = Math.hypot(st.vx, st.vy) || 1;
+                                    const tx = st.x - (st.vx / mag) * st.length;
+                                    const ty = st.y - (st.vy / mag) * st.length;
+                                    const sg = ctx.createLinearGradient(st.x, st.y, tx, ty);
+                                    sg.addColorStop(0, `rgba(255, 255, 255, ${op})`);
+                                    sg.addColorStop(0.28, `rgba(96, 165, 250, ${op * 0.72})`);
+                                    sg.addColorStop(1, 'rgba(37, 99, 235, 0)');
+                                    ctx.strokeStyle = sg;
+                                    ctx.lineWidth = 2;
+                                    ctx.lineCap = 'round';
+                                    ctx.beginPath();
+                                    ctx.moveTo(st.x, st.y);
+                                    ctx.lineTo(tx, ty);
+                                    ctx.stroke();
+                                    ctx.beginPath();
+                                    ctx.arc(st.x, st.y, 2.2, 0, Math.PI * 2);
+                                    ctx.fillStyle = `rgba(255, 255, 255, ${op})`;
+                                    ctx.fill();
+                                    if (st.life >= st.maxLife || st.x < -200 || st.x > w + 200 || st.y > h + 200) {
+                                        shoots.splice(i, 1);
+                                    }
+                                }
+                                requestAnimationFrame(renderBg);
+                            }
+                        };
+
+                        resizeBg();
+                        window.addEventListener('resize', resizeBg);
+                        requestAnimationFrame(renderBg);
+                    }
+                }
+
+                // 2. Electric-Blue Lightning Preloader (#cosmic-preloader)
+                const overlay = document.getElementById('cosmic-preloader');
+                const lCanvas = document.getElementById('lightning-canvas');
+                const pctEl = document.getElementById('preloader-pct');
+                const barEl = document.getElementById('preloader-bar');
+                const skipBtn = document.getElementById('preloader-skip');
+
+                if (overlay && lCanvas && overlay.dataset.initialized !== '1') {
+                    overlay.dataset.initialized = '1';
+                    const lCtx = lCanvas.getContext('2d');
+                    let rafId = null, dismissed = false, lw = 0, lh = 0, parts = [], bolt = [], branches = [], lastBolt = 0;
+
+                    const resizePre = () => {
+                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        lw = window.innerWidth;
+                        lh = window.innerHeight;
+                        lCanvas.width = Math.floor(lw * dpr);
+                        lCanvas.height = Math.floor(lh * dpr);
+                        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        parts = Array.from({ length: 120 }, () => ({
+                            x: lw * 0.5 + (Math.random() - 0.5) * lw * 0.72,
+                            y: lh * 0.48 + (Math.random() - 0.5) * lh * 0.28,
+                            vx: (Math.random() - 0.5) * 0.55,
+                            vy: (Math.random() - 0.5) * 0.35,
+                            r: Math.random() * 1.8 + 0.5,
+                            alpha: Math.random() * 0.7 + 0.25,
+                        }));
+                    };
+
+                    const genBolt = (x1, y1, x2, y2, disp, depth = 0) => {
+                        if (depth >= 6 || disp < 6) return [{ x: x1, y: y1 }, { x: x2, y: y2 }];
+                        const mx = (x1 + x2) / 2 + (Math.random() - 0.5) * disp;
+                        const my = (y1 + y2) / 2 + (Math.random() - 0.5) * (disp * 0.22);
+                        return genBolt(x1, y1, mx, my, disp * 0.56, depth + 1)
+                            .slice(0, -1)
+                            .concat(genBolt(mx, my, x2, y2, disp * 0.56, depth + 1));
+                    };
+
+                    const rebuild = () => {
+                        bolt = genBolt(lw * (0.46 + Math.random() * 0.08), -20, lw * (0.45 + Math.random() * 0.1), lh + 20, Math.min(lw * 0.26, 220));
+                        branches = [];
+                        for (let b = 0; b < 4; b++) {
+                            const origin = bolt[Math.floor(bolt.length * (0.18 + b * 0.19))];
+                            if (!origin) continue;
+                            const side = b % 2 === 0 ? -1 : 1;
+                            branches.push(genBolt(origin.x, origin.y, origin.x + side * (70 + Math.random() * 110), origin.y + (90 + Math.random() * 140), 58, 2));
+                        }
+                    };
+
+                    const strokeLine = (pts, color, widthPx, blur = 0) => {
+                        if (pts.length < 2) return;
+                        lCtx.save();
+                        lCtx.strokeStyle = color;
+                        lCtx.lineWidth = widthPx;
+                        lCtx.lineCap = 'round';
+                        lCtx.lineJoin = 'round';
+                        if (blur > 0) {
+                            lCtx.shadowColor = '#3B82F6';
+                            lCtx.shadowBlur = blur;
+                        }
+                        lCtx.beginPath();
+                        lCtx.moveTo(pts[0].x, pts[0].y);
+                        for (let i = 1; i < pts.length; i++) lCtx.lineTo(pts[i].x, pts[i].y);
+                        lCtx.stroke();
+                        lCtx.restore();
+                    };
+
+                    const dismiss = () => {
+                        if (dismissed) return;
+                        dismissed = true;
+                        overlay.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                        setTimeout(() => {
+                            if (rafId) cancelAnimationFrame(rafId);
+                            overlay.remove();
+                        }, 580);
+                    };
+
+                    if (skipBtn) skipBtn.addEventListener('click', dismiss);
+                    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); }, { once: true });
+
+                    const start = performance.now();
+                    const dur = 2600;
+                    const tick = (now) => {
+                        if (dismissed) return;
+                        const raw = Math.min(1, (now - start) / dur);
+                        const pct = Math.round((1 - Math.pow(1 - raw, 2.2)) * 100);
+                        if (pctEl) pctEl.textContent = `${pct}%`;
+                        if (barEl) barEl.style.width = `${pct}%`;
+
+                        lCtx.clearRect(0, 0, lw, lh);
+                        const fg = lCtx.createRadialGradient(lw * 0.5, lh * 0.48, 20, lw * 0.5, lh * 0.48, Math.max(lw, lh) * 0.48);
+                        fg.addColorStop(0, 'rgba(59, 130, 246, 0.24)');
+                        fg.addColorStop(0.45, 'rgba(37, 99, 235, 0.08)');
+                        fg.addColorStop(1, 'rgba(5, 8, 20, 0)');
+                        lCtx.fillStyle = fg;
+                        lCtx.fillRect(0, 0, lw, lh);
+
+                        for (let i = 0; i < parts.length; i++) {
+                            const p = parts[i];
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            lCtx.beginPath();
+                            lCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            lCtx.fillStyle = `rgba(191, 219, 254, ${p.alpha})`;
+                            lCtx.fill();
+                        }
+
+                        if (now - lastBolt > 115 || bolt.length === 0) {
+                            rebuild();
+                            lastBolt = now;
+                        }
+
+                        strokeLine(bolt, 'rgba(37, 99, 235, 0.45)', 14, 34);
+                        strokeLine(bolt, 'rgba(56, 189, 248, 0.85)', 5.5, 18);
+                        strokeLine(bolt, '#FFFFFF', 2.2, 8);
+                        branches.forEach((br) => {
+                            strokeLine(br, 'rgba(59, 130, 246, 0.45)', 5, 16);
+                            strokeLine(br, 'rgba(186, 230, 253, 0.85)', 1.8, 6);
+                        });
+
+                        if (raw >= 1) {
+                            setTimeout(dismiss, 240);
+                            return;
+                        }
+                        rafId = requestAnimationFrame(tick);
+                    };
+
+                    resizePre();
+                    window.addEventListener('resize', resizePre);
+                    rafId = requestAnimationFrame(tick);
+                }
+            }
+
+            const hasViteModule = Boolean(document.querySelector('script[type="module"][src*="/build/"]'));
+            if (!hasViteModule) {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', runFallback, { once: true });
+                } else {
+                    runFallback();
+                }
+            } else {
+                setTimeout(runFallback, 260);
+            }
+
+            // Hard failsafe so preloader can never block the page
+            setTimeout(() => {
+                const el = document.getElementById('cosmic-preloader');
+                if (el) {
+                    el.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => el.remove(), 500);
+                }
+            }, 4800);
+        })();
     </script>
 </body>
 </html>

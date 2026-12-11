@@ -85,6 +85,28 @@ class PortfolioTest extends TestCase
         $response->assertSee('/images/gallery/smart-monitoring-iot-poster.jpg');
         $response->assertSee('/images/gallery/kuta-mandalika-lombok.jpg');
 
+        // Verify cosmic starfield canvas & electric-blue lightning preloader
+        $response->assertSee('id="cosmic-bg"', false);
+        $response->assertSee('id="cosmic-preloader"', false);
+        $response->assertSee('id="lightning-canvas"', false);
+        $response->assertSee('Welcome To My');
+        $response->assertSee('Website');
+        $response->assertSee('id="preloader-pct"', false);
+        $response->assertSee('id="preloader-skip"', false);
+
+        // Verify interactive "Daily Rotation · One Direction" music widget
+        $response->assertSee('Daily Rotation');
+        $response->assertSee('One Direction');
+        $response->assertSee('Night Changes');
+        $response->assertSee('Story of My Life');
+        $response->assertSee('What Makes You Beautiful');
+        $response->assertSee("'18'", false);
+        $response->assertSee('Right Now');
+        $response->assertSee('Perfect');
+        $response->assertSee('Open on Spotify');
+        $response->assertSee('https://open.spotify.com/embed/track/', false);
+        $response->assertSee('https://www.youtube.com/iframe_api', false);
+
         $response->assertDontSee('folder-card');
         $response->assertDontSee('bg-emerald-400');
         $response->assertDontSee('Selected Works &amp; Achievements', false);

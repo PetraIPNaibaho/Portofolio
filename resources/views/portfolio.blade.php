@@ -251,9 +251,9 @@
                         <!-- Card Header -->
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">Daily Rotation</h2>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300 whitespace-nowrap">
                                         One Direction
                                     </span>
                                 </div>
@@ -263,18 +263,11 @@
                             </div>
 
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button
-                                    type="button"
-                                    @click="toggleEmbedMode()"
-                                    :title="embedMode === 'custom' ? 'Buka Spotify Embed' : 'Kembali ke Custom Player'"
-                                    class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-slate-300 hover:text-white transition cursor-pointer"
-                                    x-text="embedMode === 'custom' ? 'Spotify Embed' : 'Custom Player'"
-                                ></button>
                                 <a
                                     :href="currentTrack.spotifyUrl"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/35 text-[11px] font-semibold text-[#1ED760] transition"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/35 text-[11px] font-semibold text-[#1ED760] transition whitespace-nowrap"
                                 >
                                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.624.624 0 01.206.857zm1.224-2.723a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.973-.519.781.781 0 01.519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 01.257 1.072zm.105-2.835c-3.223-1.914-8.54-2.09-11.618-1.156a.935.935 0 11-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 01-.955 1.608z"/>
@@ -383,7 +376,7 @@
                             </div>
                         </div>
 
-                        <!-- OPTIONAL OFFICIAL SPOTIFY EMBED MODE (Fallback / 1-Click Toggle) -->
+                        <!-- AUTOMATIC SPOTIFY FALLBACK MODE -->
                         <div x-show="embedMode === 'spotify'" x-cloak class="mb-4 rounded-2xl overflow-hidden border border-white/10 bg-slate-950/60">
                             <p x-show="fallbackNotice" x-text="fallbackNotice" class="px-3.5 py-2 text-[11px] text-sky-300 bg-brand-600/20 border-b border-white/10"></p>
                             <iframe
@@ -521,8 +514,17 @@
                         <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Academic</span>
                     </div>
 
-                    <div class="relative pl-10 space-y-8 before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
+                    <div class="relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
+                        @php
+                            $eduBadges = [
+                                0 => ['code' => 'ITD', 'bg' => 'from-blue-600 to-indigo-800 border-blue-400/30', 'text' => 'text-xs'],
+                                1 => ['code' => 'SMAN 5', 'bg' => 'from-sky-600 to-blue-800 border-sky-400/30', 'text' => 'text-[10px] leading-[1.05] text-center px-0.5'],
+                                2 => ['code' => 'SMP ST', 'bg' => 'from-indigo-600 to-slate-800 border-indigo-400/30', 'text' => 'text-[10px] leading-[1.05] text-center px-0.5'],
+                            ];
+                        @endphp
+
                         @foreach($educations as $index => $edu)
+                            @php $eduBadge = $eduBadges[$index] ?? ['code' => 'EDU', 'bg' => 'from-blue-600 to-indigo-800 border-blue-400/30', 'text' => 'text-xs']; @endphp
                             <div class="relative group">
                                 <!-- Numbered Timeline Node -->
                                 <div class="absolute -left-10 top-1 w-8 h-8 rounded-full bg-white text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.25)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
@@ -531,8 +533,8 @@
 
                                 <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
                                     <div class="flex items-center gap-3 mb-3">
-                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-800 border border-blue-400/30 flex items-center justify-center font-display font-bold text-xs text-white shrink-0 shadow-md">
-                                            ITD
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $eduBadge['bg'] }} border flex items-center justify-center font-display font-bold {{ $eduBadge['text'] }} text-white shrink-0 shadow-md">
+                                            {{ $eduBadge['code'] }}
                                         </div>
                                         <div>
                                             <h4 class="font-bold text-base sm:text-lg text-white leading-snug">{{ $edu->organization }}</h4>
@@ -1415,7 +1417,7 @@
                                 this.isLoading = false;
                                 this.stopProgressTimer();
                                 this.embedMode = 'spotify';
-                                this.fallbackNotice = 'Pemutar beralih ke Spotify Embed karena pembatasan jaringan YouTube.';
+                                this.fallbackNotice = 'Pemutar beralih ke mode cadangan Spotify karena pembatasan jaringan YouTube.';
                             },
                         },
                     });
@@ -1502,18 +1504,6 @@
                     this.currentTime = targetSec;
                     if (this.ytPlayer && this.ytReady) {
                         this.ytPlayer.seekTo(targetSec, true);
-                    }
-                },
-
-                toggleEmbedMode() {
-                    if (this.embedMode === 'custom') {
-                        if (this.ytPlayer && this.ytReady && this.isPlaying) {
-                            this.ytPlayer.pauseVideo();
-                        }
-                        this.embedMode = 'spotify';
-                    } else {
-                        this.fallbackNotice = '';
-                        this.embedMode = 'custom';
                     }
                 },
             };

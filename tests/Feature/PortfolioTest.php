@@ -21,7 +21,7 @@ class PortfolioTest extends TestCase
         $this->assertSame(2, Project::count());
         $this->assertSame(6, Certificate::count());
         $this->assertSame(5, Award::count());
-        $this->assertSame(1, Experience::where('type', 'Education')->count());
+        $this->assertSame(3, Experience::where('type', 'Education')->count());
         $this->assertSame(6, Experience::where('type', '!=', 'Education')->count());
 
         $response = $this->get('/');
@@ -33,10 +33,29 @@ class PortfolioTest extends TestCase
         $response->assertDontSee('>PORTFOLIO<', false);
         $response->assertDontSee("label: 'Portfolio'", false);
         $response->assertSee('Petra Ignatius Pengayoman Naibaho');
-        $response->assertSee('pengolahan dan visualisasi data strategis');
+        $response->assertSee('Berlatar belakang Sistem Informasi yang menjembatani kebutuhan bisnis, analisis data, dan rekayasa teknologi.');
+        $response->assertSee('pengolahan dan visualisasi data strategis untuk pengelolaan aset negara');
+        $response->assertSee('inovasi sistem Smart Monitoring berbasis IoT peraih medali nasional');
+        $response->assertDontSee('Data Analyst &amp; UI/UX Designer yang berfokus', false);
 
-        // Verify standardized Education & 6 Experience entries
+        // Verify standardized Education (3 items, no dates) & 6 Experience entries
+        $response->assertSee('ITD');
+        $response->assertSee('Institut Teknologi Del');
         $response->assertSee('S1 Sistem Informasi');
+        $response->assertSee('SMAN 5');
+        $response->assertSee('SMA Negeri 5 Medan');
+        $response->assertSee('Medan, Sumatera Utara');
+        $response->assertSee('Jurusan Ilmu Pengetahuan Alam (IPA)');
+        $response->assertSee('Analytical Thinking');
+        $response->assertSee('Mathematics &amp; Science', false);
+        $response->assertSee('SMP ST');
+        $response->assertSee('SMP Santo Tarcisius Dumai');
+        $response->assertSee('Dumai, Riau');
+        $response->assertSee('Sekolah Menengah Pertama (SMP)');
+        $response->assertSee('General Education');
+        $response->assertSee('Discipline');
+        $response->assertSee('Teamwork');
+        $response->assertSee('Core Focus Areas');
         $response->assertDontSee('(Undergraduate)');
         $response->assertSee('Data Analyst Intern');
         $response->assertSee('Legislative Member (MPM)');
@@ -97,6 +116,9 @@ class PortfolioTest extends TestCase
         // Verify interactive "Daily Rotation · One Direction" music widget
         $response->assertSee('Daily Rotation');
         $response->assertSee('One Direction');
+        $response->assertSee('Klik lagu untuk memutar audio langsung');
+        $response->assertDontSee('Spotify Embed');
+        $response->assertDontSee('toggleEmbedMode', false);
         $response->assertSee('Night Changes');
         $response->assertSee('Story of My Life');
         $response->assertSee('What Makes You Beautiful');

@@ -13,6 +13,14 @@
       "dest": "/build/$1"
     },
     {
+      "src": "/images/(.*\\.mp4)",
+      "headers": {
+        "Content-Type": "video/mp4",
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "dest": "/images/$1"
+    },
+    {
       "src": "/(css|js|images|img|assets)/(.*)",
       "dest": "/$1/$2"
     },

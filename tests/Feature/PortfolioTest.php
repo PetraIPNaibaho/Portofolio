@@ -94,12 +94,19 @@ class PortfolioTest extends TestCase
         $response->assertSee("openDetailModal('moments', 0)", false);
         $response->assertSee("openDetailModal('moments', 2)", false);
         $response->assertSee("openDetailModal('moments', 3)", false);
-        $response->assertDontSee("openDetailModal('moments', 4)", false);
-        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-4', false);
+        $response->assertSee("openDetailModal('moments', 4)", false);
+        $response->assertDontSee("openDetailModal('moments', 5)", false);
+        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5', false);
         $response->assertSee('Album · 5 Foto');
+        $response->assertSee('Foto &amp; Video · 20s', false);
         $response->assertSee('ORGANIZATION');
+        $response->assertSee('ORGANIZATION &amp; EVENT', false);
         $response->assertSee('Dokumentasi Organisasi MPM · Komisi E');
         $response->assertSee('Dokumentasi kegiatan dan kebersamaan anggota Komisi E Majelis Permusyawaratan Mahasiswa (MPM) Institut Teknologi Del');
+        $response->assertSee('Debat 1 &amp; Debat 2 Calon Ketua dan Wakil Ketua BEM 2027', false);
+        $response->assertSee('Dokumentasi kegiatan Debat 1 dan Debat 2 Calon Ketua dan Wakil Ketua BEM Institut Teknologi Del Periode 2027');
+        $response->assertSee('handleModalVideoTimeUpdate($event)', false);
+        $response->assertSee('replayModalVideo()', false);
         $response->assertSee('prevModalImage()', false);
         $response->assertSee('nextModalImage()', false);
         $response->assertSee('setModalImage(imgIdx)', false);
@@ -120,10 +127,18 @@ class PortfolioTest extends TestCase
         $response->assertSee('mpm-komisi-e-3.jpg');
         $response->assertSee('mpm-komisi-e-4.jpg');
         $response->assertSee('mpm-komisi-e-5.jpg');
+        $response->assertSee('/images/gallery/debat-bem-2027-sambutan.jpg');
+        $response->assertSee('debat-bem-2027-clip.mp4');
 
         foreach (range(1, 5) as $num) {
             $this->assertFileExists(public_path("images/gallery/mpm-komisi-e-{$num}.jpg"));
         }
+        $this->assertFileExists(public_path('images/gallery/debat-bem-2027-sambutan.jpg'));
+        $this->assertFileExists(public_path('images/gallery/debat-bem-2027-clip.mp4'));
+
+        $vercelConfig = json_decode(file_get_contents(base_path('vercel.json')), true);
+        $this->assertIsArray($vercelConfig);
+        $this->assertSame('/images/(.*\\.mp4)', $vercelConfig['routes'][1]['src'] ?? null);
 
         // Verify cosmic starfield canvas & electric-blue lightning preloader
         $response->assertSee('id="cosmic-bg"', false);

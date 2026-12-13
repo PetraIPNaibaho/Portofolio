@@ -881,9 +881,14 @@
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 max-w-7xl mx-auto">
                     @foreach($galleryMoments as $idx => $moment)
-                        @php $albumCount = count($moment['images'] ?? []); @endphp
+                        @php
+                            $mediaItems = $moment['media'] ?? ($moment['images'] ?? []);
+                            $mediaCount = count($mediaItems);
+                            $badgeLabel = $moment['badge_label'] ?? ($mediaCount > 1 ? "Album · {$mediaCount} Foto" : null);
+                            $badgeType = $moment['badge_type'] ?? 'album';
+                        @endphp
                         <figure
                             class="group bg-white p-3 pb-5 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
                             @click="openDetailModal('moments', {{ $idx }})"
@@ -894,12 +899,19 @@
                                     alt="{{ $moment['caption'] }}"
                                     class="w-full h-full object-cover {{ $moment['object_position'] ?? 'object-top' }} group-hover:scale-105 transition-transform duration-500"
                                 >
-                                @if($albumCount > 1)
-                                    <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-white shadow-md">
-                                        <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                        </svg>
-                                        <span>Album · {{ $albumCount }} Foto</span>
+                                @if($badgeLabel)
+                                    <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-[10.5px] font-semibold text-white shadow-md whitespace-nowrap">
+                                        @if($badgeType === 'mixed')
+                                            <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                        @else
+                                            <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                        @endif
+                                        <span>{{ $badgeLabel }}</span>
                                     </span>
                                 @endif
                             </div>
@@ -1162,7 +1174,7 @@
     <div
         x-show="detailModal.open"
         x-cloak
-        @keydown.escape.window="detailModal.open = false"
+        @keydown.escape.window="closeDetailModal()"
         @keydown.arrow-left.window="if (detailModal.open && hasModalGallery) prevModalImage()"
         @keydown.arrow-right.window="if (detailModal.open && hasModalGallery) nextModalImage()"
         class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
@@ -1170,7 +1182,7 @@
         <div
             x-show="detailModal.open"
             x-transition.opacity.duration.200ms
-            @click="detailModal.open = false"
+            @click="closeDetailModal()"
             class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
         ></div>
 
@@ -1186,7 +1198,7 @@
         >
             <button
                 type="button"
-                @click="detailModal.open = false"
+                @click="closeDetailModal()"
                 class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur transition cursor-pointer"
                 aria-label="Close modal"
             >
@@ -1197,19 +1209,61 @@
 
             <div class="overflow-y-auto thin-scroll-light">
                 <div class="relative bg-slate-100 max-h-[420px] flex items-center justify-center overflow-hidden border-b border-slate-100 select-none">
-                    <img
-                        :src="activeModalImage"
-                        :alt="detailModal.item.title"
-                        class="w-full h-full max-h-[420px] object-contain"
-                    >
+                    <!-- Slide Type: Photo -->
+                    <template x-if="activeModalMedia.type !== 'video'">
+                        <img
+                            :src="activeModalMedia.src"
+                            :alt="activeModalMedia.label || detailModal.item.title"
+                            class="w-full h-full max-h-[420px] object-contain"
+                        >
+                    </template>
 
-                    <!-- Multi-Photo Album Prev / Next Controls & Counter -->
+                    <!-- Slide Type: Video (Auto-capped at 20s) -->
+                    <template x-if="activeModalMedia.type === 'video'">
+                        <div class="relative w-full bg-slate-950 flex items-center justify-center">
+                            <video
+                                x-ref="modalVideo"
+                                :src="activeModalMedia.src"
+                                :poster="activeModalMedia.poster || ''"
+                                controls
+                                playsinline
+                                preload="metadata"
+                                @timeupdate="handleModalVideoTimeUpdate($event)"
+                                @seeking="handleModalVideoTimeUpdate($event)"
+                                @play="modalVideoEnded = false"
+                                class="w-full max-h-[420px] object-contain"
+                            ></video>
+
+                            <!-- Replay Overlay after 20s Clip Ends -->
+                            <div
+                                x-show="modalVideoEnded"
+                                x-cloak
+                                class="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 p-4"
+                            >
+                                <p class="text-xs sm:text-sm font-semibold text-slate-200">
+                                    Cuplikan video (20 detik) selesai diputar
+                                </p>
+                                <button
+                                    type="button"
+                                    @click="replayModalVideo()"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-semibold shadow-lg transition cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                    </svg>
+                                    <span>Putar Ulang (20s)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Multi-Media Prev / Next Controls & Counter -->
                     <template x-if="hasModalGallery">
                         <div>
                             <button
                                 type="button"
                                 @click.stop="prevModalImage()"
-                                aria-label="Previous photo"
+                                aria-label="Previous slide"
                                 class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
                             >
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1220,7 +1274,7 @@
                             <button
                                 type="button"
                                 @click.stop="nextModalImage()"
-                                aria-label="Next photo"
+                                aria-label="Next slide"
                                 class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
                             >
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1228,32 +1282,51 @@
                                 </svg>
                             </button>
 
-                            <span
-                                class="absolute bottom-3 right-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur border border-white/15 text-xs font-mono font-semibold text-white shadow"
-                                x-text="`${detailModal.imageIndex + 1} / ${detailModal.item.images.length}`"
-                            ></span>
+                            <div class="absolute top-4 left-4 z-10 flex items-center gap-2">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur border border-white/15 text-xs font-mono font-semibold text-white shadow"
+                                    x-text="`${detailModal.imageIndex + 1} / ${modalMediaList.length}`"
+                                ></span>
+                                <span
+                                    x-show="activeModalMedia.type === 'video'"
+                                    x-cloak
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-600/90 backdrop-blur border border-white/20 text-[11px] font-semibold text-white shadow"
+                                >
+                                    <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    <span x-text="`Video · ${activeModalMedia.maxDuration || 20}s`"></span>
+                                </span>
+                            </div>
                         </div>
                     </template>
                 </div>
 
-                <!-- Clickable Album Thumbnail Strip -->
+                <!-- Clickable Album / Media Thumbnail Strip -->
                 <template x-if="hasModalGallery">
                     <div class="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-center gap-2.5 overflow-x-auto no-scrollbar">
-                        <template x-for="(imgUrl, imgIdx) in detailModal.item.images" :key="imgIdx">
+                        <template x-for="(mediaItem, imgIdx) in modalMediaList" :key="imgIdx">
                             <button
                                 type="button"
                                 @click="setModalImage(imgIdx)"
-                                :aria-label="`Tampilkan foto ${imgIdx + 1}`"
+                                :aria-label="mediaItem.label || `Tampilkan slide ${imgIdx + 1}`"
                                 :class="detailModal.imageIndex === imgIdx
                                     ? 'ring-2 ring-brand-600 ring-offset-2 opacity-100 scale-105'
                                     : 'opacity-65 hover:opacity-100 border-slate-200'"
                                 class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border bg-slate-200 shrink-0 transition-all duration-200 cursor-pointer"
                             >
                                 <img
-                                    :src="imgUrl"
-                                    :alt="`${detailModal.item.title} — Foto ${imgIdx + 1}`"
+                                    :src="mediaItem.type === 'video' ? (mediaItem.poster || detailModal.item.image) : mediaItem.src"
+                                    :alt="mediaItem.label || `${detailModal.item.title} — Slide ${imgIdx + 1}`"
                                     class="w-full h-full object-cover object-top"
                                 >
+                                <span
+                                    x-show="mediaItem.type === 'video'"
+                                    class="absolute inset-0 bg-slate-950/45 flex flex-col items-center justify-center text-white"
+                                >
+                                    <svg class="w-5 h-5 fill-current drop-shadow" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                    <span class="text-[9px] font-bold tracking-wide mt-0.5" x-text="`${mediaItem.maxDuration || 20}s`"></span>
+                                </span>
                             </button>
                         </template>
                     </div>
@@ -1297,7 +1370,7 @@
 
                         <button
                             type="button"
-                            @click="detailModal.open = false"
+                            @click="closeDetailModal()"
                             class="px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-sm font-semibold transition cursor-pointer"
                         >
                             Tutup
@@ -1599,18 +1672,38 @@
                     'primaryUrl' => $item['primary_url'],
                     'primaryLabel' => $item['primary_label'],
                 ])->values()),
-                moments: @js(collect($galleryMoments)->map(fn ($m) => [
-                    'type' => $m['tag'],
-                    'title' => $m['caption'],
-                    'subtitle' => 'Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho',
-                    'meta' => count($m['images'] ?? []) > 1 ? ($m['tag'] . ' · Album ' . count($m['images']) . ' Foto') : $m['tag'],
-                    'description' => $m['description'] ?? ('Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.'),
-                    'image' => asset(ltrim($m['image'], '/')),
-                    'images' => collect($m['images'] ?? [$m['image']])->map(fn ($img) => asset(ltrim($img, '/')))->values()->all(),
-                    'tags' => [$m['tag']],
-                    'primaryUrl' => null,
-                    'primaryLabel' => null,
-                ])->values()),
+                moments: @js(collect($galleryMoments)->map(function ($m) {
+                    $rawMedia = $m['media'] ?? collect($m['images'] ?? [$m['image']])->map(fn ($img) => [
+                        'type' => 'image',
+                        'src' => $img,
+                    ])->all();
+
+                    $media = collect($rawMedia)->map(fn ($item) => [
+                        'type' => $item['type'] ?? 'image',
+                        'src' => asset(ltrim($item['src'], '/')),
+                        'poster' => !empty($item['poster']) ? asset(ltrim($item['poster'], '/')) : null,
+                        'maxDuration' => $item['max_duration'] ?? null,
+                        'label' => $item['label'] ?? null,
+                    ])->values()->all();
+
+                    $metaLabel = !empty($m['badge_label'])
+                        ? ($m['tag'] . ' · ' . $m['badge_label'])
+                        : (count($media) > 1 ? ($m['tag'] . ' · Album ' . count($media) . ' Foto') : $m['tag']);
+
+                    return [
+                        'type' => $m['tag'],
+                        'title' => $m['caption'],
+                        'subtitle' => 'Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho',
+                        'meta' => $metaLabel,
+                        'description' => $m['description'] ?? ('Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.'),
+                        'image' => asset(ltrim($m['image'], '/')),
+                        'images' => collect($m['images'] ?? [$m['image']])->map(fn ($img) => asset(ltrim($img, '/')))->values()->all(),
+                        'media' => $media,
+                        'tags' => [$m['tag']],
+                        'primaryUrl' => null,
+                        'primaryLabel' => null,
+                    ];
+                })->values()),
             };
 
             return {
@@ -1631,6 +1724,7 @@
                     item: {},
                     imageIndex: 0,
                 },
+                modalVideoEnded: false,
 
                 contactForm: { name: '', email: '', message: '' },
                 contactSubmitting: false,
@@ -1699,20 +1793,48 @@
                     track.scrollBy({ left: direction * delta, behavior: 'smooth' });
                 },
 
+                get modalMediaList() {
+                    if (Array.isArray(this.detailModal.item.media) && this.detailModal.item.media.length > 0) {
+                        return this.detailModal.item.media;
+                    }
+                    if (Array.isArray(this.detailModal.item.images) && this.detailModal.item.images.length > 0) {
+                        return this.detailModal.item.images.map((src) => ({ type: 'image', src }));
+                    }
+                    return this.detailModal.item.image ? [{ type: 'image', src: this.detailModal.item.image }] : [];
+                },
+
                 get hasModalGallery() {
-                    return Array.isArray(this.detailModal.item.images) && this.detailModal.item.images.length > 1;
+                    return this.modalMediaList.length > 1;
+                },
+
+                get activeModalMedia() {
+                    return this.modalMediaList[this.detailModal.imageIndex]
+                        || this.modalMediaList[0]
+                        || { type: 'image', src: this.detailModal.item.image || '' };
                 },
 
                 get activeModalImage() {
-                    if (Array.isArray(this.detailModal.item.images) && this.detailModal.item.images.length > 0) {
-                        return this.detailModal.item.images[this.detailModal.imageIndex] || this.detailModal.item.images[0];
+                    return this.activeModalMedia.src || '';
+                },
+
+                pauseModalVideo() {
+                    const video = this.$refs.modalVideo;
+                    if (video && typeof video.pause === 'function') {
+                        video.pause();
                     }
-                    return this.detailModal.item.image || '';
+                },
+
+                closeDetailModal() {
+                    this.pauseModalVideo();
+                    this.modalVideoEnded = false;
+                    this.detailModal.open = false;
                 },
 
                 openDetailModal(group, index) {
                     const item = portfolioCatalog[group]?.[index];
                     if (!item) return;
+                    this.pauseModalVideo();
+                    this.modalVideoEnded = false;
                     this.detailModal.item = item;
                     this.detailModal.imageIndex = 0;
                     this.detailModal.open = true;
@@ -1720,7 +1842,9 @@
 
                 setModalImage(index) {
                     if (!this.hasModalGallery) return;
-                    const len = this.detailModal.item.images.length;
+                    this.pauseModalVideo();
+                    this.modalVideoEnded = false;
+                    const len = this.modalMediaList.length;
                     this.detailModal.imageIndex = ((index % len) + len) % len;
                 },
 
@@ -1730,6 +1854,25 @@
 
                 nextModalImage() {
                     this.setModalImage(this.detailModal.imageIndex + 1);
+                },
+
+                handleModalVideoTimeUpdate(event) {
+                    const video = event?.target || this.$refs.modalVideo;
+                    if (!video) return;
+                    const maxDuration = Number(this.activeModalMedia.maxDuration || 20);
+                    if (video.currentTime >= maxDuration) {
+                        video.pause();
+                        video.currentTime = 0;
+                        this.modalVideoEnded = true;
+                    }
+                },
+
+                replayModalVideo() {
+                    const video = this.$refs.modalVideo;
+                    if (!video) return;
+                    this.modalVideoEnded = false;
+                    video.currentTime = 0;
+                    video.play().catch(() => {});
                 },
 
                 async submitContact() {

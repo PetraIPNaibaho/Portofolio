@@ -129,10 +129,36 @@ class PortfolioController extends Controller
                     '/images/gallery/mpm-komisi-e-4.jpg',
                     '/images/gallery/mpm-komisi-e-5.jpg',
                 ],
+                'badge_label' => 'Album · 5 Foto',
+                'badge_type' => 'album',
                 'caption' => 'Dokumentasi Organisasi MPM · Komisi E',
                 'tag' => 'ORGANIZATION',
                 'description' => 'Dokumentasi kegiatan dan kebersamaan anggota Komisi E Majelis Permusyawaratan Mahasiswa (MPM) Institut Teknologi Del dalam menjalankan fungsi pengawasan organisasi dan advokasi aspirasi.',
                 'object_position' => 'object-top',
+            ],
+            [
+                'image' => '/images/gallery/debat-bem-2027-sambutan.jpg',
+                'images' => ['/images/gallery/debat-bem-2027-sambutan.jpg'],
+                'media' => [
+                    [
+                        'type' => 'image',
+                        'src' => '/images/gallery/debat-bem-2027-sambutan.jpg',
+                        'label' => 'Kata Sambutan Perwakilan MPM',
+                    ],
+                    [
+                        'type' => 'video',
+                        'src' => '/images/gallery/debat-bem-2027-clip.mp4',
+                        'poster' => '/images/gallery/debat-bem-2027-sambutan.jpg',
+                        'max_duration' => 20,
+                        'label' => 'Cuplikan Video Debat (20 Detik)',
+                    ],
+                ],
+                'badge_label' => 'Foto & Video · 20s',
+                'badge_type' => 'mixed',
+                'caption' => 'Debat 1 & Debat 2 Calon Ketua dan Wakil Ketua BEM 2027',
+                'tag' => 'ORGANIZATION & EVENT',
+                'description' => 'Dokumentasi kegiatan Debat 1 dan Debat 2 Calon Ketua dan Wakil Ketua BEM Institut Teknologi Del Periode 2027, termasuk penyampaian kata sambutan perwakilan Majelis Permusyawaratan Mahasiswa (MPM) dalam mengawal proses demokrasi dan regenerasi kepemimpinan mahasiswa.',
+                'object_position' => 'object-center',
             ],
         ];
 

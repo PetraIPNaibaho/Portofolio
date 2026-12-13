@@ -95,8 +95,12 @@ class PortfolioTest extends TestCase
         $response->assertSee("openDetailModal('moments', 2)", false);
         $response->assertSee("openDetailModal('moments', 3)", false);
         $response->assertSee("openDetailModal('moments', 4)", false);
-        $response->assertDontSee("openDetailModal('moments', 5)", false);
-        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5', false);
+        $response->assertSee("openDetailModal('moments', 5)", false);
+        $response->assertDontSee("openDetailModal('moments', 6)", false);
+        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto', false);
+        $response->assertSee('DOCUMENTATION &amp; VISIT', false);
+        $response->assertSee('Mahkamah Agung Republik Indonesia · Jakarta');
+        $response->assertSee('Dokumentasi kunjungan institusional di Gedung Mahkamah Agung Republik Indonesia, Jakarta.');
         $response->assertSee('Album · 5 Foto');
         $response->assertSee('Foto &amp; Video · 20s', false);
         $response->assertSee('ORGANIZATION');
@@ -129,12 +133,14 @@ class PortfolioTest extends TestCase
         $response->assertSee('mpm-komisi-e-5.jpg');
         $response->assertSee('/images/gallery/debat-bem-2027-sambutan.jpg');
         $response->assertSee('debat-bem-2027-clip.mp4');
+        $response->assertSee('/images/gallery/mahkamah-agung-jakarta.jpg');
 
         foreach (range(1, 5) as $num) {
             $this->assertFileExists(public_path("images/gallery/mpm-komisi-e-{$num}.jpg"));
         }
         $this->assertFileExists(public_path('images/gallery/debat-bem-2027-sambutan.jpg'));
         $this->assertFileExists(public_path('images/gallery/debat-bem-2027-clip.mp4'));
+        $this->assertFileExists(public_path('images/gallery/mahkamah-agung-jakarta.jpg'));
 
         $vercelConfig = json_decode(file_get_contents(base_path('vercel.json')), true);
         $this->assertIsArray($vercelConfig);

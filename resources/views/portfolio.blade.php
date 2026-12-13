@@ -881,7 +881,7 @@
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
                     @foreach($galleryMoments as $idx => $moment)
                         @php
                             $mediaItems = $moment['media'] ?? ($moment['images'] ?? []);

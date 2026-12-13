@@ -160,6 +160,14 @@ class PortfolioController extends Controller
                 'description' => 'Dokumentasi kegiatan Debat 1 dan Debat 2 Calon Ketua dan Wakil Ketua BEM Institut Teknologi Del Periode 2027, termasuk penyampaian kata sambutan perwakilan Majelis Permusyawaratan Mahasiswa (MPM) dalam mengawal proses demokrasi dan regenerasi kepemimpinan mahasiswa.',
                 'object_position' => 'object-center',
             ],
+            [
+                'image' => '/images/gallery/mahkamah-agung-jakarta.jpg',
+                'images' => ['/images/gallery/mahkamah-agung-jakarta.jpg'],
+                'caption' => 'Mahkamah Agung Republik Indonesia · Jakarta',
+                'tag' => 'DOCUMENTATION & VISIT',
+                'description' => 'Dokumentasi kunjungan institusional di Gedung Mahkamah Agung Republik Indonesia, Jakarta.',
+                'object_position' => 'object-center',
+            ],
         ];
 
         return view('portfolio', compact(

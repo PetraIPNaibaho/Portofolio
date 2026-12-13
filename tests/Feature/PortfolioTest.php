@@ -97,7 +97,11 @@ class PortfolioTest extends TestCase
         $response->assertSee("openDetailModal('moments', 4)", false);
         $response->assertSee("openDetailModal('moments', 5)", false);
         $response->assertDontSee("openDetailModal('moments', 6)", false);
-        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto', false);
+        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto', false);
+        $response->assertSee('fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-1.5rem)]', false);
+        $response->assertSee('overflow-x-hidden', false);
+        $response->assertSee('w-[94vw] sm:w-full max-w-3xl max-h-[85vh]', false);
+        $response->assertDontSee('cdn.tailwindcss.com', false);
         $response->assertSee('DOCUMENTATION &amp; VISIT', false);
         $response->assertSee('Mahkamah Agung Republik Indonesia · Jakarta');
         $response->assertSee('Dokumentasi kunjungan institusional di Gedung Mahkamah Agung Republik Indonesia, Jakarta.');

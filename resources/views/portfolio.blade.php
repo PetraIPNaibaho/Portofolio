@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth overflow-x-hidden">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,35 +12,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- Vite Compiled Assets (Loaded safely when manifest exists) -->
+    <!-- Vite Compiled Assets (Tailwind v4) with Tailwind CDN fallback only when manifest is absent -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @endif
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        midnight: '#090D16',
-                        brand: {
-                            50: '#EFF6FF',
-                            100: '#DBEAFE',
-                            500: '#3B82F6',
-                            600: '#2563EB',
-                            700: '#1D4ED8',
+    @else
+        <!-- Tailwind CSS CDN Fallback -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                            display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        },
+                        colors: {
+                            midnight: '#090D16',
+                            brand: {
+                                50: '#EFF6FF',
+                                100: '#DBEAFE',
+                                500: '#3B82F6',
+                                600: '#2563EB',
+                                700: '#1D4ED8',
+                            }
                         }
                     }
                 }
             }
-        }
-    </script>
+        </script>
+    @endif
 
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
@@ -48,10 +48,15 @@
     <style>
         [x-cloak] { display: none !important; }
 
+        html,
+        body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
         body {
             background-color: #050814;
             color: #F8FAFC;
-            overflow-x: clip;
         }
 
         /* Topographic Contour Lines — Translucent Dark Section over Cosmic Starfield */
@@ -122,7 +127,7 @@
 <body
     x-data="portfolioApp()"
     x-init="init()"
-    class="font-sans antialiased selection:bg-brand-600 selection:text-white"
+    class="font-sans antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden"
 >
 
     <!-- ========================================================= -->
@@ -186,17 +191,17 @@
     <!-- ========================================================= -->
     <!-- FLOATING PILL NAVIGATION BAR (CLEAN & ADAPTIVE)           -->
     <!-- ========================================================= -->
-    <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[94vw]">
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-1.5rem)]">
         <nav
             x-ref="navContainer"
             :class="isLightMode
                 ? 'bg-white/90 border-slate-200/90 shadow-lg shadow-slate-900/10'
                 : 'bg-[#0F172A]/80 border-white/15 shadow-2xl shadow-black/50'"
-            class="relative flex items-center gap-1 sm:gap-2 p-1.5 rounded-full border backdrop-blur-xl transition-colors duration-300"
+            class="relative flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full border backdrop-blur-xl transition-colors duration-300 max-w-full"
         >
             <!-- Smooth Sliding Active Pill Indicator -->
             <div
-                class="absolute top-1.5 bottom-1.5 rounded-full bg-brand-600 shadow-md shadow-brand-600/35 pointer-events-none transition-all duration-300 ease-out"
+                class="absolute top-1 bottom-1 sm:top-1.5 sm:bottom-1.5 rounded-full bg-brand-600 shadow-md shadow-brand-600/35 pointer-events-none transition-all duration-300 ease-out"
                 :style="`left: ${pillLeft}px; width: ${pillWidth}px;`"
             ></div>
 
@@ -208,7 +213,7 @@
                     :class="activeSection === item.id
                         ? 'text-white'
                         : (isLightMode ? 'text-slate-600 hover:text-slate-900' : 'text-slate-300 hover:text-white')"
-                    class="relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 select-none"
+                    class="relative z-10 px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm rounded-full font-semibold tracking-wide transition-colors duration-200 select-none whitespace-nowrap"
                     x-text="item.label"
                 ></a>
             </template>
@@ -230,29 +235,29 @@
         <div class="absolute inset-0 bg-gradient-to-b from-[#050814]/20 via-[#050814]/30 to-[#050814]/90 pointer-events-none"></div>
 
         <!-- Balanced 2-Column Hero Layout -->
-        <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-28 pb-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 sm:pt-28 pb-20 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
                 <!-- Left Column: Clean Main Title -->
                 <div class="lg:col-span-6 xl:col-span-7 text-center lg:text-left">
-                    <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.02] drop-shadow-[0_10px_32px_rgba(0,0,0,0.65)] text-4xl sm:text-6xl xl:text-[4.65rem]">
+                    <h1 class="font-display font-bold uppercase text-white tracking-tight leading-[1.05] drop-shadow-[0_10px_32px_rgba(0,0,0,0.65)] text-3xl sm:text-5xl lg:text-6xl xl:text-[4.65rem]">
                         WELCOME TO MY<br>
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-blue-400">PORTOFOLIO</span>
                     </h1>
                 </div>
 
                 <!-- Right Column: Interactive "Daily Rotation · One Direction" Music Player -->
-                <div class="lg:col-span-6 xl:col-span-5" x-data="musicPlayer()" x-init="initPlayer()">
+                <div class="lg:col-span-6 xl:col-span-5 w-full max-w-full" x-data="musicPlayer()" x-init="initPlayer()">
                     <!-- Hidden YouTube IFrame API Audio Container -->
                     <div class="sr-only" aria-hidden="true">
                         <div id="yt-music-player"></div>
                     </div>
 
-                    <div class="rounded-3xl bg-[#0B1124]/75 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-blue-950/60 p-5 sm:p-6 text-white">
+                    <div class="w-full rounded-3xl bg-[#0B1124]/75 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-blue-950/60 p-4 sm:p-6 text-white">
                         <!-- Card Header -->
-                        <div class="flex items-start justify-between gap-3 mb-4">
-                            <div>
+                        <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5 sm:gap-3 mb-4">
+                            <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <h2 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">Daily Rotation</h2>
+                                    <h2 class="font-display text-base sm:text-xl font-bold text-white tracking-tight">Daily Rotation</h2>
                                     <span class="px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300 whitespace-nowrap">
                                         One Direction
                                     </span>
@@ -267,7 +272,7 @@
                                     :href="currentTrack.spotifyUrl"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/35 text-[11px] font-semibold text-[#1ED760] transition whitespace-nowrap"
+                                    class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#1DB954]/15 hover:bg-[#1DB954]/25 border border-[#1DB954]/35 text-[11px] font-semibold text-[#1ED760] transition whitespace-nowrap"
                                 >
                                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 01-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 11-.277-1.215c3.809-.87 7.076-.496 9.713 1.115a.624.624 0 01.206.857zm1.224-2.723a.78.78 0 01-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 01-.973-.519.781.781 0 01.519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 01.257 1.072zm.105-2.835c-3.223-1.914-8.54-2.09-11.618-1.156a.935.935 0 11-.542-1.79c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 01-.955 1.608z"/>
@@ -444,7 +449,7 @@
             type="button"
             @click="scrollToSection('about')"
             aria-label="Scroll to About Me"
-            class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-slate-300/80 hover:text-white transition-colors cursor-pointer"
+            class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 sm:gap-2 text-slate-300/80 hover:text-white transition-colors cursor-pointer"
         >
             <span class="text-[11px] uppercase tracking-[0.22em] font-semibold">Scroll</span>
             <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5">
@@ -459,34 +464,34 @@
     <!-- ========================================================= -->
     <!-- SECTION 2: ABOUT ME, TIMELINES & INTERACTIVE FOLDERS      -->
     <!-- ========================================================= -->
-    <section id="about" class="topo-dark relative z-10 text-white pt-24 pb-24">
+    <section id="about" class="topo-dark relative z-10 text-white pt-20 sm:pt-24 pb-20 sm:pb-24 overflow-x-clip">
         <!-- Subtle ambient blue glow -->
-        <div class="pointer-events-none absolute top-36 left-1/2 -translate-x-1/2 w-[620px] h-[360px] rounded-full bg-brand-600/10 blur-[120px]"></div>
+        <div class="pointer-events-none absolute top-36 left-1/2 -translate-x-1/2 w-[min(620px,100vw)] h-[360px] rounded-full bg-brand-600/10 blur-[120px]"></div>
 
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Section Header -->
-            <div class="text-center mb-14 sm:mb-18 reveal-up">
-                <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white">
+            <div class="text-center mb-12 sm:mb-18 reveal-up">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
                     About Me
                 </h2>
                 <div class="mt-4 mx-auto w-16 h-1 rounded-full bg-gradient-to-r from-brand-600 to-cyan-400"></div>
             </div>
 
             <!-- 3-Column Intro Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center mb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-center mb-16 sm:mb-24 text-center lg:text-left">
                 <!-- Left Column: Greeting + Full Name -->
-                <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1 reveal-up">
-                    <p class="font-display text-2xl sm:text-3xl font-bold text-brand-500 mb-1.5">
+                <div class="order-2 lg:order-1 reveal-up">
+                    <p class="font-display text-xl sm:text-3xl font-bold text-brand-500 mb-1.5">
                         Hi, I'm
                     </p>
-                    <h3 class="font-display text-3xl sm:text-4xl xl:text-[2.5rem] font-bold text-white leading-[1.14] tracking-tight">
+                    <h3 class="font-display text-2xl sm:text-4xl xl:text-[2.5rem] font-bold text-white leading-[1.16] tracking-tight">
                         {{ $profile['name'] }}
                     </h3>
                 </div>
 
                 <!-- Center Column: Clean, Full-Ratio Professional Portrait -->
-                <div class="lg:col-span-4 flex flex-col items-center order-1 lg:order-2 reveal-up">
-                    <div class="relative w-[270px] sm:w-[320px] aspect-square rounded-3xl overflow-hidden border border-white/15 bg-slate-900/60 shadow-2xl shadow-black/50 transition-all duration-300 hover:border-brand-500/45 hover:shadow-brand-600/20 hover:-translate-y-1">
+                <div class="flex flex-col items-center order-1 lg:order-2 reveal-up">
+                    <div class="relative w-full max-w-[280px] sm:max-w-[310px] aspect-[4/5] mx-auto rounded-3xl overflow-hidden border border-white/15 bg-slate-900/60 shadow-2xl shadow-black/50 transition-all duration-300 hover:border-brand-500/45 hover:shadow-brand-600/20 hover:-translate-y-1">
                         <img
                             src="{{ asset('images/portfolio/profile-formal.jpg') }}"
                             alt="{{ $profile['name'] }}"
@@ -496,8 +501,8 @@
                 </div>
 
                 <!-- Right Column: Clean Professional Bio -->
-                <div class="lg:col-span-4 text-center lg:text-left order-3 reveal-up">
-                    <p class="text-slate-300 text-base sm:text-[1.06rem] leading-relaxed">
+                <div class="order-3 reveal-up">
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-[1.06rem] leading-relaxed max-w-prose mx-auto lg:mx-0">
                         {{ $profile['bio'] }}
                     </p>
                 </div>
@@ -506,15 +511,15 @@
             <!-- ===================================================== -->
             <!-- SUB-SECTION: EDUCATION & EXPERIENCE (NO DATE BADGES)  -->
             <!-- ===================================================== -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10">
                 <!-- Left Column: Education -->
                 <div class="lg:col-span-5 reveal-up">
-                    <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center justify-between gap-2 mb-6 sm:mb-8">
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Education</h3>
                         <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Academic</span>
                     </div>
 
-                    <div class="relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
+                    <div class="relative pl-9 sm:pl-10 space-y-5 sm:space-y-6 before:content-[''] before:absolute before:left-[13px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
                         @php
                             $eduBadges = [
                                 0 => ['code' => 'ITD', 'bg' => 'from-blue-600 to-indigo-800 border-blue-400/30', 'text' => 'text-xs'],
@@ -527,17 +532,17 @@
                             @php $eduBadge = $eduBadges[$index] ?? ['code' => 'EDU', 'bg' => 'from-blue-600 to-indigo-800 border-blue-400/30', 'text' => 'text-xs']; @endphp
                             <div class="relative group">
                                 <!-- Numbered Timeline Node -->
-                                <div class="absolute -left-10 top-1 w-8 h-8 rounded-full bg-white text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.25)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
+                                <div class="absolute -left-9 sm:-left-10 top-1 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.25)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
                                     {{ $index + 1 }}
                                 </div>
 
-                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
-                                    <div class="flex items-center gap-3 mb-3">
+                                <div class="p-4 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
+                                    <div class="flex items-start sm:items-center gap-3 mb-3">
                                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $eduBadge['bg'] }} border flex items-center justify-center font-display font-bold {{ $eduBadge['text'] }} text-white shrink-0 shadow-md">
                                             {{ $eduBadge['code'] }}
                                         </div>
-                                        <div>
-                                            <h4 class="font-bold text-base sm:text-lg text-white leading-snug">{{ $edu->organization }}</h4>
+                                        <div class="min-w-0">
+                                            <h4 class="font-bold text-base sm:text-lg text-white leading-snug break-words">{{ $edu->organization }}</h4>
                                             <p class="text-xs text-slate-400">{{ $edu->location }}</p>
                                         </div>
                                     </div>
@@ -560,9 +565,9 @@
                     </div>
 
                     <!-- Highlight Focus Areas Card -->
-                    <div class="mt-8 p-5 rounded-2xl bg-gradient-to-br from-brand-600/15 via-white/[0.03] to-cyan-500/10 border border-white/10 hover:border-brand-500/35 transition-colors duration-300">
+                    <div class="mt-6 sm:mt-8 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-brand-600/15 via-white/[0.03] to-cyan-500/10 border border-white/10 hover:border-brand-500/35 transition-colors duration-300">
                         <p class="text-xs uppercase tracking-widest text-blue-300 font-semibold mb-3">Core Focus Areas</p>
-                        <div class="grid grid-cols-2 gap-3 text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                             <div class="p-3.5 rounded-xl bg-midnight/60 border border-white/10 hover:border-brand-500/30 transition-colors">
                                 <p class="font-bold text-white">Data Analytics</p>
                                 <p class="text-xs text-slate-400 mt-0.5">EDA, BMN Dashboard, Microsoft Fabric</p>
@@ -577,12 +582,12 @@
 
                 <!-- Right Column: Experience -->
                 <div class="lg:col-span-7 reveal-up">
-                    <div class="flex items-center justify-between mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
                         <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Experience</h3>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">Career, Research &amp; Impact</span>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-slate-400">Career, Research &amp; Impact</span>
                     </div>
 
-                    <div class="relative pl-10 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
+                    <div class="relative pl-9 sm:pl-10 space-y-5 sm:space-y-6 before:content-[''] before:absolute before:left-[13px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-brand-500/80 before:via-slate-700 before:to-transparent">
                         @php
                             $expBadges = [
                                 0 => ['code' => 'DJKN', 'bg' => 'from-amber-500 to-yellow-700 border-amber-300/30'],
@@ -598,18 +603,18 @@
                             @php $badge = $expBadges[$index] ?? ['code' => 'EXP', 'bg' => 'from-slate-600 to-slate-800 border-white/20']; @endphp
                             <div class="relative group">
                                 <!-- Numbered Timeline Node -->
-                                <div class="absolute -left-10 top-1 w-8 h-8 rounded-full bg-white/95 text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.2)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
+                                <div class="absolute -left-9 sm:-left-10 top-1 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 text-midnight font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.2)] group-hover:bg-brand-500 group-hover:text-white transition-colors duration-300">
                                     {{ $index + 1 }}
                                 </div>
 
-                                <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
-                                    <div class="flex items-center gap-3 mb-2.5">
+                                <div class="p-4 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-brand-500/45 hover:bg-white/[0.05] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-600/10 transition-all duration-300">
+                                    <div class="flex items-start sm:items-center gap-3 mb-2.5">
                                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br {{ $badge['bg'] }} border flex items-center justify-center font-display font-bold text-[11px] text-white shrink-0 shadow-md">
                                             {{ $badge['code'] }}
                                         </div>
-                                        <div>
-                                            <h4 class="font-bold text-base text-white leading-snug">{{ $exp->organization }}</h4>
-                                            <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
+                                        <div class="min-w-0">
+                                            <h4 class="font-bold text-sm sm:text-base text-white leading-snug break-words">{{ $exp->organization }}</h4>
+                                            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-400 mt-0.5">
                                                 <span>{{ $exp->type }}</span>
                                                 @if($exp->location)
                                                     <span>&bull;</span>
@@ -649,24 +654,24 @@
     <!-- ========================================================= -->
     <!-- SECTION 3: PORTFOLIO (LIGHT MODE + TOPOGRAPHIC CONTOURS)  -->
     <!-- ========================================================= -->
-    <section id="portfolio" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <section id="portfolio" class="topo-light relative z-10 text-slate-900 pt-10 pb-20 sm:pb-24 overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header + Floating White Tab Switcher -->
-            <div class="flex flex-col items-center mb-12 reveal-up">
-                <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-8">
+            <div class="flex flex-col items-center mb-10 sm:mb-12 reveal-up">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-6 sm:mb-8">
                     Portofolio
                 </h2>
 
-                <div class="inline-flex items-center gap-1.5 sm:gap-2 p-2 rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/70">
+                <div class="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/70 w-full sm:w-auto max-w-full">
                     <button
                         type="button"
                         @click="setPortfolioTab('projects')"
                         :class="portfolioTab === 'projects'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap"
                     >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                         </svg>
                         <span>Projects</span>
@@ -679,9 +684,9 @@
                         :class="portfolioTab === 'credentials'
                             ? 'bg-brand-600 text-white shadow-md shadow-brand-600/30'
                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
-                        class="flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer"
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-8 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap"
                     >
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                         </svg>
                         <span>Certificates &amp; Awards</span>
@@ -742,7 +747,7 @@
                                 </span>
                             </div>
 
-                            <div class="p-6 flex-1 flex flex-col">
+                            <div class="p-4 sm:p-6 flex-1 flex flex-col">
                                 <h3 class="font-display text-xl font-bold text-slate-900">{{ $project->title }}</h3>
                                 <p class="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-3 flex-1">
                                     {{ $project->summary }}
@@ -801,7 +806,7 @@
                 >
                     @foreach($credentials as $item)
                         @php $isAward = $item['badge'] === 'AWARD'; @endphp
-                        <article class="snap-start shrink-0 w-[86vw] sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
+                        <article class="snap-start shrink-0 w-[84vw] max-w-[340px] sm:max-w-none sm:w-[370px] lg:w-[392px] bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 group">
                             <div class="relative h-60 bg-slate-100 overflow-hidden">
                                 <img
                                     src="{{ $item['image'] }}"
@@ -873,15 +878,15 @@
             <!-- ===================================================== -->
             <!-- CLEAN EDITORIAL GALLERY GRID (MILESTONES & MOMENTS)   -->
             <!-- ===================================================== -->
-            <div id="moments-collage" class="mt-24 sm:mt-28 reveal-up">
-                <div class="text-center mb-10">
+            <div id="moments-collage" class="mt-20 sm:mt-28 reveal-up">
+                <div class="text-center mb-8 sm:mb-10">
                     <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Galeri Momen &amp; Dokumentasi</span>
-                    <h3 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                    <h3 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-slate-900">
                         Milestones &amp; Visual Highlights
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
                     @foreach($galleryMoments as $idx => $moment)
                         @php
                             $mediaItems = $moment['media'] ?? ($moment['images'] ?? []);
@@ -929,18 +934,18 @@
     <!-- ========================================================= -->
     <!-- SECTION 4: CONTACT & FIND ME (BALANCED 2-COLUMN LAYOUT)   -->
     <!-- ========================================================= -->
-    <section id="contact" class="topo-light relative z-10 text-slate-900 pt-10 pb-24">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="text-center mb-10 reveal-up">
+    <section id="contact" class="topo-light relative z-10 text-slate-900 pt-10 pb-20 sm:pb-24 overflow-x-clip">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-10 reveal-up">
                 <span class="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Get In Touch</span>
-                <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
+                <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-slate-900">
                     Let's Collaborate &amp; Connect
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch reveal-up">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch reveal-up">
                 <!-- LEFT COLUMN: HUBUNGI FORM CARD -->
-                <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
+                <div class="bg-white/95 backdrop-blur rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-start justify-between gap-4 mb-6">
                             <div>
@@ -1065,7 +1070,7 @@
                 </div>
 
                 <!-- RIGHT COLUMN: FIND ME CARD + FULL-PROPORTION PORTRAIT -->
-                <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
+                <div class="bg-white/95 backdrop-blur rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
                             <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Find Me</h3>
@@ -1133,7 +1138,7 @@
                     </div>
 
                     <!-- Full-Ratio Natural Portrait Card (1:1 Square matching 640x640 image) -->
-                    <div class="mt-6 w-full max-w-[330px] mx-auto relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-md aspect-square">
+                    <div class="mt-6 w-full max-w-[280px] sm:max-w-[330px] mx-auto relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-md aspect-square">
                         <img
                             src="{{ asset('images/portfolio/profile-card.jpg') }}"
                             alt="{{ $profile['name'] }}"
@@ -1153,7 +1158,7 @@
     <!-- FOOTER                                                    -->
     <!-- ========================================================= -->
     <footer class="topo-light border-t border-slate-200/80 py-8 text-center text-slate-500">
-        <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
             <p>&copy; {{ date('Y') }} <span class="font-semibold text-slate-800">{{ $profile['name'] }}</span>. All rights reserved.</p>
             <button
                 type="button"
@@ -1194,12 +1199,12 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
-            class="relative z-10 w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-900"
+            class="relative z-10 w-[94vw] sm:w-full max-w-3xl max-h-[85vh] sm:max-h-[90vh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-900"
         >
             <button
                 type="button"
                 @click="closeDetailModal()"
-                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur transition cursor-pointer"
+                class="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-10 h-10 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur transition cursor-pointer"
                 aria-label="Close modal"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1264,7 +1269,7 @@
                                 type="button"
                                 @click.stop="prevModalImage()"
                                 aria-label="Previous slide"
-                                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
+                                class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
                             >
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
@@ -1275,7 +1280,7 @@
                                 type="button"
                                 @click.stop="nextModalImage()"
                                 aria-label="Next slide"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
+                                class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
                             >
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
@@ -1302,7 +1307,7 @@
 
                 <!-- Clickable Album / Media Thumbnail Strip -->
                 <template x-if="hasModalGallery">
-                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-center gap-2.5 overflow-x-auto no-scrollbar">
+                    <div class="px-3 sm:px-5 py-2.5 sm:py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar">
                         <template x-for="(mediaItem, imgIdx) in modalMediaList" :key="imgIdx">
                             <button
                                 type="button"
@@ -1332,13 +1337,13 @@
                     </div>
                 </template>
 
-                <div class="p-6 sm:p-8">
+                <div class="p-4 sm:p-8">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
                         <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider" x-text="detailModal.item.type"></span>
                         <span class="text-xs font-medium text-slate-500" x-text="detailModal.item.meta"></span>
                     </div>
 
-                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900" x-text="detailModal.item.title"></h3>
+                    <h3 class="font-display text-xl sm:text-3xl font-bold text-slate-900" x-text="detailModal.item.title"></h3>
                     <p class="mt-1 text-sm font-semibold text-brand-600" x-text="detailModal.item.subtitle"></p>
 
                     <p class="mt-5 text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line" x-text="detailModal.item.description"></p>
@@ -1741,6 +1746,7 @@
                         }
                         window.addEventListener('load', () => this.updatePill(), { once: true });
                         window.addEventListener('resize', () => this.updatePill());
+                        window.addEventListener('orientationchange', () => setTimeout(() => this.updatePill(), 120));
                     });
                 },
 

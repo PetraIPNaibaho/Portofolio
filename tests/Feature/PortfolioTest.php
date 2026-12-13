@@ -93,6 +93,18 @@ class PortfolioTest extends TestCase
         $response->assertSee("openDetailModal('credentials', 10)", false);
         $response->assertSee("openDetailModal('moments', 0)", false);
         $response->assertSee("openDetailModal('moments', 2)", false);
+        $response->assertSee("openDetailModal('moments', 3)", false);
+        $response->assertDontSee("openDetailModal('moments', 4)", false);
+        $response->assertSee('grid-cols-1 sm:grid-cols-2 lg:grid-cols-4', false);
+        $response->assertSee('Album · 5 Foto');
+        $response->assertSee('ORGANIZATION');
+        $response->assertSee('Dokumentasi Organisasi MPM · Komisi E');
+        $response->assertSee('Dokumentasi kegiatan dan kebersamaan anggota Komisi E Majelis Permusyawaratan Mahasiswa (MPM) Institut Teknologi Del');
+        $response->assertSee('prevModalImage()', false);
+        $response->assertSee('nextModalImage()', false);
+        $response->assertSee('setModalImage(imgIdx)', false);
+        $response->assertSee('@keydown.arrow-left.window', false);
+        $response->assertSee('@keydown.arrow-right.window', false);
 
         // Verify photos, WhatsApp, standardized location, and removed UI clutter
         $response->assertSee('profile-formal.jpg');
@@ -103,6 +115,15 @@ class PortfolioTest extends TestCase
         $response->assertSee('/images/gallery/pin2-bronze-medal.jpg');
         $response->assertSee('/images/gallery/smart-monitoring-iot-poster.jpg');
         $response->assertSee('/images/gallery/kuta-mandalika-lombok.jpg');
+        $response->assertSee('/images/gallery/mpm-komisi-e-1.jpg');
+        $response->assertSee('mpm-komisi-e-2.jpg');
+        $response->assertSee('mpm-komisi-e-3.jpg');
+        $response->assertSee('mpm-komisi-e-4.jpg');
+        $response->assertSee('mpm-komisi-e-5.jpg');
+
+        foreach (range(1, 5) as $num) {
+            $this->assertFileExists(public_path("images/gallery/mpm-komisi-e-{$num}.jpg"));
+        }
 
         // Verify cosmic starfield canvas & electric-blue lightning preloader
         $response->assertSee('id="cosmic-bg"', false);

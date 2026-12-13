@@ -98,6 +98,7 @@ class PortfolioController extends Controller
         $galleryMoments = [
             [
                 'image' => '/images/gallery/pin2-bronze-medal.jpg',
+                'images' => ['/images/gallery/pin2-bronze-medal.jpg'],
                 'caption' => 'Bronze Medal · Pekan Ilmiah Nusantara 2 (Lombok)',
                 'tag' => 'COMPETITION',
                 'description' => 'Dokumentasi menerima piagam dan medali perunggu (Bronze Medal) sebagai Ketua Tim pada ajang Lomba Essay Nasional Pekan Ilmiah Nusantara (PIN) 2 di Lombok, Nusa Tenggara Barat.',
@@ -105,6 +106,7 @@ class PortfolioController extends Controller
             ],
             [
                 'image' => '/images/gallery/smart-monitoring-iot-poster.jpg',
+                'images' => ['/images/gallery/smart-monitoring-iot-poster.jpg'],
                 'caption' => 'Poster Presentation · Smart Monitoring IoT System',
                 'tag' => 'RESEARCH & INNOVATION',
                 'description' => 'Dokumentasi presentasi poster ilmiah berjudul "Pengembangan Sistem Smart Monitoring Berbasis Internet of Things (IoT) untuk Deteksi Dini Kerusakan Infrastruktur Berkelanjutan di Era Digital".',
@@ -112,10 +114,25 @@ class PortfolioController extends Controller
             ],
             [
                 'image' => '/images/gallery/kuta-mandalika-lombok.jpg',
+                'images' => ['/images/gallery/kuta-mandalika-lombok.jpg'],
                 'caption' => 'Kuta Mandalika · Lombok, Nusa Tenggara Barat',
                 'tag' => 'DOCUMENTATION',
                 'description' => 'Dokumentasi kunjungan ke kawasan ikonik Kuta Mandalika, Lombok, Nusa Tenggara Barat dalam rangkaian kegiatan kompetisi nasional.',
                 'object_position' => 'object-[center_82%]',
+            ],
+            [
+                'image' => '/images/gallery/mpm-komisi-e-1.jpg',
+                'images' => [
+                    '/images/gallery/mpm-komisi-e-1.jpg',
+                    '/images/gallery/mpm-komisi-e-2.jpg',
+                    '/images/gallery/mpm-komisi-e-3.jpg',
+                    '/images/gallery/mpm-komisi-e-4.jpg',
+                    '/images/gallery/mpm-komisi-e-5.jpg',
+                ],
+                'caption' => 'Dokumentasi Organisasi MPM · Komisi E',
+                'tag' => 'ORGANIZATION',
+                'description' => 'Dokumentasi kegiatan dan kebersamaan anggota Komisi E Majelis Permusyawaratan Mahasiswa (MPM) Institut Teknologi Del dalam menjalankan fungsi pengawasan organisasi dan advokasi aspirasi.',
+                'object_position' => 'object-top',
             ],
         ];
 

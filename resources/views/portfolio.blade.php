@@ -881,18 +881,27 @@
                     </h3>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                     @foreach($galleryMoments as $idx => $moment)
+                        @php $albumCount = count($moment['images'] ?? []); @endphp
                         <figure
                             class="group bg-white p-3 pb-5 rounded-2xl shadow-sm hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
                             @click="openDetailModal('moments', {{ $idx }})"
                         >
-                            <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-100">
                                 <img
                                     src="{{ asset(ltrim($moment['image'], '/')) }}"
                                     alt="{{ $moment['caption'] }}"
                                     class="w-full h-full object-cover {{ $moment['object_position'] ?? 'object-top' }} group-hover:scale-105 transition-transform duration-500"
                                 >
+                                @if($albumCount > 1)
+                                    <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-white shadow-md">
+                                        <svg class="w-3.5 h-3.5 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                        <span>Album · {{ $albumCount }} Foto</span>
+                                    </span>
+                                @endif
                             </div>
                             <figcaption class="mt-4 px-1">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600">{{ $moment['tag'] }}</span>
@@ -1154,6 +1163,8 @@
         x-show="detailModal.open"
         x-cloak
         @keydown.escape.window="detailModal.open = false"
+        @keydown.arrow-left.window="if (detailModal.open && hasModalGallery) prevModalImage()"
+        @keydown.arrow-right.window="if (detailModal.open && hasModalGallery) nextModalImage()"
         class="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6"
     >
         <div
@@ -1185,13 +1196,68 @@
             </button>
 
             <div class="overflow-y-auto thin-scroll-light">
-                <div class="bg-slate-100 max-h-[380px] flex items-center justify-center overflow-hidden border-b border-slate-100">
+                <div class="relative bg-slate-100 max-h-[420px] flex items-center justify-center overflow-hidden border-b border-slate-100 select-none">
                     <img
-                        :src="detailModal.item.image"
+                        :src="activeModalImage"
                         :alt="detailModal.item.title"
-                        class="w-full h-full max-h-[380px] object-contain"
+                        class="w-full h-full max-h-[420px] object-contain"
                     >
+
+                    <!-- Multi-Photo Album Prev / Next Controls & Counter -->
+                    <template x-if="hasModalGallery">
+                        <div>
+                            <button
+                                type="button"
+                                @click.stop="prevModalImage()"
+                                aria-label="Previous photo"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                @click.stop="nextModalImage()"
+                                aria-label="Next photo"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/15 backdrop-blur flex items-center justify-center shadow-lg transition cursor-pointer"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+
+                            <span
+                                class="absolute bottom-3 right-3 z-10 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur border border-white/15 text-xs font-mono font-semibold text-white shadow"
+                                x-text="`${detailModal.imageIndex + 1} / ${detailModal.item.images.length}`"
+                            ></span>
+                        </div>
+                    </template>
                 </div>
+
+                <!-- Clickable Album Thumbnail Strip -->
+                <template x-if="hasModalGallery">
+                    <div class="px-5 py-3 bg-slate-50 border-b border-slate-200/80 flex items-center justify-center gap-2.5 overflow-x-auto no-scrollbar">
+                        <template x-for="(imgUrl, imgIdx) in detailModal.item.images" :key="imgIdx">
+                            <button
+                                type="button"
+                                @click="setModalImage(imgIdx)"
+                                :aria-label="`Tampilkan foto ${imgIdx + 1}`"
+                                :class="detailModal.imageIndex === imgIdx
+                                    ? 'ring-2 ring-brand-600 ring-offset-2 opacity-100 scale-105'
+                                    : 'opacity-65 hover:opacity-100 border-slate-200'"
+                                class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border bg-slate-200 shrink-0 transition-all duration-200 cursor-pointer"
+                            >
+                                <img
+                                    :src="imgUrl"
+                                    :alt="`${detailModal.item.title} — Foto ${imgIdx + 1}`"
+                                    class="w-full h-full object-cover object-top"
+                                >
+                            </button>
+                        </template>
+                    </div>
+                </template>
 
                 <div class="p-6 sm:p-8">
                     <div class="flex flex-wrap items-center gap-2 mb-2">
@@ -1537,9 +1603,10 @@
                     'type' => $m['tag'],
                     'title' => $m['caption'],
                     'subtitle' => 'Dokumentasi Momen · Petra Ignatius Pengayoman Naibaho',
-                    'meta' => $m['tag'],
+                    'meta' => count($m['images'] ?? []) > 1 ? ($m['tag'] . ' · Album ' . count($m['images']) . ' Foto') : $m['tag'],
                     'description' => $m['description'] ?? ('Dokumentasi pencapaian dan aktivitas pada ' . $m['caption'] . '.'),
                     'image' => asset(ltrim($m['image'], '/')),
+                    'images' => collect($m['images'] ?? [$m['image']])->map(fn ($img) => asset(ltrim($img, '/')))->values()->all(),
                     'tags' => [$m['tag']],
                     'primaryUrl' => null,
                     'primaryLabel' => null,
@@ -1561,7 +1628,8 @@
                 portfolioTab: 'projects',
                 detailModal: {
                     open: false,
-                    item: {}
+                    item: {},
+                    imageIndex: 0,
                 },
 
                 contactForm: { name: '', email: '', message: '' },
@@ -1631,11 +1699,37 @@
                     track.scrollBy({ left: direction * delta, behavior: 'smooth' });
                 },
 
+                get hasModalGallery() {
+                    return Array.isArray(this.detailModal.item.images) && this.detailModal.item.images.length > 1;
+                },
+
+                get activeModalImage() {
+                    if (Array.isArray(this.detailModal.item.images) && this.detailModal.item.images.length > 0) {
+                        return this.detailModal.item.images[this.detailModal.imageIndex] || this.detailModal.item.images[0];
+                    }
+                    return this.detailModal.item.image || '';
+                },
+
                 openDetailModal(group, index) {
                     const item = portfolioCatalog[group]?.[index];
                     if (!item) return;
                     this.detailModal.item = item;
+                    this.detailModal.imageIndex = 0;
                     this.detailModal.open = true;
+                },
+
+                setModalImage(index) {
+                    if (!this.hasModalGallery) return;
+                    const len = this.detailModal.item.images.length;
+                    this.detailModal.imageIndex = ((index % len) + len) % len;
+                },
+
+                prevModalImage() {
+                    this.setModalImage(this.detailModal.imageIndex - 1);
+                },
+
+                nextModalImage() {
+                    this.setModalImage(this.detailModal.imageIndex + 1);
                 },
 
                 async submitContact() {

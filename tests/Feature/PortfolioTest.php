@@ -159,8 +159,11 @@ class PortfolioTest extends TestCase
         $response->assertSee('id="preloader-pct"', false);
         $response->assertSee('id="preloader-skip"', false);
 
-        // Verify interactive "Daily Rotation · One Direction" music widget
+        // Verify interactive "Daily Rotation" music widget with dynamic active-track badge
         $response->assertSee('Daily Rotation');
+        $response->assertSee('id="daily-rotation-badge"', false);
+        $response->assertSee('x-text="currentTrack.title"', false);
+        $response->assertSee('truncate max-w-[140px] sm:max-w-[180px] whitespace-nowrap', false);
         $response->assertSee('One Direction');
         $response->assertSee('Klik lagu untuk memutar audio langsung');
         $response->assertDontSee('Spotify Embed');

@@ -256,10 +256,15 @@
                         <!-- Card Header -->
                         <div class="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2.5 sm:gap-3 mb-4">
                             <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h2 class="font-display text-base sm:text-xl font-bold text-white tracking-tight">Daily Rotation</h2>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300 whitespace-nowrap">
-                                        One Direction
+                                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                                    <h2 class="font-display text-base sm:text-xl font-bold text-white tracking-tight shrink-0">Daily Rotation</h2>
+                                    <span
+                                        id="daily-rotation-badge"
+                                        x-text="currentTrack.title"
+                                        :title="currentTrack.title"
+                                        class="inline-block px-2.5 py-0.5 rounded-full bg-brand-600/20 border border-brand-500/35 text-[11px] font-semibold text-blue-300 truncate max-w-[140px] sm:max-w-[180px] whitespace-nowrap"
+                                    >
+                                        Night Changes
                                     </span>
                                 </div>
                                 <p class="text-xs text-slate-400 mt-0.5">
@@ -1490,8 +1495,17 @@
                     return `${m}:${s}`;
                 },
 
+                syncRotationBadge() {
+                    const badge = document.getElementById('daily-rotation-badge');
+                    if (badge && this.currentTrack) {
+                        badge.textContent = this.currentTrack.title;
+                        badge.setAttribute('title', this.currentTrack.title);
+                    }
+                },
+
                 initPlayer() {
                     this.durationSec = this.currentTrack.durationSec;
+                    this.syncRotationBadge();
                     this.loadYouTubeApi();
                 },
 
@@ -1618,6 +1632,7 @@
                     this.currentIndex = idx;
                     this.currentTime = 0;
                     this.durationSec = this.currentTrack.durationSec;
+                    this.syncRotationBadge();
 
                     if (this.embedMode === 'spotify') {
                         return;

@@ -737,7 +737,7 @@
                     x-transition:enter="transition ease-out duration-250"
                     x-transition:enter-start="opacity-0 translate-y-2"
                     x-transition:enter-end="opacity-100 translate-y-0"
-                    class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto py-3 px-1"
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto py-3 px-1"
                 >
                     @foreach($projects as $project)
                         <article class="bg-white rounded-2xl shadow-md hover:shadow-xl hover:shadow-brand-600/10 border border-slate-200/80 hover:border-brand-500/40 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
@@ -745,7 +745,7 @@
                                 <img
                                     src="{{ asset(ltrim($project->image_path, '/')) }}"
                                     alt="{{ $project->title }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                                 >
                                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur text-[11px] font-bold text-brand-700 shadow-sm">
                                     {{ $project->category }}
@@ -760,7 +760,7 @@
 
                                 @if(!empty($project->tech_stack))
                                     <div class="mt-4 flex flex-wrap gap-1.5">
-                                        @foreach(array_slice($project->tech_stack, 0, 4) as $tech)
+                                        @foreach(array_slice($project->tech_stack, 0, 5) as $tech)
                                             <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
                                                 {{ $tech }}
                                             </span>

@@ -43,6 +43,18 @@ class PortfolioSeeder extends Seeder
                 'repo_url' => null,
                 'sort_order' => 2,
             ],
+            [
+                'title' => 'JagaRuang',
+                'slug' => 'jagaruang',
+                'category' => 'Full-Stack Web Application',
+                'summary' => 'Platform pelaporan anonim dan pengecekan keamanan tautan/rekening judi online yang menghubungkan masyarakat serta 4 peran otoritas (Verifikator, Komdigi, Polri, dan PPATK) dengan verifikasi bukti SHA-256.',
+                'description' => "Platform web full-stack berbasis Laravel & Tailwind CSS untuk melindungi ruang digital melalui pengecekan keamanan tautan, rekening, dan akun mencurigakan serta pelaporan judi online secara anonim.\n\nJagaRuang menghubungkan 5 peran dalam satu alur tervalidasi dan transparan:\n• Masyarakat (Publik): pemeriksaan keamanan tautan/rekening/e-wallet/akun secara instan, pelaporan anonim multi-dokumen dengan perlindungan privasi dan hash SHA-256, serta pelacakan status laporan melalui kode tiket.\n• Verifikator: verifikasi awal bukti dan validasi laporan masuk sebelum diteruskan ke instansi terkait.\n• Komdigi: peninjauan serta tindak lanjut pemblokiran situs, domain, dan link mirror perjudian daring.\n• Polri: penanganan bukti forensik dan tindak lanjut penegakan hukum berbasis chain of custody SHA-256.\n• PPATK: pemantauan dan analisis aliran kanal pembayaran/deposit terlapor (rekening bank, e-wallet, dan QRIS).",
+                'tech_stack' => ['Laravel', 'PHP', 'Tailwind CSS', 'SQLite/MySQL', 'SHA-256'],
+                'image_path' => '/images/portfolio/project-jagaruang.jpg',
+                'demo_url' => 'https://www.delnexus.my.id/',
+                'repo_url' => null,
+                'sort_order' => 3,
+            ],
         ];
 
         foreach ($projects as $project) {

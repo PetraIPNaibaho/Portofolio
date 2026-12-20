@@ -18,7 +18,7 @@ class PortfolioTest extends TestCase
     {
         $this->seed(PortfolioSeeder::class);
 
-        $this->assertSame(2, Project::count());
+        $this->assertSame(3, Project::count());
         $this->assertSame(6, Certificate::count());
         $this->assertSame(5, Award::count());
         $this->assertSame(3, Experience::where('type', 'Education')->count());
@@ -68,8 +68,9 @@ class PortfolioTest extends TestCase
 
         // Verify 2-tab navigation structure (Projects + Certificates & Awards)
         $response->assertSee('Certificates &amp; Awards', false);
-        $response->assertSee('(2)');
+        $response->assertSee('(3)');
         $response->assertSee('(11)');
+        $response->assertSee('grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto', false);
         $response->assertSee("setPortfolioTab('projects')", false);
         $response->assertSee("setPortfolioTab('credentials')", false);
         $response->assertDontSee("setPortfolioTab('certificates')", false);
@@ -80,6 +81,13 @@ class PortfolioTest extends TestCase
         $response->assertSee('CERTIFICATE');
         $response->assertSee('DEL-MediCare');
         $response->assertSee('SIAP EMAS');
+        $response->assertSee('JagaRuang');
+        $response->assertSee('https://www.delnexus.my.id/');
+        $response->assertSee('SHA-256');
+        $response->assertSee('SQLite/MySQL');
+        $response->assertSee('Verifikator, Komdigi, Polri, dan PPATK');
+        $response->assertSee('/images/portfolio/project-jagaruang.jpg');
+        $this->assertFileExists(public_path('images/portfolio/project-jagaruang.jpg'));
         $response->assertSee('4EXG16R4DPRL');
         $response->assertSee('Bronze Medal (Ketua Tim)');
         $response->assertSee('Letter of Acceptance (LoA) — Kajian Literatur Trend Penelitian di Bidang IoT');
@@ -88,7 +96,8 @@ class PortfolioTest extends TestCase
         // Verify modal bindings for both tabs + moments gallery
         $response->assertSee("openDetailModal('projects', 0)", false);
         $response->assertSee("openDetailModal('projects', 1)", false);
-        $response->assertDontSee("openDetailModal('projects', 2)", false);
+        $response->assertSee("openDetailModal('projects', 2)", false);
+        $response->assertDontSee("openDetailModal('projects', 3)", false);
         $response->assertSee("openDetailModal('credentials', 0)", false);
         $response->assertSee("openDetailModal('credentials', 10)", false);
         $response->assertSee("openDetailModal('moments', 0)", false);

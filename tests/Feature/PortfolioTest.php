@@ -84,7 +84,7 @@ class PortfolioTest extends TestCase
         $response->assertSee('JagaRuang');
         $response->assertSee('https://www.delnexus.my.id/');
         $response->assertSee('SHA-256');
-        $response->assertSee('SQLite/MySQL');
+        $response->assertDontSee('px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold', false);
         $response->assertSee('Verifikator, Komdigi, Polri, dan PPATK');
         $response->assertSee('/images/portfolio/project-jagaruang.jpg');
         $this->assertFileExists(public_path('images/portfolio/project-jagaruang.jpg'));

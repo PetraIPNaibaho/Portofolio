@@ -758,17 +758,7 @@
                                     {{ $project->summary }}
                                 </p>
 
-                                @if(!empty($project->tech_stack))
-                                    <div class="mt-4 flex flex-wrap gap-1.5">
-                                        @foreach(array_slice($project->tech_stack, 0, 5) as $tech)
-                                            <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
-                                                {{ $tech }}
-                                            </span>
-                                        @endforeach
-                                    </div>
-                                @endif
-
-                                <div class="mt-6 flex items-center justify-between gap-3 relative z-10">
+                                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 relative z-10">
                                     <button
                                         type="button"
                                         @click="openDetailModal('projects', {{ $loop->index }})"
